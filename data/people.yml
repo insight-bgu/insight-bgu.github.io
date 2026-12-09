@@ -182,6 +182,7 @@ members:
     photo: assets/img/people/eliezer-shlomi.jpg
     topic: Efficiency, interpretability and conformal prediction of diffusion language models.
     links:
+      website: "https://eliezershlomi.com/"
       alphaxiv: "https://www.alphaxiv.org/@eliezer-shlomi"
 
   # ---- M.Sc.
@@ -200,6 +201,7 @@ members:
     topic: Efficient diffeomorphic methods for image restoration and generation.
     photo: assets/img/people/amit-aflalo.jpg
     links:
+      website: "https://amitt1236.github.io/"
       linkedin: "https://www.linkedin.com/in/amit-aflalo1/"
       alphaxiv: "https://www.alphaxiv.org/@amit-aflalo"
       email: "mailto:Amit.Aflalo2@gmail.com"
@@ -222,6 +224,7 @@ members:
     photo: assets/img/people/ofek-avivi.jpg
     topic: Efficiency of diffusion language models.
     links:
+      website: "https://ofekavivi.com/"
       alphaxiv: "https://www.alphaxiv.org/@ofek-avivi"
 
   - name: Michael Beygel
