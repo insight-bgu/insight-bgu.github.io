@@ -1,0 +1,26 @@
+# Photos for the "Lab life" carousel on the home page: conferences, lab meetings, lab events.
+# The section appears as soon as this list has at least one photo, and stays hidden while it is empty.
+#
+# Put the picture in assets/img/gallery/ and add an entry here. The order of this file is the
+# order on the page, so add new photos at the top.
+#
+#   image    the file, e.g. assets/img/gallery/2026-06-cvpr-poster.jpg
+#            Landscape, at least 1400 px wide, under about 400 KB (JPEG or WebP).
+#            The page shows it cropped to 3:2.
+#   alt      what is in the picture, for people who cannot see it (one sentence)
+#   caption  the line shown under the photo
+#   date     optional: 2026, 2026-06 or 2026-06-14
+#   focus    optional: which part to keep when cropping, e.g. "50% 30%" (left-right, top-bottom).
+#            Use it when heads are cut off.
+#
+# Example:
+#   - image: assets/img/gallery/2026-06-cvpr-poster.jpg
+#     alt: Four lab members standing beside their poster in the CVPR exhibition hall.
+#     caption: Presenting HERBench at CVPR 2026
+#     date: 2026-06
+
+# Seconds each photo stays before the carousel moves on by itself. 0 turns that off.
+# Visitors can always pause it, and it never moves for people who ask for reduced motion.
+autoplay: 6
+
+photos: []

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "News" %}
+{% set page_description = "News from the INSIGHT Lab at Ben-Gurion University: accepted papers, awards and lab events." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>News</h1>
+  <p>Papers, awards, talks and people.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {{ m.news_years(news_groups(), level=2) }}
+</div>
+{% endblock %}

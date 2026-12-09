@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "Research" %}
+{% set page_description = "Research areas of the INSIGHT Lab at Ben-Gurion University: " ~ areas|map(attribute='title')|join(', ') ~ ". Each with its sub-topics and recent papers." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Research</h1>
+  <p>We want models that stay accurate when compute, data and supervision are limited, and we get there through better models and algorithms. Four directions get a special focus: world models, efficient models and algorithms, AI safety and large language models.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {% for a in areas %}
+  <section class="area-detail" id="{{ a.id }}" aria-labelledby="h-{{ a.id }}">
+    <div class="area-detail__body">
+      <h2 id="h-{{ a.id }}">{{ a.title }}</h2>
+      <p class="lede">{{ a.summary }}</p>
+      {% if a.body %}<p>{{ a.body }}</p>{% endif %}
+      {% if a.subtopics %}
+      <dl class="subtopics">
+        {% for s in a.subtopics %}<dt>{{ s.title }}</dt><dd>{{ s.text }}</dd>{% endfor %}
+      </dl>
+      {% endif %}
+      {% if a.topics %}<ul class="topics" aria-label="Topics">{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div>
+      {% if a.recent %}
+      <h3>Recent papers</h3>
+      <ul class="pubs pubs--compact">
+        {% for p in a.recent %}{{ m.pub(p) }}{% endfor %}
+      </ul>
+      <p style="margin-top:1.2rem"><a href="{{ url('publications/') }}?area={{ a.id }}">All {{ a.count }} papers in this area</a></p>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% import "_macros.html" as m with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{# ---- what search engines, link previews and AI assistants read. Pages set page_title,
+     page_description, page_image, og_type; generated pages also pass crumbs and citation tags. #}
+{% set _desc = (page_description or site.description)|plain|clip(300) %}
+{% set _image = page_image or site.social_image %}
+{% set _size = asset_size(_image) if _image else none %}
+<title>{% if page_title %}{{ page_title }} | {{ site.title }}{% elif site.title_home %}{{ site.title_home }}{% else %}{{ site.title }}{% if site.title_suffix %} | {{ site.title_suffix }}{% endif %}{% endif %}</title>
+<meta name="description" content="{{ _desc }}">
+<meta name="author" content="{{ site.footer.owner }}">
+<meta name="robots" content="{% if self_path == '404.html' %}noindex{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ page_title or site.title_home or site.title }}">
+<meta property="og:description" content="{{ _desc }}">
+<meta property="og:url" content="{{ canonical }}">
+{% if _image %}
+<meta property="og:image" content="{{ site.url.rstrip('/') }}/{{ _image }}">
+{% if _size %}<meta property="og:image:width" content="{{ _size[0] }}">
+<meta property="og:image:height" content="{{ _size[1] }}">
+{% endif %}
+<meta property="og:image:alt" content="{{ page_image_alt or page_title or site.title }}">
+{% endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if _size and _size[0] >= 600 else 'summary' }}">
+{% if site.schema and site.schema.x_handle %}<meta name="twitter:site" content="{{ site.schema.x_handle }}">
+{% endif %}
+{% for name, value in citation|default([]) %}
+<meta name="{{ name }}" content="{{ value }}">
+{% endfor %}
+{% for name, value in (site.verification or {}).items() %}{% if value %}
+<meta name="{{ name }}" content="{{ value }}">
+{% endif %}{% endfor %}
+{% for href in site.rel_me or [] %}
+<link rel="me" href="{{ href }}">
+{% endfor %}
+{% if self_path != '404.html' %}
+<script type="application/ld+json">{{ schema(self_path, page_title, page_description or site.description, crumbs|default([]), page_kind|default('page'), page_subject|default(none))|tojson }}</script>
+{% endif %}
+<meta name="theme-color" content="{{ site.theme_color or '#12303a' }}">
+{% if site.favicon %}<link rel="icon" href="{{ url(site.favicon) }}">
+{% else %}<link rel="icon" href="{{ url('assets/favicon.svg') }}" type="image/svg+xml">{% endif %}
+<link rel="preload" href="{{ url('assets/fonts/bitter-var.woff') }}" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="{{ url('assets/fonts/fira-sans-400.woff') }}" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{{ url('assets/css/site.css') }}?v={{ build.hash }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{{ site.kind }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="{{ url('/') }}">{% if site.brand.logo %}<img class="brand__logo" src="{{ url(site.brand.logo) }}" alt="{{ site.brand.logo_alt or site.title }}"{{ m.dims(site.brand.logo) }}>{% else %}{% if site.brand.mark %}<img class="brand__mark" src="{{ url(site.brand.mark) }}" alt=""{{ m.dims(site.brand.mark) }}>{% endif %}<span>{{ site.brand.name }}{% if site.brand.suffix %}<span class="brand__suffix">{{ site.brand.suffix }}</span>{% endif %}</span>{% endif %}</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {% for item in site.nav %}
+        <li><a href="{{ url(item.href) }}"{% if item.href == page_path %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% if site.nav_external %}
+      <ul class="nav__ext">
+        {% for item in site.nav_external %}
+        <li><a href="{{ item.href }}" rel="noopener"{% if item.title %} title="{{ item.title }}"{% endif %}>{{ item.label }}{{ m.ext_icon() }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <div>
+      {% if site.footer.logo %}
+      <img class="site-foot__logo" src="{{ url(site.footer.logo) }}" alt="{{ site.footer.logo_alt or site.contact.name }}"{{ m.dims(site.footer.logo) }} loading="lazy">
+      {% else %}
+      <p class="site-foot__brand">{{ site.contact.name }}</p>
+      {% endif %}
+      <address>
+        {% for line in site.contact.lines %}{{ line }}<br>{% endfor %}
+        {% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
+        {% if site.contact.phone %}<br><a href="tel:{{ site.contact.phone|replace(' ', '') }}">{{ site.contact.phone }}</a>{% endif %}
+      </address>
+    </div>
+    {% for col in site.footer.columns %}
+    <nav aria-label="{{ col.title }}">
+      <h2>{{ col.title }}</h2>
+      <ul class="linklist">
+        {% for link in col.links %}
+        <li><a href="{{ url(link.href) }}"{% if is_remote(link.href) %} rel="noopener"{% endif %}>{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endfor %}
+  </div>
+  <div class="wrap site-foot__base">
+    <span>&copy; {{ build.year }} {{ site.footer.owner }}</span>
+    <span>Last updated {{ build.date_label }}</span>
+  </div>
+</footer>
+<script src="{{ url('assets/js/site.js') }}?v={{ build.hash }}" defer></script>
+{% if site.analytics and site.analytics.goatcounter %}
+{# visit counting: no cookies, no personal data (site.yml: analytics) #}
+<script data-goatcounter="https://{{ site.analytics.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
+</body>
+</html>

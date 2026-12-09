@@ -1,0 +1,82 @@
+{# One page per paper (publications/<id>/), built for every entry in data/publications.yml. #}
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set p = paper %}
+{% set page_title = p.title %}
+{% set page_description = p.description %}
+{% set page_image = p.image %}
+{% set page_image_alt = "Figure from the paper " ~ p.title %}
+{% set og_type = "article" %}
+{% set page_kind = "paper" %}
+{% set page_subject = p %}
+{% set crumbs = [("Publications", "publications/")] %}
+{% block main %}
+<article class="wrap paper">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url('publications/') }}">Publications</a><span aria-hidden="true">/</span><span>{{ p.year }}</span></nav>
+  <header class="paper__head">
+    <p class="paper__venue"><span>{{ p.venue }}</span>{% if p.note %}<mark>{{ p.note }}</mark>{% endif %}</p>
+    <h1>{{ p.title }}</h1>
+    <p class="paper__authors">{{ m.authors(p) }}</p>
+    {{ m.pub_links(p) }}
+  </header>
+
+  <div class="paper__body">
+    <div class="paper__main">
+      {% if p.image %}
+      {% set _s = asset_size(p.image) %}
+      <figure class="paper__figure"><img src="{{ url(p.image) }}" alt="{{ page_image_alt }}"{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %}></figure>
+      {% endif %}
+      {% if p.summary %}
+      <section aria-labelledby="h-short">
+        <h2 id="h-short">In short</h2>
+        <p class="lede">{{ p.summary|md }}</p>
+      </section>
+      {% endif %}
+      {% if p.abstract %}
+      <section aria-labelledby="h-abstract">
+        <h2 id="h-abstract">Abstract</h2>
+        <p>{{ p.abstract }}</p>
+      </section>
+      {% endif %}
+      <section aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite</h2>
+        <pre class="bibtex" id="bibtex" tabindex="0"><code>{{ p.bibtex }}</code></pre>
+        <button type="button" class="btn btn--quiet btn--small" data-copy="#bibtex" hidden>Copy BibTeX</button>
+      </section>
+    </div>
+
+    <aside class="paper__side" aria-label="About this paper">
+      <dl class="facts">
+        <dt>Published</dt>
+        <dd>{{ p.venue }}{% if p.also %}<br><span class="soft">{{ p.also }}</span>{% endif %}</dd>
+        <dt>Type</dt>
+        <dd>{{ p.type_label }}</dd>
+        {% if p.areas %}
+        <dt>Research {{ 'areas' if p.areas|length > 1 else 'area' }}</dt>
+        <dd>{% for a in areas if a.id in p.areas %}<a href="{{ url('research-areas/') }}#{{ a.id }}">{{ a.title }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+        {% endif %}
+        {% if p.lab_authors %}
+        <dt>Authors from the lab</dt>
+        <dd>
+          <ul class="facts__people">
+            {% for a in p.lab_authors %}
+            <li>{% if a.path %}<a href="{{ url(a.path) }}">{{ a.name }}</a>{% elif a.url %}<a href="{{ a.url }}" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.kind == 'head' %}<span class="soft">, head of the lab</span>{% elif a.kind == 'alum' %}<span class="soft">, alumnus</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </dd>
+        {% endif %}
+      </dl>
+    </aside>
+  </div>
+
+  {% if related %}
+  <section class="paper__related" aria-labelledby="h-related">
+    <h2 id="h-related">Related papers</h2>
+    <ul class="pubs pubs--compact">
+      {% for r in related %}{{ m.pub(r) }}{% endfor %}
+    </ul>
+    <p style="margin-top:1.4rem"><a href="{{ url('publications/') }}">All publications</a></p>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

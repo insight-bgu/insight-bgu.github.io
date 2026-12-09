@@ -1,0 +1,61 @@
+# Questions and answers shown on the About page ("Questions people ask").
+# Search engines and AI assistants quote this section, so every answer must be a fact that the
+# rest of the site also states. Keep answers short, and change them when the facts change.
+#
+#   q     the question, as a visitor would ask it
+#   a     the answer; [label](https://...) makes a link, **text** is bold
+#   more  optional link to the page with the details: {label: ..., href: page/ on this site}
+#   needs optional: `needs: supporters` shows the question only while `show_supporters` in
+#         site.yml is true, so the answer never names funders the rest of the site leaves out
+
+- q: What is the INSIGHT Lab?
+  a: >-
+    INSIGHT, the Intelligent Systems Geometric Computing & Perception Lab, is an AI research lab at
+    the School of Electrical & Computer Engineering of Ben-Gurion University of the Negev in
+    Beer-Sheva, Israel. It was founded in 2024 by Prof. Chaim Baskin, who leads it.
+
+- q: What does the INSIGHT Lab work on?
+  a: >-
+    Efficient AI: models and algorithms that stay accurate when compute, data and supervision are
+    limited. The lab develops methods, not hardware. It puts a special focus on four directions:
+    world models, efficient models and algorithms, AI safety and large language models, and also
+    works on foundation models and graph neural networks.
+  more: {label: Research areas and their papers, href: research-areas/}
+
+- q: Who leads the INSIGHT Lab?
+  a: >-
+    [Prof. Chaim Baskin](https://gabrieleserussi.github.io/chaimbaskin.github.io/), Assistant
+    Professor (Senior Lecturer) at Ben-Gurion University of the Negev and Fundamental Research Lead
+    at Decart. He received his Ph.D. in Computer Science from the Technion in 2021.
+  more: {label: Everyone in the lab, href: team/}
+
+- q: Where does the lab publish?
+  a: >-
+    At NeurIPS, ICML, ICLR, CVPR, ICCV, ACL, EMNLP and IROS, and in JMLR and TMLR. Every paper has
+    its own page on this site, with its authors, links to the paper, code and project page, and a
+    BibTeX entry.
+  more: {label: All publications, href: publications/}
+
+- q: Does the lab release code and models?
+  a: >-
+    Yes. Code is on [GitHub](https://github.com/insight-bgu) and models are on
+    [Hugging Face](https://huggingface.co/Insight-bgu). A paper's page links to its own code and
+    project page when they exist.
+
+- q: How can I join the INSIGHT Lab?
+  a: >-
+    The lab has openings for postdoctoral researchers, Ph.D. students and M.Sc. students.
+    Applications go by email to Prof. Chaim Baskin at
+    [chaimbaskin@bgu.ac.il](mailto:chaimbaskin@bgu.ac.il).
+  more: {label: Open positions and what to send, href: join-us/}
+
+- q: Where is the INSIGHT Lab?
+  a: >-
+    In Building 33, Rooms 515-517, at the School of Electrical & Computer Engineering,
+    Ben-Gurion University of the Negev, David Ben-Gurion Blvd. 1, Beer-Sheva, Israel.
+  more: {label: Contact and directions, href: contact-us/}
+
+- q: Does the lab work with industry?
+  a: >-
+    Yes. Some of the lab's members also work at [Decart](https://decart.ai), where
+    Prof. Chaim Baskin is Fundamental Research Lead.

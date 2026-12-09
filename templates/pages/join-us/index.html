@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "Join us" %}
+{% set page_description = "Open positions at the INSIGHT Lab, Ben-Gurion University, for postdoctoral researchers, Ph.D. students and M.Sc. students: what each requires and how to apply." %}
+{% set join = data.join %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Join us</h1>
+  <p>{{ join.intro }}</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  <ul class="roles-open">
+    {% for r in join.positions %}
+    <li class="role-open">
+      <h2>{{ r.title }}</h2>
+      <h3>What we look for</h3>
+      <ul>{% for x in r.requirements %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h3>What to send</h3>
+      <ul>{% for x in r.send %}<li>{{ x }}</li>{% endfor %}</ul>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+<section class="band">
+  <div class="wrap split">
+    <div class="split__head"><h2>How to apply</h2></div>
+    <div class="prose">
+      <p class="lede">{{ join.apply|md }}</p>
+      <p>To get a feel for the work first, look at our <a href="{{ url('research-areas/') }}">research areas</a> and <a href="{{ url('publications/') }}">recent publications</a>.</p>
+      {% if data.projects.proposed %}<p>Undergraduate and M.Sc. project ideas are listed under <a href="{{ url('projects/proposed/') }}">student projects</a>.</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

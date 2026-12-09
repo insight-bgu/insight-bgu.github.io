@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "About" %}
+{% set page_description = "About the INSIGHT Lab at Ben-Gurion University of the Negev: what the lab works on, who leads it, where it is, and answers to common questions." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>About the lab</h1>
+  <p>{{ site.full_name }}</p>
+</div>
+<section class="band">
+  <div class="wrap split">
+    <div class="split__head"><h2>What we do</h2></div>
+    <div class="prose">
+      {% for para in site.about %}<p{% if loop.first %} class="lede"{% endif %}>{{ para|md }}</p>{% endfor %}
+      <p><a href="{{ url('research-areas/') }}">Read about our research areas</a></p>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <div class="split__head"><h2>Head of the lab</h2></div>
+    <div class="person person--lead">
+      {{ m.person_inner(data.people.head) }}
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <div class="split__head"><h2>Where we are</h2></div>
+    <div>
+      <div class="where">
+        <a class="where__logo" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(site.institution.logo) }}" alt="{{ site.institution.name }}"{{ m.dims(site.institution.logo) }} loading="lazy"></a>
+        <ul class="linklist">
+          {% for a in site.affiliations %}<li><a href="{{ a.url }}" rel="noopener">{{ a.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <p class="prose soft" style="margin-top:1.3rem">{% for c in site.collaborators or [] %}{{ c.text|md }} {% endfor %}{% if site.supporters %}Our research is supported by {% for s in site.supporters %}{% if not loop.first %}{{ ' and ' if loop.last else ', ' }}{% endif %}the <a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}.{% endif %}</p>
+      <p style="margin-top:1.3rem"><a href="{{ url('contact-us/') }}">Contact and directions</a></p>
+    </div>
+  </div>
+</section>
+{% if data.faq %}
+<section class="band" id="questions" aria-labelledby="h-questions">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-questions">Questions people ask</h2></div>
+    <dl class="faq">
+      {% for q in data.faq %}
+      <div>
+        <dt>{{ q.q }}</dt>
+        <dd>{{ q.a|md }}{% if q.more %} <a href="{{ url(q.more.href) }}">{{ q.more.label }}</a>{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "People" %}
+{% set people = data.people %}
+{% set _counts = [] %}
+{% for g in people.groups %}{% set n = people.members|selectattr('group', 'equalto', g.id)|list|length %}{% if n %}{% set _ = _counts.append(n ~ " " ~ (g.one if n == 1 else g.many)) %}{% endif %}{% endfor %}
+{% set page_description = "The people of the INSIGHT Lab at Ben-Gurion University: " ~ people.head.name ~ ", " ~ _counts|join(", ") ~ ", and alumni." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>People</h1>
+  <p>Staff, students and alumni of the INSIGHT Lab.</p>
+</div>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <div class="split__head"><h2>Head of the lab</h2></div>
+    <div class="person person--lead">
+      {{ m.person_inner(people.head) }}
+    </div>
+  </div>
+</section>
+
+{% for g in people.groups %}
+{% set group_members = people.members|selectattr('group', 'equalto', g.id)|list %}
+{% if group_members %}
+<section class="band" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-{{ g.id }}">{{ g.title }}</h2></div>
+    <ul class="people">
+      {% for p in group_members %}{{ m.person(p) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+{% if people.alumni %}
+<section class="band" id="alumni" aria-labelledby="h-alumni">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-alumni">Alumni</h2>
+      <p>Graduates and former members, including students Prof. Baskin advised at the Technion.</p>
+    </div>
+    <ul class="people">
+      {% for p in people.alumni %}{{ m.alum(p) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="join" style="margin-top:clamp(2.6rem,6vw,4.6rem)">
+  <div class="wrap join__in">
+    <div>
+      <h2>Want to work with us?</h2>
+      <p>We have openings for postdocs, Ph.D. students and M.Sc. students.</p>
+    </div>
+    <a class="btn btn--signal" href="{{ url('join-us/') }}">See open positions</a>
+  </div>
+</section>
+{% endblock %}

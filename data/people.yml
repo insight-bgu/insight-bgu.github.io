@@ -1,0 +1,329 @@
+# People in the lab.
+#
+# members: current people. `group` decides the section (ids below). Within a section the
+#          order of this file is kept.
+#   badges optional list of workplaces besides the lab, shown as small logos next to the role:
+#          ids from data/orgs.yml, for example [decart]
+#   photo  a file in assets/img/people/, named after the person (e.g. assets/img/people/dan-ben-ami.jpg).
+#          Without a photo the person's initials are shown.
+#   links  any of: website, scholar, alphaxiv, semantic_scholar, dblp, openreview, orcid, github,
+#          linkedin, x, email (as "mailto:..."). The card on the People page shows the main ones; the member's
+#          own page shows all of them, and search engines read them as the same person's profiles.
+#
+# alumni:  people who left. When someone graduates, move them from `members` to the top of
+#          `alumni` and fill in degree, year and, if known, where they are now.
+
+# Sections of the People page, in the order they appear (after "Head of the lab").
+# `one` / `many` are used in the sentence on the home page ("12 Ph.D. students, ...").
+groups:
+  - {id: staff, title: Staff, one: staff member, many: staff members}
+  - {id: postdoc, title: Postdoctoral researchers, one: postdoctoral researcher, many: postdoctoral researchers}
+  - {id: phd, title: Ph.D. students, one: Ph.D. student, many: Ph.D. students}
+  - {id: msc, title: M.Sc. students, one: M.Sc. student, many: M.Sc. students}
+
+head:
+  name: Prof. Chaim Baskin
+  role: Head of the lab. Assistant Professor (Senior Lecturer), School of Electrical & Computer Engineering. Fundamental Research Lead at Decart.
+  badges: [decart]
+  topic: >-
+    World models and generative simulation, efficient models and algorithms, AI safety, large
+    language models, foundation models, embodied AI and graph neural networks.
+  photo: assets/img/people/chaim-baskin.jpg
+  links:
+    website: "https://gabrieleserussi.github.io/chaimbaskin.github.io/"
+    alphaxiv: "https://www.alphaxiv.org/@chaim-baskin"
+    scholar: "https://scholar.google.com/citations?user=lfWCxJYAAAAJ"
+    dblp: "https://dblp.org/pid/205/2308.html"
+    github: "https://github.com/chaimbaskin"
+    linkedin: "https://www.linkedin.com/in/chaim-baskin-97441340/"
+    x: "https://x.com/ChaimBaskin"
+    email: "mailto:chaimbaskin@bgu.ac.il"
+
+members:
+  # ---- Staff
+  - name: Alon Gil-Ad
+    group: staff
+    role: Lab Engineer
+    photo: assets/img/people/alon-gil-ad.jpg
+
+  # ---- Ph.D. (the order here is the order on the People page)
+  - name: Gabriele Serussi
+    group: phd
+    role: Ph.D. student, and AI Researcher at Decart
+    badges: [decart]
+    topic: "What does a model need to see and remember to understand a long video? Efficient world models: video understanding, real-time generation and robotics."
+    photo: assets/img/people/gabriele-serussi.jpg
+    links:
+      website: "https://gabrieleserussi.github.io/"
+      scholar: "https://scholar.google.com/citations?user=GJ19YUEAAAAJ&hl=en"
+      semantic_scholar: "https://www.semanticscholar.org/author/2288184194"
+      dblp: "https://dblp.org/pid/371/3989.html"
+      openreview: "https://openreview.net/profile?id=~Gabriele_Serussi1"
+      orcid: "https://orcid.org/0009-0001-4280-4918"
+      github: "https://github.com/GabrieleSerussi"
+      linkedin: "https://www.linkedin.com/in/gabriele-serussi/"
+      x: "https://x.com/GSerussi"
+      alphaxiv: "https://www.alphaxiv.org/@gabriele-serussi"
+      email: "mailto:serussig@post.bgu.ac.il"
+
+  - name: Moshe Kimhi
+    group: phd
+    role: Ph.D. student at the Technion, with Prof. Ehud Rivlin
+    topic: Computer vision, vision-language models with reduced supervision and imperfect labels, medical imaging.
+    photo: assets/img/people/moshe-kimhi.jpg
+    links:
+      website: "https://mkimhi.github.io/"
+      github: "https://github.com/mkimhi"
+      linkedin: "https://www.linkedin.com/in/moshekimhi"
+      x: "https://x.com/moshkimhi"
+      alphaxiv: "https://www.alphaxiv.org/@moshe-kimhi"
+      email: "mailto:moshekimhi@cs.technion.ac.il"
+
+  - name: Or Feldman
+    group: phd
+    role: Ph.D. student
+    topic: Expressive methods for dynamic graph neural networks.
+    photo: assets/img/people/or-feldman.jpg
+    links:
+      linkedin: "https://www.linkedin.com/in/or-feldman-5aa127214/"
+      alphaxiv: "https://www.alphaxiv.org/@or-feldman"
+      email: "mailto:ororfeldman@gmail.com"
+
+  - name: Dan Ben Ami
+    group: phd
+    role: Ph.D. student, with Prof. Kobi Cohen
+    topic: Foundation models for video question answering.
+    photo: assets/img/people/dan-ben-ami.jpg
+    links:
+      website: "https://danbenami.github.io/"
+      linkedin: "https://www.linkedin.com/in/dan-ben-ami"
+      alphaxiv: "https://www.alphaxiv.org/@dan-ben-ami"
+      email: "mailto:Danbenami3@gmail.com"
+
+  - name: Tamir Shor
+    group: phd
+    role: Ph.D. student (direct track) at the Technion, with Prof. Alex Bronstein
+    topic: Inverse problems, acoustic navigation, computer vision and medical imaging.
+    photo: assets/img/people/tamir-shor.jpg
+    links:
+      website: "https://tamir-shor.webgr.technion.ac.il/"
+      scholar: "https://scholar.google.com/citations?user=Tqad8mkAAAAJ"
+      github: "https://github.com/tamirshor7"
+      linkedin: "https://www.linkedin.com/in/tamir-shor-117a03169/"
+      alphaxiv: "https://www.alphaxiv.org/@tamir-shor"
+      email: "mailto:tamir.shor@campus.technion.ac.il"
+
+  - name: Shahaf Wagner
+    group: phd
+    role: Ph.D. student
+    topic: Efficient joint encoders for cross-modal retrieval.
+    photo: assets/img/people/shahaf-wagner.jpg
+    links:
+      github: "http://github.com/shahafwa"
+      linkedin: "https://www.linkedin.com/in/shahafw"
+      alphaxiv: "https://www.alphaxiv.org/@shahaf-wagner"
+      email: "mailto:shahafwg@post.bgu.ac.il"
+
+  - name: Eitan Kosman
+    group: phd
+    role: Ph.D. student
+    topic: Structured diffusion bridges, graph neural networks and video understanding.
+    photo: assets/img/people/eitan-kosman.jpg
+    links:
+      website: "https://sites.google.com/view/eitankosman/"
+      scholar: "https://scholar.google.com/citations?user=c83p77gAAAAJ&hl=en"
+      github: "https://github.com/ekosman"
+      linkedin: "https://www.linkedin.com/in/eitan-kosman/"
+      alphaxiv: "https://www.alphaxiv.org/@eitan-kosman"
+      email: "mailto:eitan.kosman@gmail.com"
+
+  - name: Eliron Rahimi
+    group: phd
+    role: Ph.D. student at the Technion, with Prof. Avi Mendelson
+    photo: assets/img/people/eliron-rahimi.jpg
+    topic: Diffusion language models, efficient sampling and computational imaging.
+    links:
+      alphaxiv: "https://www.alphaxiv.org/@eliron-rahimi"
+      email: "mailto:elironrahimiacademy@gmail.com"
+
+  - name: Mitchell Keren Taraday
+    group: phd
+    role: Ph.D. student
+    topic: Geometric deep learning and physics-informed representation learning for embodied AI.
+    photo: assets/img/people/mitchell-keren-taraday.jpg
+    links:
+      github: "https://github.com/MitchellKT"
+      linkedin: "https://www.linkedin.com/in/mitchell-k-998081a9/"
+      alphaxiv: "https://www.alphaxiv.org/@mitchell-keren-taraday"
+      email: "mailto:butovsky.mitchell@gmail.com"
+
+  - name: Roy Mahlab
+    group: phd
+    role: Ph.D. student (direct track)
+    topic: Graph foundation models.
+    photo: assets/img/people/roy-mahlab.jpg
+    links:
+      linkedin: "https://www.linkedin.com/in/roy-mahlab-7058821b3/"
+      email: "mailto:roymahlab@gmail.com"
+
+  - name: Ziv Mor
+    group: phd
+    role: Ph.D. student (direct track)
+    topic: Graph deep learning and joint-embedding predictive architectures.
+    photo: assets/img/people/ziv-mor.jpg
+    links:
+      linkedin: "https://www.linkedin.com/in/0xzivmor/"
+      alphaxiv: "https://www.alphaxiv.org/@ziv-mor"
+      email: "mailto:0xzivmor@gmail.com"
+
+  - name: Eliezer Shlomi
+    group: phd
+    role: Ph.D. student
+    photo: assets/img/people/eliezer-shlomi.jpg
+    topic: Efficiency, interpretability and conformal prediction of diffusion language models.
+    links:
+      alphaxiv: "https://www.alphaxiv.org/@eliezer-shlomi"
+
+  # ---- M.Sc.
+  - name: Sofian Falah
+    group: msc
+    role: M.Sc. student, with Prof. Oren Freifeld
+    topic: 4D Gaussian splatting for efficient 3D reconstruction.
+    photo: assets/img/people/sofian-falah.jpg
+    links:
+      linkedin: "https://www.linkedin.com/in/sofianfalah/"
+      email: "mailto:sofian@post.bgu.ac.il"
+
+  - name: Amit Aflalo
+    group: msc
+    role: M.Sc. student, with Prof. Oren Freifeld
+    topic: Efficient diffeomorphic methods for image restoration and generation.
+    photo: assets/img/people/amit-aflalo.jpg
+    links:
+      linkedin: "https://www.linkedin.com/in/amit-aflalo1/"
+      alphaxiv: "https://www.alphaxiv.org/@amit-aflalo"
+      email: "mailto:Amit.Aflalo2@gmail.com"
+
+  - name: Yuval Bublil
+    group: msc
+    role: M.Sc. student, with Prof. Oren Freifeld
+    photo: assets/img/people/yuval-bublil.jpg
+    topic: World-model compression for efficient embodied AI.
+
+  - name: Noam Meron
+    group: msc
+    role: M.Sc. student at Tel Aviv University, with Prof. Shai Avidan
+    photo: assets/img/people/noam-meron.jpg
+    topic: Perceptual latent adversarial training for robustness against unified threat models.
+
+  - name: Ofek Avivi
+    group: msc
+    role: M.Sc. student at the Technion, with Prof. Avi Mendelson
+    photo: assets/img/people/ofek-avivi.jpg
+    topic: Efficiency of diffusion language models.
+    links:
+      alphaxiv: "https://www.alphaxiv.org/@ofek-avivi"
+
+  - name: Michael Beygel
+    group: msc
+    role: M.Sc. student at the Technion, with Prof. Avi Mendelson
+    photo: assets/img/people/michael-beygel.jpg
+    topic: Hardware-aware inference of world models.
+
+alumni:
+  - name: Yaniv Nemcovsky
+    degree: Postdoc
+    year: 2026
+    thesis: Adversarial robustness of large language models
+    now: Research Associate, Columbia University
+    url: "https://scholar.google.com/citations?user=Tzi_svcAAAAJ"
+  - name: Tsachi Blau
+    degree: Ph.D.
+    year: 2026
+    thesis: Threat model agnostic adversarial defense
+    with: A. Bronstein
+    now: Applied Research Scientist, Amazon AWS AI Labs
+    url: "https://tsachiblau.github.io/"
+  - name: Sivan Schwartz
+    degree: Ph.D.
+    year: 2026
+    thesis: Motor behavior and brain circuit investigation in cantnap2 model of Autism spectrum disorder
+    with: J. Schiller
+    now: Senior Lecturer, HIT
+  - name: Almog David
+    degree: M.Sc.
+    year: 2026
+    thesis: Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks
+  - name: Nathaniel Rothschild
+    degree: M.Sc.
+    year: 2026
+    thesis: "R3: Reconstruction, Raw, and Rain: Deraining Directly in the Bayer Domain"
+    with: A. Mendelson
+  - name: Eli Goldenshluger
+    degree: M.Sc.
+    year: 2026
+    thesis: Multi-Modal Deep Learning Architecture for Radar Perception in Multi Sensory Systems
+    with: A. Mendelson
+  - name: Shahar Benishay
+    degree: M.Sc.
+    year: 2026
+    thesis: Efficient Flow Matching Models for Image Generation
+    with: O. Freifeld
+  - name: Yuriy Rusanov
+    degree: M.Sc.
+    year: 2026
+    thesis: Physical Adversarial Patches for Human Detection
+  - name: Guy Cohen
+    degree: M.Sc.
+    year: 2026
+    thesis: "BackdoorID: Efficient Full-Model and Cross-Architecture LLM Backdoor Detection"
+    with: A. Mendelson
+  - name: Krishna Sri Ipsit Mantri
+    degree: Visiting intern
+    year: 2025
+    now: Ph.D. student, Universität Bonn and Lamarr Institute
+    url: "https://ipsitmantri.github.io/"
+  - name: Ron Alfia
+    degree: M.Sc.
+    year: 2025
+    thesis: Computer Architecture to support the training of huge machine learning models
+    with: A. Mendelson
+  - name: Eden Grad
+    degree: M.Sc.
+    year: 2024
+    thesis: Noisy Annotations in Semantic Segmentation
+    with: A. Mendelson
+  - name: Maor Dikter
+    degree: M.Sc.
+    year: 2024
+    thesis: Conceptual Learning via Embedding Approximations for Reinforcing Interpretability and Transparency
+  - name: Maxim Fishman
+    degree: M.Sc.
+    year: 2023
+    thesis: Graph Neural Networks Learnability via Lens of Measure Theory
+    with: A. Mendelson
+  - name: Klara Janouskova
+    degree: M.Sc.
+    year: 2023
+    thesis: Test-Time Adaptation for Segmentation
+    with: J. Matas
+  - name: Evgenii Zheltonozhskii
+    degree: M.Sc.
+    year: 2022
+    thesis: Reducing Supervision in Visual Recognition Tasks
+    with: A. Bronstein and A. Mendelson
+  - name: Adam Botach
+    degree: M.Sc.
+    year: 2022
+    thesis: End-to-End Referring Video Object Segmentation with Multimodal Transformers
+    with: A. Bronstein
+  - name: Ben Finkelshtein
+    degree: M.Sc.
+    year: 2022
+    thesis: Robustness and Rotation Equivariance in Geometric Deep Learning
+    with: A. Bronstein
+  - name: Tom Avrech
+    degree: M.Sc.
+    year: 2022
+    thesis: "GoToNet: Fast Monocular Scene Exposure and Exploration"
+    with: E. Rivlin

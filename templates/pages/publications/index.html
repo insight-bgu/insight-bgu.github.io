@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "Publications" %}
+{% set page_description = "All " ~ publications|length ~ " publications of the INSIGHT Lab and Prof. Chaim Baskin, each with its own page, links to the paper, code and project page. Filter by research area, type or year." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Publications</h1>
+  <p>Everything the lab and its head have published, newest first. Filter by research area, type or year.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {{ m.pub_browser(default_view='all', show_view=false, show_area=true, level=2) }}
+</div>
+{% endblock %}

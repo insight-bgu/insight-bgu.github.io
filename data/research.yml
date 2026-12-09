@@ -1,0 +1,143 @@
+# Research areas, each with two or three sub-topics. The order is the lab's special focus: world
+# models, efficient models and algorithms, AI safety, then foundation models (with large language
+# models as their first sub-topic) and graph neural networks.
+# "Efficient" here always means models and algorithms. The lab does not develop hardware: when a
+# text mentions hardware, it is the thing the method runs on.
+# `id` is what publications.yml refers to in `areas:`. Order here is the order on the site.
+#
+# Every statement below describes papers that are in publications.yml.
+# When the papers change, change the text with them.
+#
+# World models is kept narrow on purpose: tag a paper `world-models` only if it is about
+# understanding video over time, memory, or generating video and scenes. Perception for robots
+# or vehicles, and generative modelling in general, belong to the other areas (or to none).
+areas:
+  - id: world-models
+    title: World models
+    summary: >-
+      Models that follow a video over time, remember what they have seen and keep generating
+      from it, on a compute budget.
+    subtopics:
+      - title: Understanding long video
+        text: >-
+          What should a model look at, and when has it seen enough? HERBench is a benchmark in
+          which every question needs several separate pieces of evidence from the video. HiMu
+          turns a question into a tree of visual, speech and audio cues and picks the frames that
+          satisfy it. We found that frozen video-language models already encode whether the
+          evidence for a question has arrived in the stream, which tells them when to answer.
+          VEDJE reranks video-text retrieval with a small joint encoder that reads a compressed
+          cache of each video's frames.
+      - title: Memory for generation
+        text: >-
+          A generator that builds a scene one view at a time has to remember what it has already
+          shown, which makes it a testbed for long-horizon video generation. BankCodec compresses
+          the retrieved past views into a compact memory bank: the generator reads 42 memory
+          tokens where the uncompressed baseline reads 16,380.
+
+  - id: efficient-learning
+    title: Efficient models and algorithms
+    summary: >-
+      Models and algorithms that need less compute, less memory and less labelled data. The
+      efficiency comes from the method: the hardware stays as it is.
+    subtopics:
+      - title: Model compression
+        text: >-
+          Quantization is our longest-running line of work: training with injected noise so that
+          networks tolerate a few bits (UNIQ, NICE), post-training quantization that follows the
+          loss (LAPQ), mixed precision chosen automatically for edge devices (AMED) and binarized
+          networks, and compression of the feature maps that flow between layers. Earlier work also
+          estimated what a design would cost in hardware and ran quantized networks on FPGAs, to
+          check that the savings are real. Recent work takes the
+          same questions to large models: per-task quantization of language models, quantization
+          and speculative decoding for diffusion language models, efficient multi-task fine-tuning
+          (DiTASK), cheaper vision-language encoders, and compact memory for novel view synthesis
+          (BankCodec).
+      - title: Reduced supervision
+        text: >-
+          Training that works when labels are few, weak or wrong: self-supervised pre-training
+          combined with learning under label noise (Contrast to Divide), label correction by
+          meta-learning (EMLC), benchmarks of annotation noise in semantic and instance
+          segmentation, semi-supervised segmentation that uses contextual information (S4MC),
+          weakly supervised discovery of semantic attributes, adaptation at test time from a
+          single image, and diffusion bridges that translate between modalities with few paired
+          examples, or none (Structured Diffusion Bridges).
+      - title: Practical applications
+        text: >-
+          The same ideas where resources are tight: instance segmentation for robotic grasping
+          from few annotations, learned MRI acquisition trajectories that speed up dynamic imaging
+          and T1 mapping (TEAM PILOT, T1-PILOT), efficient thermography classification from latent
+          representations, and generative modelling that helps retinal vessel segmentation
+          generalise.
+
+  - id: safety
+    title: AI safety and robustness
+    summary: >-
+      How models fail under attack or misuse, and how to make them hold.
+    subtopics:
+      - title: Safety of language models
+        text: >-
+          Jailbreak attacks, and what their initialisations reveal about the directions of
+          compliance inside a model; and how refusal unfolds step by step in autoregressive and
+          diffusion language models.
+      - title: Attacks in the physical world
+        text: >-
+          Systems that see and move can be attacked through what they sense: physical patches
+          against visual odometry and visual aerial navigation, sparse patch attacks, and attacks
+          on acoustic localization.
+      - title: Defences and new attack surfaces
+        text: >-
+          On the defence side, noise injection during training and transformations applied at test
+          time. We also study surfaces that are only now being attacked: classifiers that operate
+          on network weights, and graph neural networks fooled by perturbing a single node.
+
+  - id: foundation-models
+    title: Foundation models
+    summary: >-
+      Large language models, vision-language models and video models: what they encode, how to
+      use them well and how to run them for less.
+    subtopics:
+      - title: Large language models
+        text: >-
+          What happens inside a language model, and how to run it for less. We follow refusal step
+          by step in autoregressive and diffusion language models, and use jailbreak
+          initialisations to find the directions of compliance inside a model. We quantize
+          language models per task from their hidden representations, and bring quantization and
+          speculative decoding to diffusion language models. Earlier work taught discourse
+          structure through hierarchical pre-training (DEPTH) and improved in-context learning
+          with context-aware prompt tuning.
+      - title: Vision-language and video models
+        text: >-
+          For long videos we study question answering: a benchmark that requires integrating
+          several pieces of evidence (HERBench), hierarchical frame selection (HiMu), and evidence
+          that frozen video-language models already encode whether they have seen enough. For
+          retrieval we build efficient joint encoders that rerank image-text and video-text
+          candidates at scale (EDJE, VEDJE), and study composed video retrieval (PREGEN) and
+          compositional retrieval in chest radiography. We make input resolution adaptive (CARES, AwaRes,
+          WAVECLIP) and work on interpretability through concept learning (CLEAR). Earlier work
+          includes end-to-end referring video object segmentation with multimodal transformers.
+      - title: Multimodal integration
+        text: >-
+          Combining signals of different kinds: language-model priors for graph learning, and radar
+          design with multi-modal fusion for autonomous-vehicle perception (DeeperRadar). We also
+          work on multi-task fine-tuning of pretrained models (DiTASK).
+
+  - id: graphs
+    title: Graph neural networks
+    summary: >-
+      Expressive and efficient learning on static and dynamic graphs.
+    subtopics:
+      - title: Theoretical foundations
+        text: >-
+          We study what message-passing networks can represent: spectral and combinatorial
+          pre-colourings for the Weisfeiler-Leman test, aggregation that mixes neighbours' signals
+          sequentially (SSMA), the recoverability of graph representations, and a simple, universal
+          rotation-equivariant network for point clouds.
+      - title: Dynamic graphs
+        text: >-
+          For graphs that change over time we decouple the modules of temporal graph networks,
+          learn how to sample a node's history (FLASH) and revisit node affinity prediction.
+      - title: Graphs in context
+        text: >-
+          Graph learning next to other signals and other actors: language-model priors that enrich
+          graph learning, classification on graphs when users act strategically, and adversarial
+          attacks that perturb a single node.

@@ -1,0 +1,199 @@
+# Site-wide settings for the INSIGHT Lab website.
+kind: lab
+title: INSIGHT Lab
+title_suffix: Ben-Gurion University of the Negev
+# The browser-tab and search-result title of the home page (about 60 characters at most).
+title_home: INSIGHT Lab | AI research at Ben-Gurion University (BGU)
+# The header shows `logo` (the wide INSIGHT lockup, made for a dark background). `mark` is the
+# small square logo; it is the browser-tab icon and the fallback if `logo` is removed.
+brand:
+  name: INSIGHT
+  suffix: Lab
+  logo: assets/img/insight-lab.png
+  logo_alt: "INSIGHT: Intelligent Systems Geometric Computing & Perception Lab"
+  mark: assets/img/logos/insight.png
+favicon: assets/img/insight-icon.png
+theme_color: "#191e36"
+description: >-
+  INSIGHT is a research lab at Ben-Gurion University of the Negev, led by Prof. Chaim Baskin.
+  We develop models and algorithms that make AI efficient, with a special focus on world models, AI safety and large language models.
+  We also work on foundation models and graph neural networks.
+
+# Address the site is served from. Used for canonical links and the sitemap.
+# When the bgu.ac.il domain points here, change `url` and uncomment `cname`
+# (see "Move insight.bgu.ac.il to this site" in the README).
+url: https://gabrieleserussi.github.io/insight-bgu.github.io
+# cname: insight.bgu.ac.il
+
+full_name: Intelligent Systems Geometric Computing & Perception Lab
+
+nav:
+  - {label: Research, href: research-areas/}
+  - {label: People, href: team/}
+  - {label: Publications, href: publications/}
+  - {label: News, href: news-events/}
+  - {label: Teaching, href: courses-seminars/}
+  - {label: Join us, href: join-us/}
+
+# Links that leave the site, shown after the main menu.
+nav_external:
+  - {label: Code, href: "https://github.com/insight-bgu", title: GitHub}
+  - {label: Models, href: "https://huggingface.co/Insight-bgu", title: Hugging Face}
+
+hero:
+  headline: AI efficient enough for the real world.
+  lede: >-
+    INSIGHT is a research lab at Ben-Gurion University of the Negev, led by Prof. Chaim Baskin.
+    We build AI that keeps working when compute, data and supervision are scarce, and we get
+    there through better models and algorithms, on the hardware that already exists. We put a
+    special focus on four directions: world models, efficient models and algorithms, AI safety
+    and large language models.
+  actions:
+    - {label: See our research, href: research-areas/}
+    - {label: Join the lab, href: join-us/, quiet: true}
+
+about:
+  - >-
+    INSIGHT, the Intelligent Systems Geometric Computing & Perception Lab, was founded in 2024 by
+    [Prof. Chaim Baskin](https://gabrieleserussi.github.io/chaimbaskin.github.io/) at the School of Electrical & Computer Engineering,
+    Ben-Gurion University of the Negev.
+  - >-
+    Our aim is AI that holds up outside the benchmark: models that stay accurate with limited data,
+    limited compute and noisy inputs. We put a special focus on four directions: world models,
+    efficient models and algorithms, AI safety and large language models. Efficiency for us is a
+    question of models and algorithms: we design methods that need less compute, memory and data
+    on the hardware that already exists. We also work on foundation models more broadly and on
+    graph neural networks.
+  - >-
+    We lean on structure wherever we can find it. Domain priors such as symmetry, invariance, topology and
+    manifold structure, together with tools from information theory, image processing and signal processing,
+    let a model do more with less.
+  - >-
+    The lab's work appears at NeurIPS, ICML, ICLR, CVPR, ICCV, ACL, EMNLP and IROS, and in JMLR and TMLR,
+    and reaches into computer vision, language, autonomous systems and medical imaging.
+
+contact:
+  name: INSIGHT Lab
+  lines:
+    - School of Electrical & Computer Engineering
+    - Ben-Gurion University of the Negev
+    - Building 33, Rooms 515-517
+    - David Ben-Gurion Blvd. 1, Beer-Sheva 8410501, Israel
+  email: chaimbaskin@bgu.ac.il   # Prof. Chaim Baskin; the lab has no shared mailbox
+  # No phone number on the website.
+
+social:
+  - {label: GitHub, url: "https://github.com/insight-bgu"}
+  - {label: Hugging Face, url: "https://huggingface.co/Insight-bgu"}
+  - {label: X, url: "https://x.com/INSIGHTLabBGU"}
+  - {label: LinkedIn, url: "https://www.linkedin.com/company/insight-lab-bgu"}
+
+institution:
+  name: Ben-Gurion University of the Negev
+  url: "https://www.bgu.ac.il/en/"
+  logo: assets/img/bgu.png
+
+affiliations:
+  - {label: School of Electrical & Computer Engineering, url: "https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/"}
+  - {label: Data Science Research Center, url: "https://www.bgu.ac.il/en/u/research-centers/data-science-research-center/"}
+
+# ---- Collaboration and support (home page and About) ------------------------------------------
+# Companies the lab works with. `org` is an id from data/orgs.yml (its logo is shown);
+# `text` says what the connection is, in one sentence that is true today.
+collaborators:
+  - org: decart
+    text: "Some of our team also work at [Decart](https://decart.ai), where Prof. Chaim Baskin is Fundamental Research Lead."
+
+# The bodies that fund the lab, when the lab wants them listed. None are listed at present.
+# An entry has:
+#   name  the official English name
+#   url   its website
+#   logo  optional: the funder's own logo, a file in assets/img/logos/. Without it the tile shows
+#         the name only.
+#   dark  true when the logo is white and needs a dark tile behind it.
+# With entries here the home page shows "Supported by", About gains a sentence, and llms.txt and
+# the structured data list them. `show_supporters: false` hides all of that without deleting the list.
+supporters: []
+
+footer:
+  owner: INSIGHT Lab, Ben-Gurion University of the Negev
+  logo: assets/img/insight-lab.png
+  logo_alt: "INSIGHT: Intelligent Systems Geometric Computing & Perception Lab"
+  columns:
+    - title: Explore
+      links:
+        - {label: About the lab, href: about-us/}
+        - {label: Research areas, href: research-areas/}
+        - {label: People, href: team/}
+        - {label: Publications, href: publications/}
+        - {label: News, href: news-events/}
+        - {label: Teaching, href: courses-seminars/}
+        - {label: Student projects, href: projects/proposed/}
+        - {label: Join us, href: join-us/}
+        - {label: Contact, href: contact-us/}
+        - {label: Accessibility, href: accessibility-info/}
+    - title: Elsewhere
+      links:
+        - {label: GitHub, href: "https://github.com/insight-bgu"}
+        - {label: Hugging Face, href: "https://huggingface.co/Insight-bgu"}
+        - {label: X, href: "https://x.com/INSIGHTLabBGU"}
+        - {label: LinkedIn, href: "https://www.linkedin.com/company/insight-lab-bgu"}
+        - {label: Prof. Chaim Baskin, href: "https://gabrieleserussi.github.io/chaimbaskin.github.io/"}
+        - {label: School of ECE, href: "https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/"}
+        - {label: Ben-Gurion University, href: "https://www.bgu.ac.il/en/"}
+
+# Addresses from the previous site that should keep working.
+redirects:
+  research-areas/resource-efficient-learning: research-areas/#efficient-learning
+  research-areas/graph-neural-networks: research-areas/#graphs
+  research-areas/multimodal-foundation-models: research-areas/#foundation-models
+  hello-world: news-events/
+
+# The hero picture. A smooth field (a sum of soft blobs: x, y, spread, height, all relative to
+# the picture) drawn with one colour per tone; cells split only where the tone changes.
+mosaic:
+  w: 704
+  h: 576
+  cell: 64
+  depth: 3
+  tones: ["#e4efeb", "#9dcfc4", "#2f8a8b", "#191e36"]
+  blobs:
+    - [0.70, 0.34, 0.20, 0.95]
+    - [0.24, 0.86, 0.17, 0.80]
+    - [0.98, 0.98, 0.16, 0.85]
+    - [0.10, 0.10, 0.10, 0.45]
+
+# ---- Search engines and AI assistants -------------------------------------------------------
+# The picture shown when a page is shared (1200 x 630). Papers and people use their own picture.
+social_image: assets/img/social.jpg
+
+# Facts for the structured data that search engines read (schema.org). Everything else in it is
+# taken from the other data files: people, research areas, publications, courses, questions.
+schema:
+  founded: 2024
+  alternate_names: [INSIGHT, INSIGHT Lab BGU]
+  x_handle: "@INSIGHTLabBGU"
+  address: {street: "Building 33, David Ben-Gurion Blvd. 1", locality: Beer-Sheva, postal_code: "8410501", country: IL}
+  parent:
+    name: Ben-Gurion University of the Negev
+    url: "https://www.bgu.ac.il/en/"
+    same_as: ["https://en.wikipedia.org/wiki/Ben-Gurion_University_of_the_Negev"]
+
+# The lab's profiles elsewhere, declared as the same entity as this site.
+rel_me:
+  - https://github.com/insight-bgu
+  - https://huggingface.co/Insight-bgu
+  - https://x.com/INSIGHTLabBGU
+  - https://www.linkedin.com/company/insight-lab-bgu
+
+# Visit counting with GoatCounter (goatcounter.com): free for a site like this, no cookies and
+# no personal data, so no consent banner. Sign up there, choose a code (for example "insight-bgu":
+# the part before .goatcounter.com) and write it here. Empty = nothing is counted and no script
+# is loaded. The dashboard is then at https://<code>.goatcounter.com.
+analytics:
+  goatcounter: ""
+
+# Paste the codes that Google Search Console and Bing Webmaster Tools give you (README: "Getting found").
+verification:
+  google-site-verification: ""
+  msvalidate.01: ""

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block main %}
+<section class="hero">
+  <div class="hero__text">
+    <h1>{{ site.hero.headline }}</h1>
+    <p class="lede">{{ site.hero.lede }}</p>
+    <div class="actions">
+      {% for a in site.hero.actions %}
+      <a class="btn{% if a.quiet %} btn--quiet{% endif %}" href="{{ url(a.href) }}">{{ a.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <figure class="mosaic" data-mosaic="{{ mosaic.config }}">
+    <img src="{{ url('assets/img/mosaic.svg') }}" alt="" width="{{ mosaic.w }}" height="{{ mosaic.h }}">
+    <figcaption>This picture uses {{ mosaic.tones }} tones and {{ mosaic.cells }} cells. Detail goes only where something changes.<span data-mosaic-hint hidden> Point at it to spend more.</span></figcaption>
+  </figure>
+</section>
+
+<section class="band" id="partners" aria-labelledby="h-partners">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-partners">Collaboration{% if site.supporters %} and support{% endif %}</h2></div>
+    <div class="partners">
+      {% for c in site.collaborators or [] %}
+      {% set o = orgs[c.org] %}
+      <div class="partner">
+        <a class="partner__logo" href="{{ o.url }}" rel="noopener">
+          {%- if o.wordmark %}<img src="{{ url(o.wordmark) }}" alt="{{ o.name }}"{{ m.dims(o.wordmark) }}>
+          {%- else %}{% if o.logo %}<img class="partner__mark" src="{{ url(o.logo) }}" alt=""{{ m.dims(o.logo) }}>{% endif %}<span>{{ o.name }}</span>{% endif -%}
+        </a>
+        <p>{{ c.text|md }}</p>
+      </div>
+      {% endfor %}
+      {% if site.supporters %}
+      <div class="funders">
+        <h3>Supported by</h3>
+        <ul class="funders__list">
+          {% for s in site.supporters %}
+          <li>
+            <a class="funder{% if s.dark %} funder--dark{% endif %}" href="{{ s.url }}" rel="noopener">
+              {% if s.logo %}<span class="funder__logo"><img src="{{ url(s.logo) }}" alt=""{{ m.dims(s.logo) }}></span>{% endif %}
+              <span class="funder__name">{{ s.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-research">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-research">Research</h2>
+      <a class="split__more" href="{{ url('research-areas/') }}">All research areas</a>
+    </div>
+    <ul class="areas">
+      {% for a in areas %}
+      {# with five areas the first one takes two columns, so the two rows fill evenly and the lead direction stands out #}
+      <li class="area{% if loop.first and areas|length % 3 == 2 %} area--lead{% endif %}">
+        <h3><a href="{{ url('research-areas/') }}#{{ a.id }}">{{ a.title }}</a></h3>
+        <p>{{ a.summary }}</p>
+        {% if a.subtopics %}<ul class="area__subs">{% for s in a.subtopics %}<li>{{ s.title }}</li>{% endfor %}</ul>{% endif %}
+        {% if a.count %}<a class="area__count" href="{{ url('publications/') }}?area={{ a.id }}">{{ a.count }} {{ 'paper' if a.count == 1 else 'papers' }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-work">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-work">Recent work</h2>
+      <a class="split__more" href="{{ url('publications/') }}">All publications</a>
+    </div>
+    {# every publication marked `featured: true`; Prof. Baskin's page shows the same ones under "Selected work" #}
+    {{ m.work_cards(publications|selectattr('featured')|list) }}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-news">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-news">News</h2>
+      <a class="split__more" href="{{ url('news-events/') }}">All news</a>
+    </div>
+    <div>{{ m.news_years(news_groups(0, 6)) }}</div>
+  </div>
+</section>
+
+{% if gallery.photos %}
+<section class="band" aria-labelledby="h-life">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-life">Lab life</h2>
+      <p>Conferences, lab meetings and events.</p>
+    </div>
+    {{ m.carousel(gallery) }}
+  </div>
+</section>
+{% endif %}
+
+<section class="band" aria-labelledby="h-people">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-people">People</h2>
+      <a class="split__more" href="{{ url('team/') }}">Meet the team</a>
+    </div>
+    <div>
+      {% set members = data.people.members %}
+      <p class="prose">
+        {% set parts = [] %}
+        {# students and researchers first, staff last: "12 Ph.D. students, 6 M.Sc. students and 1 staff member" #}
+        {% for g in (data.people.groups|rejectattr('id', 'equalto', 'staff')|list) + (data.people.groups|selectattr('id', 'equalto', 'staff')|list) %}
+          {% set n = members|selectattr('group', 'equalto', g.id)|list|length %}
+          {% if n %}{% set _ = parts.append(n ~ ' ' ~ (g.many if n > 1 else g.one)) %}{% endif %}
+        {% endfor %}
+        The lab is {{ parts[:-1]|join(', ') }}{% if parts|length > 1 %} and {% endif %}{{ parts[-1] }}, led by {{ data.people.head.name }}.
+      </p>
+      <div class="faces" style="margin-top:1.3rem" aria-hidden="true">
+        {{ m.avatar(data.people.head.name, data.people.head.photo) }}
+        {% for p in members %}{{ m.avatar(p.name, p.photo) }}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" aria-labelledby="h-join">
+  <div class="wrap join__in">
+    <div>
+      <h2 id="h-join">We are hiring postdocs, Ph.D. and M.Sc. students.</h2>
+      <p>If you want to make AI smaller, faster and more dependable, we would like to hear from you.</p>
+    </div>
+    <a class="btn btn--signal" href="{{ url('join-us/') }}">See open positions</a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-home" style="padding-top:clamp(2.6rem,6vw,4.6rem)">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-home">Where we are</h2></div>
+    <div>
+      <div class="where">
+        <a class="where__logo" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(site.institution.logo) }}" alt="{{ site.institution.name }}"{{ m.dims(site.institution.logo) }} loading="lazy"></a>
+        <ul class="linklist">
+          {% for a in site.affiliations %}<li><a href="{{ a.url }}" rel="noopener">{{ a.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

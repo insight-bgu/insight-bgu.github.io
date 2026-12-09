@@ -1,0 +1,116 @@
+# News, newest first. Add new items at the top.
+#
+#   date  2026            (year only)
+#         "2026-02"       (month, in quotes)
+#         2026-02-14      (exact day)
+#   text  one or two sentences. Markdown links work: [title](https://...)
+#
+# Items are shown in the order of this file and grouped by year.
+
+- date: 2026
+  text: >-
+    [HiMu](https://arxiv.org/abs/2603.18558), our frame-selection method for long-video question
+    answering, was accepted to WACV 2027.
+
+- date: 2026
+  text: >-
+    Best Paper Award at the DocInsights workshop, EMNLP 2026, for
+    [Look Where It Matters](https://arxiv.org/abs/2603.16932), on retrieving high-resolution crops
+    for efficient vision-language models.
+
+- date: 2026
+  text: >-
+    *Factorized Gradients for Scalable Highly-expressive Parametric Diffeomorphisms* was accepted to NeurIPS 2026.
+
+- date: 2026
+  text: >-
+    [Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models](https://arxiv.org/abs/2602.02600)
+    was accepted to EMNLP 2026 as an oral presentation.
+
+- date: 2026
+  text: >-
+    DeeperRadar, our end-to-end MIMO radar design for autonomous-vehicle perception, was accepted to IROS 2026.
+
+- date: 2026
+  text: >-
+    Chaim Baskin gave two invited lectures: *What to See, Where to Look, What to Remember* at the Weizmann
+    Institute of Science, and *What to Keep and How to Remember: Towards Efficient World Models* at the
+    NetSysAI 2026 workshop at Ben-Gurion University.
+
+- date: 2026
+  text: >-
+    Six papers from the lab were presented at ICML 2026 workshops, among them
+    [BankCodec](https://openreview.net/forum?id=rk0IXch4hW) on compact memory banks for multi-turn novel view synthesis
+    and [VEDJE](https://arxiv.org/abs/2610.11850) on efficient video-text retrieval, accepted to the AdaptFM workshop.
+
+- date: 2026
+  text: >-
+    *CARES: Context-Aware Resolution Selector for VLMs* was accepted to ACL 2026 as an oral presentation.
+
+- date: 2026
+  text: >-
+    [FLASH](https://arxiv.org/abs/2504.07337), on adaptive sampling from history in temporal graph networks,
+    was accepted to IJCAI-ECAI 2026.
+
+- date: 2026
+  text: >-
+    *Structured Diffusion Bridges* was accepted to ICML 2026.
+
+- date: 2026
+  text: >-
+    Two papers at CVPR 2026: *HERBench*, a benchmark for multi-evidence integration in video question answering,
+    and *Cross-Instance Gaussian Splatting Registration*.
+
+- date: 2026
+  text: >-
+    Chaim Baskin was named a Rector's nominee for Excellence in Research among senior academic faculty at Ben-Gurion University.
+
+- date: 2026
+  text: >-
+    Tsachi Blau and Sivan Schwartz completed their Ph.D.s. Tsachi joined Amazon AWS AI Labs as an Applied Research
+    Scientist and Sivan is now a Senior Lecturer at HIT.
+
+- date: 2026
+  text: >-
+    Two new grants: *Adversarial Evaluation and Hardening of Generative AI Trustworthiness* from the Ministry of
+    Innovation, Science and Technology, and *Adapting Artificial Intelligence Models for Edge Devices* from the
+    Israel Innovation Authority.
+
+- date: "2026-02"
+  text: >-
+    Two papers were published in TMLR: [Adversarial Attacks in Weight-Space Classifiers](https://arxiv.org/abs/2502.20314)
+    and [On Adversarial Attacks In Acoustic Localization](https://arxiv.org/abs/2502.20325).
+
+- date: "2026-02"
+  text: >-
+    Chaim Baskin joined Decart as Fundamental Research Lead.
+
+- date: 2026
+  text: >-
+    Two papers at ICLR 2026: [Efficient Discriminative Joint Encoders](https://arxiv.org/abs/2510.06820) for
+    vision-language reranking and [Revisiting Node Affinity Prediction in Temporal Graphs](https://arxiv.org/abs/2510.06940).
+
+- date: 2025
+  text: >-
+    [DiTASK](https://arxiv.org/abs/2502.06029), on multi-task fine-tuning with diffeomorphic transformations,
+    was presented at CVPR 2025.
+
+- date: 2025
+  text: >-
+    [Jailbreak Attack Initializations as Extractors of Compliance Directions](https://arxiv.org/abs/2502.09755)
+    appeared in Findings of EMNLP 2025.
+
+- date: 2025
+  text: >-
+    Three papers at WACV 2025, on robust image classification, robot instance segmentation with few annotations,
+    and concept-based interpretability.
+
+- date: 2024
+  text: >-
+    [Sequential Signal Mixing Aggregation](https://almogdavid.github.io/SSMA/) for message-passing graph neural
+    networks was presented at NeurIPS 2024.
+
+- date: 2024
+  text: >-
+    Chaim Baskin joined the School of Electrical & Computer Engineering at Ben-Gurion University of the Negev
+    and founded the INSIGHT Lab.

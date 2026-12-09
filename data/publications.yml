@@ -1,0 +1,1901 @@
+# Publications. One entry per paper; the site sorts by year (newest first) and, within a
+# year, keeps the order of this file. Add new papers at the top of their year.
+#
+#   id        unique, lowercase-with-hyphens
+#   title     full title
+#   authors   list, in paper order (written as in the CV: "C. Baskin")
+#   venue     short venue line shown on the site, e.g. "CVPR 2026"
+#   year      number
+#   type      conference | journal | workshop | preprint | thesis | patent
+#   areas     ids from research.yml (may be empty: [])
+#             `world-models` is kept narrow: only papers about understanding video over time,
+#             memory, or generating video and scenes. Perception for robots or vehicles, and
+#             generative modelling in general, do not qualify by themselves.
+#   links     any of: paper, arxiv, pdf, openreview, project, code, data, model, video, slides, poster
+#   note      optional honour shown as a highlight: "Oral", "Best Paper Award"
+#   also      optional extra line, e.g. an earlier workshop version
+#   summary   optional: two or three plain sentences on what the paper does, in your own words. Shown as
+#             "In short" on the paper's page and used as its description in search results and llms.txt.
+#   abstract  optional: the paper's abstract, shown on its page. `python scripts/fetch_pub_images.py
+#             --abstracts` copies it from arXiv for every entry that has an arXiv link.
+#   selected  true -> shown in the "Selected" view on the personal site
+#   featured  true -> shown as a picture card on both home pages: "Selected work" on
+#             Prof. Baskin's page and "Recent work" on the lab's page (the same papers, newest first)
+#   image     optional thumbnail, e.g. assets/img/pubs/<id>.jpg
+#
+# This file is identical in the lab site and the personal site. Edit one, copy to the other.
+
+# ---------------------------------------------------------------- 2027
+- id: himu
+  title: "HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering"
+  authors: [D. Ben-Ami, G. Serussi, K. Cohen, C. Baskin]
+  venue: WACV 2027
+  year: 2027
+  type: conference
+  areas: [world-models, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2603.18558", project: "https://danbenami.github.io/HiMu.io/", code: "https://github.com/DanBenAmi/HiMu"}
+  selected: true
+  featured: true
+  also: Also presented at the MMFM5 workshop, CVPR 2026.
+  image: assets/img/pubs/himu.jpg
+  summary: >-
+    Answering a question about a long video means choosing a few frames out of thousands. HiMu
+    has a language model turn the question into a logic tree of visual, speech and audio cues,
+    scores each cue with a dedicated expert, combines the scores over time with fuzzy logic, and
+    hands the frames that satisfy the whole question to the video model.
+  abstract: >-
+    Long-form video question answering requires reasoning over extended temporal contexts,
+    making frame selection a critical bottleneck for multi-modal large language models (MLLMs)
+    bound by finite context windows. Within the controlled frame-budget regime that governs
+    practical deployment, prior selectors score frames against a single global query embedding;
+    as a result, compositional multimodal questions that involve temporal ordering or
+    cross-modal cues such as "what happens on screen right after the narrator mentions the
+    reaction?" are flattened into a representation that loses sub-event ordering and modality
+    bindings. We introduce HiMu, a training-free framework for compositional multimodal frame
+    selection. A single text-only LLM call decomposes the query into a hierarchical logic tree
+    whose leaves are atomic predicates, each routed to a lightweight expert spanning vision
+    (CLIP, open-vocabulary detection, OCR) and audio (speech recognition and non-speech sound
+    matching). Expert signals are normalized, smoothed to align across modalities, and composed
+    bottom-up through fuzzy-logic operators that enforce temporal sequencing and adjacency,
+    yielding a continuous per-frame satisfaction curve. Under the standard 16-frame budget on
+    Video-MME, LongVideoBench, and HERBench-Lite, HiMu achieves state-of-the-art accuracy among
+    frame selection methods and improves over uniform sampling across seven diverse MLLMs as a
+    drop-in module, matching the accuracy of uniform sampling at 4x its frame budget, without
+    retraining and without multiple iterative MLLM calls during selection.
+
+# ---------------------------------------------------------------- 2026
+- id: factorized-gradients
+  title: "Factorized Gradients for Scalable Highly-expressive Parametric Diffeomorphisms"
+  authors: [A. Aflalo, E. Treister, C. Baskin, O. Freifeld]
+  venue: NeurIPS 2026
+  year: 2026
+  type: conference
+  links: {arxiv: "https://arxiv.org/abs/2610.34766", project: "https://bgu-cs-vil.github.io/FG-CPAB/"}
+  areas: [efficient-learning]
+  selected: true
+  featured: true
+  image: assets/img/pubs/factorized-gradients.jpg
+  summary: >-
+    CPAB transformations are a compact and expressive family of diffeomorphisms, but optimising
+    them has been held back by the tight coupling between integrating trajectories and computing
+    gradients. FG-CPAB, the method introduced here, removes that bottleneck: where the standard
+    implementation stops at a tessellation size of 12 in 2D, it keeps scaling in run time and
+    memory.
+  abstract: >-
+    Diffeomorphisms provide a flexible, topology-preserving mathematical tool for modeling
+    complex spatial or temporal deformations and are used in various scientific fields. However,
+    making these deformations simultaneously highly expressive and computationally efficient
+    remains challenging. Continuous Piecewise-Affine Based (CPAB) transformations (Freifeld et
+    al., ICCV 2015; IEEE TPAMI 2017) offer an attractive solution by parameterizing a family of
+    diffeomorphisms via continuous velocity fields that are piecewise affine with respect to a
+    chosen tessellation of the domain. Importantly, $d=\dim(θ)$, the dimension of the parameter
+    vector $θ$, depends on the fineness of the tessellation rather than on the data resolution.
+    Despite this compact parameterization, CPAB optimization has long been hindered by the tight
+    coupling between trajectory integration and gradient computation with respect to $θ$. We
+    introduce FG-CPAB, a factorized-gradient formulation for scalable CPAB transformations. By
+    separating integration from parameter-space projection, our method reduces gradient
+    computation complexity from $\mathcal{O}(dTN)$ to $\mathcal{O}(TN+dC)$, where $T$ is the
+    number of integration steps, $N$ is the number of transformed points, and $C$ is the number
+    of tessellation cells. This reformulation yields speedups of up to four orders of magnitude
+    (e.g., $\approx 10^4\times$ in 2D), substantial memory savings (e.g., $\approx 500\times$
+    reduction in peak GPU memory usage in 2D), and dramatically higher expressiveness. This
+    makes fine-tessellation CPAB practical in 2D and 3D for the first time, enabling highly
+    expressive parametric diffeomorphisms.
+
+- id: stepwise-refusal
+  title: "Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models"
+  authors: [E. Rahimi, E. Hirshel, R. Himelstein, A. LeVi, A. Mendelson, C. Baskin]
+  venue: EMNLP 2026
+  year: 2026
+  type: conference
+  note: Oral
+  areas: [safety, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2602.02600", project: "https://elironrahimi.github.io/sri-signal/"}
+  also: Also presented at the Mechanistic Interpretability workshop, ICML 2026.
+  selected: true
+  featured: true
+  image: assets/img/pubs/stepwise-refusal.jpg
+  summary: >-
+    Does the way a language model generates text affect whether it refuses a harmful request?
+    The paper follows refusal step by step in autoregressive and diffusion language models and
+    finds that the sampling mechanism shapes safety behaviour in its own right: diffusion
+    remasking can recover from harmful intermediate text, and switching from autoregressive to
+    diffusion sampling improves jailbreak robustness. It introduces the SRI signal, an internal
+    measure that exposes failures which the text alone does not show.
+  abstract: >-
+    Diffusion language models (DLMs) have recently emerged as a competitive alternative to
+    autoregressive (AR) models, offering parallel decoding, competitive generation quality, and
+    initial evidence of improved jailbreak robustness. Despite this progress, the role of
+    sampling mechanisms in shaping refusal behavior remains poorly understood. To address this
+    gap, we present a comprehensive study of step-wise refusal dynamics. We show that diffusion
+    remasking can promote recovery from harmful intermediate generations, provide evidence that
+    this behavior is tied to the sampling mechanism, and demonstrate that switching from AR to
+    diffusion sampling improves jailbreak robustness, including under fixed model weights. To
+    capture generation dynamics not observable at the text level, we propose the Step-Wise
+    Refusal Internal Dynamics (SRI) signal. Consistent with our text-level findings, SRI shows
+    that recovery fails primarily under AR sampling, with these failures often appearing
+    anomalous relative to harmless generations in the SRI space. Based on this observation, we
+    show that SRI enables a simple jailbreak detector that does not modify inference and
+    generalizes to unseen attacks by training only on benign SRI signals. Our evaluation shows
+    that this detector matches or outperforms existing jailbreak detection baselines while
+    adding negligible overhead.
+
+- id: deeperradar
+  title: "DeeperRadar: End-to-End MIMO Radar Design and Multi-Modal Fusion for Autonomous Vehicle Perception"
+  authors: [E. Goldenshluger, B. Pinkovich, C. Baskin]
+  venue: IROS 2026
+  year: 2026
+  type: conference
+  links: {arxiv: "https://arxiv.org/abs/2607.17351", project: "https://egoldensh.github.io/DeepeRadar"}
+  areas: [foundation-models]
+  image: assets/img/pubs/deeperradar.jpg
+  abstract: >-
+    DeeperRadar is a radar-centric, sensor-stack-conditioned framework that co-designs radar
+    sensing and multi-modal 3D detection for autonomous mobility by learning a sparse
+    acquisition pattern end-to-end with the fusion model. A learnable MIMO design module is
+    trained end-to-end within a fusion network that operates directly on raw radar ADC data
+    together with camera images and LiDAR point clouds. During training, the design module is
+    supervised by the other sensors, enabling the system to learn both which receiver antennas
+    to activate and the effective number of them. At deployment, the design module is removed
+    and replaced by the learned sparse subsampling mask, leaving the downstream model
+    architecture unchanged. Evaluated on the RADIal dataset, DeeperRadar discovers sparse,
+    task-aware radar configurations that match or exceed full-array baselines while using fewer
+    receivers, potentially reducing radar cost and integration complexity. These results show
+    that learned optimal MIMO radar design depends on the fusion stack and the downstream
+    perception task.
+
+- id: cares
+  title: "CARES: Context-Aware Resolution Selector for VLMs"
+  authors: [M. Kimhi, N. Shabtay, R. Giryes, C. Baskin, E. Schwartz]
+  venue: ACL 2026
+  year: 2026
+  type: conference
+  note: Oral
+  areas: [efficient-learning, foundation-models]
+  links: {openreview: "https://openreview.net/forum?id=JP7NNuHG8O", arxiv: "https://arxiv.org/abs/2510.19496", code: "https://github.com/mkimhi/CARES", project: "https://mkimhi.github.io/CARES/"}
+  also: Also presented at the AdaptFM workshop, ICML 2026.
+  selected: true
+  featured: true
+  image: assets/img/pubs/cares.jpg
+  summary: >-
+    Vision-language models usually process every image at high resolution, although many
+    questions do not need it. CARES is a small preprocessing module, built on a 350M-parameter
+    VLM, that looks at the image and the question and predicts the lowest resolution at which
+    the target model still answers correctly. It preserves task performance while cutting
+    compute by up to 80%.
+  abstract: >-
+    Large vision-language models (VLMs) commonly process images at native or high resolution to
+    remain effective across tasks. This inflates visual tokens ofter to 97-99% of total tokens,
+    resulting in high compute and latency, even when low-resolution images would suffice. We
+    introduce \emph{CARES}-a \textbf{C}ontext-\textbf{A}ware \textbf{R}esolution
+    \textbf{S}elector, a lightweight preprocessing module that, given an image-query pair,
+    predicts the \emph{minimal} sufficient input resolution. CARES uses a compact VLM (350M) to
+    extract features and predict when a target pretrained VLM's response converges to its peak
+    ability to answer correctly. Though trained as a discrete classifier over a set of optional
+    resolutions, CARES interpolates continuous resolutions at inference for fine-grained
+    control. Across five multimodal benchmarks spanning documents and natural images, as well as
+    diverse target VLMs, CARES preserves task performance while reducing compute by up to 80%.
+
+- id: flash
+  title: "FLASH: Flexible Learning of Adaptive Sampling from History in Temporal Graph Neural Networks"
+  authors: [O. Feldman, K. S. I. Mantri, C. B. Schoenlieb, C. Baskin, M. Eliasof]
+  venue: IJCAI-ECAI 2026
+  year: 2026
+  type: conference
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2504.07337"}
+  featured: true
+  selected: true
+  image: assets/img/pubs/flash.jpg
+  summary: >-
+    Temporal graph networks predict future links from a node's past interactions, but long
+    histories are expensive, so models keep only some neighbours using fixed rules such as most
+    recent or uniform sampling. FLASH learns which past interactions to keep, adapts to the
+    graph, plugs into existing models and is trained end to end with a self-supervised ranking
+    loss.
+  abstract: >-
+    Aggregating temporal signals from historic interactions is a key step in future link
+    prediction on dynamic graphs. However, incorporating long histories is resource-intensive.
+    Hence, temporal graph neural networks (TGNNs) often rely on historical neighbors sampling
+    heuristics such as uniform sampling or recent neighbors selection. These heuristics are
+    static and fail to adapt to the underlying graph structure. We introduce FLASH, a learnable
+    and graph-adaptive neighborhood selection mechanism that generalizes existing heuristics.
+    FLASH integrates seamlessly into TGNNs and is trained end-to-end using a self-supervised
+    ranking loss. We provide theoretical evidence that commonly used heuristics hinder TGNNs
+    performance, motivating our design. Extensive experiments across multiple benchmarks
+    demonstrate consistent and significant performance improvements for TGNNs equipped with
+    FLASH.
+
+- id: structured-diffusion-bridges
+  title: "Structured Diffusion Bridges: Inductive Bias for Denoising Diffusion Bridges"
+  authors: [E. Kosman, G. Serussi, C. Baskin]
+  venue: ICML 2026
+  year: 2026
+  type: conference
+  links: {arxiv: "https://arxiv.org/abs/2605.02973", openreview: "https://openreview.net/forum?id=nWI6lV7BvA"}
+  areas: [efficient-learning]
+  selected: true
+  featured: true
+  image: assets/img/pubs/structured-diffusion-bridges.jpg
+  summary: >-
+    Translating between modalities is under-constrained: many different mappings produce the
+    same marginals. Structured Diffusion Bridges describe the space of admissible solutions and
+    narrow it with alignment constraints, so that paired examples become optional. The method
+    comes close to fully paired quality with far fewer pairs, and still works with none.
+  abstract: >-
+    Modality translation is inherently under-constrained, as multiple cross-modal mappings may
+    yield the same marginals. Recent work has shown that diffusion bridges are effective for
+    this task. However, most existing approaches rely on fully paired datasets, thereby imposing
+    a single data-driven constraint. We propose a diffusion-bridge framework that characterizes
+    the space of admissible solutions and restricts it via alignment constraints, treating
+    paired supervision as an optional heuristic rather than a prerequisite. We validate our
+    method on synthetic and real modality translation benchmarks across unpaired, semi-paired,
+    and paired regimes, showing consistent performance across supervision levels. Notably,
+    \textbf{it achieves near fully-paired quality with a substantial relaxation in pairing
+    requirements, and remaining applicable in the unpaired regime}. These results highlight
+    diffusion bridges as a flexible foundation for modality translation beyond fully paired
+    data.
+
+- id: herbench
+  title: "HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering"
+  authors: [D. Ben-Ami, G. Serussi, K. Cohen, C. Baskin]
+  venue: CVPR 2026
+  year: 2026
+  type: conference
+  links: {arxiv: "https://arxiv.org/abs/2512.14870", project: "https://herbench.github.io/", paper: "https://openaccess.thecvf.com/content/CVPR2026/papers/Ami_HERBench_A_Benchmark_for_Multi-Evidence_Integration_in_Video_Question_Answering_CVPR_2026_paper.pdf", code: "https://github.com/DanBenAmi/HERBench", data: "https://huggingface.co/datasets/DanBenAmi/HERBench"}
+  areas: [world-models, foundation-models]
+  selected: true
+  featured: true
+  image: assets/img/pubs/herbench.jpg
+  summary: >-
+    A video question answering benchmark in which no question can be answered from a single
+    frame or from language priors: each one needs several separate pieces of evidence spread
+    across the video. Its 12 tasks cover four families of reasoning, and it separates two ways
+    Video-LLMs fail: frame selectors that miss key evidence, and models that cannot combine the
+    evidence even when all of it is provided.
+  abstract: >-
+    Video Large Language Models (Video-LLMs) are improving rapidly, yet current Video Question
+    Answering (VideoQA) benchmarks often admit single-cue shortcuts, under-testing reasoning
+    that must integrate evidence across time. We introduce HERBench, a benchmark designed to
+    make multi-evidence integration unavoidable: each question requires at least three
+    non-overlapping cues drawn from distinct video segments. HERBench contains 26,806 five-way
+    multiple-choice questions across 12 compositional tasks. To make evidential demand
+    measurable, we introduce the Minimum Required Frame-Set (MRFS), the smallest number of
+    frames a model must fuse to answer correctly, and show that HERBench imposes higher
+    evidential demand than prior benchmarks. Evaluating 13 state-of-the-art Video-LLMs yields
+    only 31-42% accuracy, only modestly above the 20\% random-guess baseline. We disentangle
+    this failure into two critical bottlenecks: (1) a retrieval deficit, where frame selectors
+    overlook key evidence, and (2) a fusion deficit, where models fail to integrate information
+    even when all necessary evidence is provided. HERBench thus provides a principled benchmark
+    for studying robust multi-evidence video understanding.
+
+- id: gs-registration
+  title: "Cross-Instance Gaussian Splatting Registration via Geometry-Aware Feature-Guided Alignment"
+  authors: [R. Amoyal, O. Freifeld, C. Baskin]
+  venue: CVPR 2026
+  year: 2026
+  type: conference
+  links: {arxiv: "https://arxiv.org/abs/2603.21936", project: "https://bgu-cs-vil.github.io/GSA-project/", code: "https://github.com/BGU-CS-VIL/GSA"}
+  areas: []
+  selected: true
+  image: assets/img/pubs/gs-registration.jpg
+  abstract: >-
+    We present Gaussian Splatting Alignment (GSA), a novel method for aligning two independent
+    3D Gaussian Splatting (3DGS) models via a similarity transformation (rotation, translation,
+    and scale), even when they are of different objects in the same category (e.g., different
+    cars). In contrast, existing methods can only align 3DGS models of the same object (e.g.,
+    the same car) and often must be given true scale as input, while we estimate it
+    successfully. GSA leverages viewpoint-guided spherical map features to obtain robust
+    correspondences and introduces a two-step optimization framework that aligns 3DGS models
+    while keeping them fixed. First, we apply an iterative feature-guided absolute orientation
+    solver as our coarse registration, which is robust to poor initialization (e.g., 180 degrees
+    misalignment or a 10x scale gap). Next, we use a fine registration step that enforces
+    multi-view feature consistency, inspired by inverse radiance-field formulations. The first
+    step already achieves state-of-the-art performance, and the second further improves results.
+    In the same-object case, GSA outperforms prior works, often by a large margin, even when the
+    other methods are given the true scale. In the harder case of different objects in the same
+    category, GSA vastly surpasses them, providing the first effective solution for
+    category-level 3DGS registration and unlocking new applications. Project webpage:
+    https://bgu-cs-vil.github.io/GSA-project/
+
+- id: edje
+  title: "Efficient Discriminative Joint Encoders for Large Scale Vision-Language Reranking"
+  authors: [M. Keren Taraday, S. Wagner, C. Baskin]
+  venue: ICLR 2026
+  year: 2026
+  type: conference
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2510.06820", project: "https://shahafwa.github.io/EDJE/", code: "https://github.com/shahafwa/EDJE"}
+  selected: true
+  image: assets/img/pubs/edje.jpg
+  abstract: >-
+    Multimodal retrieval still leans on embedding-based models like CLIP for fast vector search
+    over pre-computed image embeddings. Yet, unlike text retrieval, where joint-encoder
+    rerankers are standard, comparable vision-language rerankers are largely absent. We find
+    that seminal joint encoders such as BLIP are severely bottlenecked by an expensive visual
+    feature-extraction stage, preventing practical deployment at scale. Motivated by this
+    bottleneck, we introduce EDJE, an Efficient Discriminative Joint Encoder that precomputes
+    vision tokens offline and compresses them via a lightweight attention-based adapter, so
+    online inference runs only a compact joint encoder over a small set of visual tokens plus
+    the text. EDJE preserves strong retrieval performance while drastically reducing storage and
+    online compute, enabling high-throughput inference. Specifically, EDJE processes 50k
+    image--text pairs/second while requiring 49kB of disk storage per image, matching prior art
+    on Flickr (zero-shot) and COCO (fine-tuned) retrieval.
+
+- id: navis
+  title: "Revisiting Node Affinity Prediction in Temporal Graphs"
+  authors: [O. Feldman, K. S. I. Mantri, M. Eliasof, C. Baskin]
+  venue: ICLR 2026
+  year: 2026
+  type: conference
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2510.06940", code: "https://github.com/orfeld415/NAVIS"}
+  selected: true
+  image: assets/img/pubs/navis.jpg
+  abstract: >-
+    Node affinity prediction is a common task that is widely used in temporal graph learning
+    with applications in social and financial networks, recommender systems, and more. Recent
+    works have addressed this task by adapting state-of-the-art dynamic link property prediction
+    models to node affinity prediction. However, simple heuristics, such as Persistent Forecast
+    or Moving Average, outperform these models. In this work, we analyze the challenges in
+    training current Temporal Graph Neural Networks for node affinity prediction and suggest
+    appropriate solutions. Combining the solutions, we develop NAViS - Node Affinity prediction
+    model using Virtual State, by exploiting the equivalence between heuristics and state space
+    models. While promising, training NAViS is non-trivial. Therefore, we further introduce a
+    novel loss function for node affinity prediction. We evaluate NAViS on TGB and show that it
+    outperforms the state-of-the-art, including heuristics. Our source code is available at
+    https://github.com/orfeld415/NAVIS
+
+- id: t1-pilot
+  title: "T1-PILOT: Physics-Informed Learned Optimized Trajectories for T1 Mapping Acceleration"
+  authors: [T. Shor, M. Freiman, C. Baskin, A. Bronstein]
+  venue: MIDL 2026
+  year: 2026
+  type: conference
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2502.20333", code: "https://github.com/tamirshor7/T1-PILOT"}
+  image: assets/img/pubs/t1-pilot.jpg
+
+- id: r3-deraining
+  title: "R3: Reconstruction, Raw, and Rain: Deraining Directly in the Bayer Domain"
+  authors: [N. Rothschild, M. Kimhi, A. Mendelson, C. Baskin]
+  venue: WACV 2026
+  year: 2026
+  type: conference
+  areas: []
+  links: {arxiv: "https://arxiv.org/abs/2509.24022"}
+  image: assets/img/pubs/r3-deraining.jpg
+
+- id: weight-space-attacks
+  title: "Adversarial Attacks in Weight-Space Classifiers"
+  authors: [T. Shor, E. Fetaya, C. Baskin, A. Bronstein]
+  venue: Transactions on Machine Learning Research (TMLR), 2026
+  year: 2026
+  type: journal
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/2502.20314", code: "https://github.com/tamirshor7/Parameter-Space-Attack-Suite"}
+  also: An earlier version was a spotlight at the ICLR 2025 Workshop on Weight Space Learning.
+  image: assets/img/pubs/weight-space-attacks.jpg
+  abstract: >-
+    Implicit Neural Representations (INRs) have been recently garnering increasing interest in
+    various research fields, mainly due to their ability to represent large, complex data in a
+    compact, continuous manner. Past work further showed that numerous popular downstream tasks
+    can be performed directly in the INR parameter-space. Doing so can substantially reduce the
+    computational resources required to process the represented data in their native domain. A
+    major difficulty in using modern machine-learning approaches, is their high susceptibility
+    to adversarial attacks, which have been shown to greatly limit the reliability and
+    applicability of such methods in a wide range of settings. In this work, we perform an
+    in-depth security analysis of the behavior of weight-space classifiers under adversarial
+    attacks. Our study reveals that parameter-space models trained for classification exhibit
+    increased robustness to standard white-box adversarial attacks compared to standard
+    classifiers that operate in the original signal space. This is achieved without the need of
+    any robust training. We source this robust behavior to the phenomenon of
+    gradient-obfuscation promoted during the INR optimization process, and pinpoint the
+    limitations of this robustness under alternative adversarial approaches. To support our
+    claims, we develop a novel suite of adversarial attacks targeting parameter-space
+    classifiers, and furthermore analyze practical considerations of such attacks.
+
+- id: acoustic-localization-attacks
+  title: "On Adversarial Attacks In Acoustic Localization"
+  authors: [T. Shor, C. Baskin, A. Bronstein]
+  venue: Transactions on Machine Learning Research (TMLR), 2026
+  year: 2026
+  type: journal
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/2502.20325"}
+  image: assets/img/pubs/acoustic-localization-attacks.jpg
+
+- id: retinal-layout-aware
+  title: "Enhancing Retinal Vessel Segmentation Generalization via Layout-Aware Generative Modelling"
+  authors: [J. Fhima, J. Van Eijgen, L. Beeckmans, T. Jacobs, M. Freiman, L. F. Nakayama, I. Stalmans, C. Baskin, J. Behar]
+  venue: "Machine Learning: Health, 2026 (accepted)"
+  year: 2026
+  type: journal
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2503.01190"}
+  image: assets/img/pubs/retinal-layout-aware.jpg
+  abstract: >-
+    Generalization in medical segmentation models is challenging due to limited annotated
+    datasets and imaging variability. To address this, we propose Retinal Layout-Aware Diffusion
+    (RLAD), a novel diffusion-based framework for generating controllable layout-aware images.
+    RLAD conditions image generation on multiple key layout components extracted from real
+    images, ensuring high structural fidelity while enabling diversity in other components.
+    Applied to retinal fundus imaging, we augmented the training datasets by synthesizing paired
+    retinal images and vessel segmentations conditioned on extracted blood vessels from real
+    images, while varying other layout components such as lesions and the optic disc.
+    Experiments demonstrated that RLAD-generated data improved generalization in retinal vessel
+    segmentation by up to 8.1%. Furthermore, we present REYIA, a comprehensive dataset
+    comprising 586 manually segmented retinal images. To foster reproducibility and drive
+    innovation, both our code and dataset will be made publicly accessible.
+
+- id: awares
+  title: "Look Where It Matters: High-Resolution Crops Retrieval for Efficient VLMs"
+  authors: [N. Shabtay, M. Kimhi, A. Spector, S. Haray, E. Rivlin, C. Baskin, R. Giryes, E. Schwartz]
+  venue: DocInsights workshop, EMNLP 2026
+  year: 2026
+  type: workshop
+  note: Best Paper Award
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2603.16932", project: "https://nimrodshabtay.github.io/AwaRes", code: "https://github.com/NimrodShabtay/AwaRes"}
+  selected: true
+  also: Also presented at the MMFM5 workshop, CVPR 2026.
+  featured: true
+  image: assets/img/pubs/awares.jpg
+  summary: >-
+    AwaRes starts from a low-resolution view of the image and uses tool-calling to request only
+    the high-resolution crops that the question needs. Across six benchmarks it matches the
+    accuracy of full high-resolution input (80.3%) while using 36% of the visual tokens.
+  abstract: >-
+    Vision-language models (VLMs) typically process images at a native high-resolution, forcing
+    a trade-off between accuracy and computational efficiency: high-resolution inputs capture
+    fine details but incur significant computational costs, while low-resolution inputs advocate
+    for efficiency, they potentially miss critical visual information, like small text. We
+    present AwaRes, a spatial-on-demand framework that resolves this accuracy-efficiency
+    trade-off by operating on a low-resolution global view and using tool-calling to retrieve
+    only high-resolution segments needed for a given query. We construct supervised data
+    automatically: a judge compares low- vs.\ high-resolution answers to label whether cropping
+    is needed, and an oracle grounding model localizes the evidence for the correct answer,
+    which we map to a discrete crop set to form multi-turn tool-use trajectories. We train our
+    framework with cold-start SFT followed by multi-turn GRPO with a composite reward that
+    combines semantic answer correctness with explicit crop-cost penalties. Project page:
+    https://nimrodshabtay.github.io/AwaRes
+
+- id: providing-context
+  title: "Providing Context: Enriching Graph Learning Using Language Model Priors"
+  authors: [Z. Mor, R. Mahlab, C. Baskin, M. Eliasof]
+  venue: Graph Foundation Models workshop, ICML 2026
+  year: 2026
+  type: workshop
+  areas: [graphs, foundation-models]
+
+- id: bankcodec
+  title: "BankCodec: Compact Memory Banks for Multi-Turn Novel View Synthesis"
+  authors: [G. Serussi, C. Baskin]
+  venue: From Frames to Stories workshop, ICML 2026
+  year: 2026
+  type: workshop
+  areas: [world-models, efficient-learning]
+  links: {openreview: "https://openreview.net/forum?id=rk0IXch4hW"}
+  summary: >-
+    Multi-turn novel view synthesis builds a scene one view at a time, which makes it a testbed
+    for long-horizon video generation. BankCodec reads the retrieved past views with learned
+    queries and writes a compact, fixed-size memory bank: on the Memory-V2V benchmark the
+    generator reads 42 memory tokens instead of 16,380.
+
+- id: you-had-one-job
+  title: "You Had One Job: Per-Task Quantization Using LLMs' Hidden Representations"
+  authors: [A. LeVi, R. Lapid, R. Himelstein, C. Baskin, R. Shwartz Ziv, A. Mendelson]
+  venue: AdaptFM workshop, ICML 2026
+  year: 2026
+  type: workshop
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2511.06516", openreview: "https://openreview.net/forum?id=r01XsoS9Wu"}
+  image: assets/img/pubs/you-had-one-job.jpg
+  abstract: >-
+    Many LLM applications require only narrow capabilities, yet standard post-training
+    quantization (PTQ) methods allocate precision without considering the target task. This can
+    waste bits on layers that are less relevant to the task signal while over-compressing layers
+    that are critical for downstream behavior. We propose Task-Aware Quantization (TAQ), a
+    training-free, weight-only mixed-precision PTQ framework that uses a small set of unlabeled
+    task calibration prompts to allocate higher precision to task-relevant transformer layers
+    under a fixed bit budget. TAQ estimates layer importance from hidden representations and
+    output sensitivity, and we instantiate it with three scoring rules: TAQ-IS, based on
+    activation information and stability; TAQ-KL, based on output-distribution sensitivity under
+    a quantization-noise proxy; and TAQ-O, a label-informed oracle diagnostic for analyzing
+    layer sensitivity. Across several benchmarks, TAQ outperforms task-agnostic baselines such
+    in most settings, with especially strong gains in the accuracy--memory ratio. We further
+    validate that these gains translate to real deployment behavior through hardware throughput
+    and latency measurements, and analyze calibration robustness and residual-stream error
+    propagation. Overall, TAQ turns mixed-precision PTQ from a model-centric compression step
+    into a task-conditioned precision-allocation problem. A reference implementation is
+    available at
+    \href{https://anonymous.4open.science/r/TAQ-9217/README.md}{\includegraphics[height=1em]{imgs/github-mark.png}}.
+
+- id: waveclip
+  title: "WAVECLIP: Wavelet Tokenization for Adaptive-Resolution CLIP"
+  authors: [M. Kimhi, E. Koifman, E. Rivlin, E. Schwartz, C. Baskin]
+  venue: MMFM5 workshop, CVPR 2026
+  year: 2026
+  type: workshop
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2509.21153"}
+  image: assets/img/pubs/waveclip.jpg
+  abstract: >-
+    We introduce WAVECLIP, a single unified model for adaptive resolution inference in CLIP,
+    enabled by wavelet-based tokenization. WAVECLIP replaces standard patch embeddings with a
+    multi-level wavelet decomposition, enabling the model to process images coarse to fine while
+    naturally supporting multiple resolutions within the same model. At inference time, the
+    model begins with low resolution tokens and refines only when needed, using key-value
+    caching and causal cross-level attention to reuse computation, effectively introducing to
+    the model only new information when needed. We evaluate WAVECLIP in zero-shot
+    classification, demonstrating that a simple confidence-based gating mechanism enables
+    adaptive early exits. This allows users to dynamically choose a compute-accuracy trade-off
+    using a single deployed model. Our approach requires only lightweight distillation from a
+    frozen CLIP teacher and achieves competitive accuracy with significant computational
+    savings.
+
+- id: different-tasks-different-timesteps
+  title: "Different Tasks, Different Timesteps: Temporal Task-Aware Quantization for Diffusion Language Models"
+  authors: [O. Avivi, E. Rahimi, A. Mendelson, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.31198", project: "https://ofekavivi.github.io/T2Quant/"}
+  image: assets/img/pubs/different-tasks-different-timesteps.jpg
+  abstract: >-
+    Diffusion Language Models (DLMs) introduce unique quantization challenges due to their
+    iterative denoising process. In this work, we reveal that quantization sensitivity is both
+    taskand time-dependent, with different downstream tasks exhibiting distinct precision
+    requirements across denoising steps. We further show that these patterns can be predicted
+    without groundtruth labels or task-specific evaluation metrics. Building on these findings,
+    we introduce T 2Quant, a task and time-aware mixedprecision quantization framework that uses
+    a label-free sensitivity signal to optimally allocate activation precision across denoising
+    steps under a fixed bit-width budget. Extensive experiments across three DLMs and six
+    benchmarks demonstrate that T 2Quant consistently improves the average accuracy of existing
+    quantization methods, achieving gains of up to 6.7 percentage points under the same budget.
+
+- id: on-the-spot
+  title: "On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction"
+  authors: [E. Shlomi, E. Rahimi, A. Mendelson, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.22543", project: "https://eliezer318.github.io/SPOT-dLLM/", code: "https://github.com/Eliezer318/SPOT-dLLM"}
+  image: assets/img/pubs/on-the-spot.jpg
+  abstract: >-
+    Diffusion language models (DLMs) promise parallel text generation, but in practice face an
+    unresolved speed-quality trade-off. Exact decoding fills in only one masked position per
+    model pass, while faster multi-token decoding schemes are lossy. Speculative decoding is the
+    standard lossless acceleration for autoregressive models. However, it does not transfer
+    directly to DLMs, which must choose both what to generate and where. We show that this order
+    is the missing piece: the model's own predictions from the previous pass already give the
+    right token at over $90\%$ of positions, but not which position comes next. We introduce
+    Speculating Positions Order Trajectory (SPOT), a 0.62M-parameter model that reads only the
+    target's output distributions, predicts this order and proposes a tree of candidate
+    continuations, which the target verifies in a single pass by state equality. Coupled-noise
+    match, which shares Gumbel noise between drafter and target, keeps this verification exact
+    at any temperature. This approach also inspired us to introduce SPOT-Sets for dynamic
+    threshold decoding, where a pass commits several positions: SPOT-Sets drafts whole commit
+    sets together with their tokens. Our comprehensive experiments show that SPOT cuts target
+    passes by up to $6.8\times$ and reaches up to $3.4\times$ the throughput of standard
+    decoding on SDAR-8B, matching or beating the calibrated and training-free drafting baselines
+    in every task and budget at $T=0$ and $T=1$. In addition, we show that SPOT's learned
+    drafter transfers across models, demonstrating successful transfer across six different
+    DLMs; with a light calibration, the SPOT-Sets drafter transfers as well. On top of dynamic
+    threshold decoding, SPOT-Sets improves the throughput of SDAR-8B by 59% on average over the
+    threshold decoder alone. Project page: https://eliezer318.github.io/SPOT-dLLM/
+
+- id: wire
+  title: "WIRE: Weight Space Implicit Representation Encoding of Frozen Video LLMs"
+  authors: [A. Ali, T. Zoabi, L. Wolf, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.17355", code: "https://github.com/AmeenAli/WIRE", project: "https://ameenali.github.io/wire/"}
+  image: assets/img/pubs/wire.jpg
+  abstract: >-
+    Video language models represent a video as a long sequence of visual embeddings in a
+    decoder's input. Every visual embedding is processed by every decoder layer during prefill,
+    stored in the key value cache, and attended by every generated token, so a long video raises
+    prefill, memory, and generation cost at once. We present WIRE (Weight Space Implicit
+    Representation Encoding), which reduces this recurring cost by moving part of the video
+    conditioned computation of a frozen video language model from its input activations into a
+    temporary low rank update of its weights. WIRE keeps a short explicit visual context, so the
+    update acts as a correction rather than a replacement of the video. WIRE first compresses
+    the full resolution embeddings of each frame into a small set of carrier tokens using a
+    question conditioned bidirectional selective scan, and physically contracts the decoder
+    input so every decoder layer, cache entry, and decoding step operates on the shorter
+    sequence. Hypernetworks at selected decoder layers read the compressed forward pass together
+    with a readout of the full resolution features removed by contraction and generate LoRA
+    updates to the attention and feedforward projections. The updates are merged after prefill,
+    so autoregressive decoding runs the unmodified frozen backbone. On Qwen3-VL-8B, WIRE with 16
+    carrier tokens per frame contracts the visual stream by $3.5\times$, reduces decoder prefill
+    time by $3.35\times$ at 256 frames and $4.14\times$ at 1024 frames, shrinks the key value
+    cache proportionally, and keeps per token decoding latency approximately constant. Across
+    nine benchmark settings at 256 frames, it obtains the highest average accuracy among
+    efficient video language models we evaluate under a common 256 frame budget.
+
+- id: vedje
+  title: "VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval"
+  authors: [S. Wagner, G. Serussi, D. Ben Ami, T. Galanti, C. Baskin]
+  venue: AdaptFM workshop, ICML 2026
+  year: 2026
+  type: workshop
+  areas: [world-models, efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.11850", openreview: "https://openreview.net/forum?id=ZqB0Ab4juk", project: "https://gabrieleserussi.github.io/vedje/", code: "https://github.com/GabrieleSerussi/vedje"}
+  featured: true
+  selected: true
+  image: assets/img/pubs/vedje.jpg
+  summary: >-
+    A reranker for video-text retrieval. Each video is compressed once, offline, into a short
+    ordered cache of frame features; at query time a 33M-parameter joint encoder reads the query
+    together with that cache. On MSR-VTT it raises the text-to-video R@1 of a fine-tuned
+    VideoCLIP-XL from 56.2 to 59.8.
+  abstract: >-
+    Finding the right video often requires distinguishing similar scenes in which different
+    events occur. Joint matching improves retrieval, but processing rich video representations
+    for each query is costly. VEDJE compresses features within sampled frames while keeping
+    their representations separate in a reusable cache. Feature-change prediction supplies an
+    auxiliary training signal that improves retrieval from the compressed cache without adding
+    work at query time. On MSR-VTT, MSVD, DiDeMo, and ActivityNet, VEDJE improves R@1 over
+    matched first-stage retrievers in both retrieval directions. On MSR-VTT, it reaches 59.8
+    text-to-video R@1 with a fine-tuned VideoCLIP-XL first stage. In the VideoPrism
+    configuration, shrinking the per-video cache fourfold to 12 KiB preserves text-to-video
+    recall within 0.2 points. These results show that accurate video search can operate on
+    compact evidence, encoded once and reused as new queries arrive.
+
+- id: have-i-seen-enough
+  title: "Have I Seen Enough? Frozen Video-Language Models Encode Evidence Readiness"
+  authors: [D. Ben-Ami, K. Cohen, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [world-models, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.08560", project: "https://danbenami.github.io/have-i-seen-enough/"}
+  image: assets/img/pubs/have-i-seen-enough.jpg
+  summary: >-
+    A streaming video-language model has to decide not only what to answer, but whether the
+    evidence for the question has arrived yet. The paper shows that frozen models already carry
+    this as a linearly readable signal, distinct from their confidence, and turns it into an
+    answer-timing policy that improves accuracy by up to 9.75 points at matched video duration.
+  abstract: >-
+    Streaming video-language models must decide not only what to answer, but whether the
+    evidence needed for the current question has arrived. Existing systems learn that decision
+    as a separate trigger; we ask whether an unmodified model already computes it. We show that
+    frozen VideoLLMs carry a linearly readable evidence-readiness signal, labelled from
+    timestamped evidence rather than from model output. It decodes in all seven models of a
+    shared byte-identical evaluation (AUROC 0.733-0.905 under the strictest not-ready sampling,
+    where a fitted clock is near chance), and a probe fitted without any of a benchmark family's
+    footage still reads that family. It is question-conditioned: on byte-identical windows,
+    changing only the question reverses the readout on 66.1% of pairs, while every
+    question-blind control is at chance by construction. The model can answer incorrectly and
+    still encode readiness: AUROC remains 0.722 among wrong answers. Readiness also beats
+    uncertainty estimators and their supervised combination on latency-matched answer selection,
+    and tracks independent human judgments more closely than confidence. Released streaming
+    triggers are also linear readouts, yet a trained trigger read on its own base model's
+    activations is approximately orthogonal to readiness and decodes it far less accurately than
+    a probe. We turn the readout into Readiness Gating, an answer-timing policy that improves
+    accuracy by up to +9.75 pp at matched video duration with negligible computational overhead.
+    How much it gains varies with the accuracy headroom the task makes available: across 26
+    configurations the gain tracks that headroom, and an intervention that moves it over
+    identical pixels moves the gain with it.
+
+- id: cxr-retrieve
+  title: "CXR-Retrieve: Compositional Text-to-Image Retrieval in Chest Radiography"
+  authors: [T. Erez, M. Kimhi, C. Baskin, E. Rivlin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2607.27779"}
+  image: assets/img/pubs/cxr-retrieve.jpg
+  abstract: >-
+    Large chest radiography archives are difficult to search because most studies are paired
+    only with free-text reports rather than structured clinical annotations. Vision-language
+    models offer a natural interface for text-to-image retrieval, but current biomedical models
+    are primarily optimized for report-to-image matching rather than for satisfying short
+    clinical search queries. This creates an objective mismatch: a model may retrieve images
+    related to words in the query while failing to satisfy the full clinical constraint,
+    especially for conjunctions and negations such as ``atelectasis and no pneumonia.'' We
+    introduce CXR-Retrieve, a structured benchmark for compositional chest X-ray text-to-image
+    retrieval. The benchmark contains 5,159 test images from the official test-split of
+    MIMIC-CXR-JPG and 145 textual queries spanning single and conjunction findings, both
+    positive and negative. Relevance is defined by whether a retrieved image satisfies all
+    asserted pathology constraints, rather than by whether it matches a paired report. We
+    further propose a label-aware contrastive fine-tuning objective for clinical retrieval. Our
+    method attracts image-text pairs with compatible asserted pathology constraints, including
+    shared confirmed absences, while explicitly repelling contradictory pairs. Starting from the
+    in-domain CXR-CLIP checkpoint, our method improves Precision@5 over CXR-CLIP by 8.5
+    percentage points on two-pathology conjunctions and by 22.0 percentage points on negation
+    queries. These results show that reliable chest X-ray retrieval requires training objectives
+    that model not only which findings are mentioned, but also how they are clinically asserted.
+
+- id: breaking-the-bubble
+  title: "Breaking the Bubble: Asynchronous Pipeline Parallel Training with Bounded Weight Inconsistency"
+  authors: [I. Elam, E. Rahimi, A. Mendelson, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2606.07881", code: "https://github.com/ItayElam/PACI"}
+  image: assets/img/pubs/breaking-the-bubble.jpg
+  abstract: >-
+    Pipeline parallelism is essential for training large neural networks, but existing schedules
+    trade off throughput, memory, and optimization consistency. Synchronous pipelines preserve
+    forward/backward weight consistency but suffer from bubbles; asynchronous pipelines remove
+    bubbles but introduce weight-version mismatch, typically requiring weight stashing,
+    prediction, or correction mechanisms. We introduce PACI (Pipeline Asynchronous training with
+    Controlled Inconsistency), a bubble-free asynchronous pipeline method that bounds
+    forward/backward version drift without weight stashing, prediction, additional parameter
+    copies, or global synchronization. The key idea is to use local gradient accumulation as a
+    version-control mechanism: by slowing parameter-version evolution relative to pipeline
+    delay, PACI limits the number of optimizer updates crossed by any micro-batch while
+    preserving steady-state utilization. In GPT-style language-model pretraining, PACI matches
+    the stability and final perplexity of synchronous 1F1B-flush, retains the same peak memory
+    footprint, achieves fully utilized pipeline throughput, and improves training
+    time-to-accuracy by up to $1.69\times$ over the fastest flush baseline. These results show
+    that forward/backward inconsistency need not be eliminated: when explicitly bounded, it can
+    be safely traded for substantial efficiency gains.
+
+- id: pregen
+  title: "PREGEN: Uncovering Latent Thoughts in Composed Video Retrieval"
+  authors: [G. Serussi, D. Vainshtein, J. Kouchly, D. Di Castro, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2601.13797"}
+  image: assets/img/pubs/pregen.jpg
+  summary: >-
+    Composed video retrieval finds a video from a reference video plus a text that describes the
+    change. PREGEN keeps a pre-trained vision-language model frozen, reads its hidden states
+    across layers before it generates any text, and trains a light encoder on them, so it needs
+    neither VLM fine-tuning nor caption generation.
+  abstract: >-
+    Composed Video Retrieval (CoVR) aims to retrieve a video based on a query video and a
+    modifying text. Current CoVR methods fail to fully exploit modern Vision-Language Models
+    (VLMs), either using outdated architectures or requiring computationally expensive
+    fine-tuning and slow caption generation. We introduce PREGEN (PRE GENeration extraction), an
+    efficient and powerful CoVR framework that overcomes these limitations. Our approach
+    uniquely pairs a frozen, pre-trained VLM with a lightweight encoding model, eliminating the
+    need for any VLM fine-tuning. We feed the query video and modifying text into the VLM and
+    extract the hidden state of the final token from each layer. A simple encoder is then
+    trained on these pooled representations, creating a semantically rich and compact embedding
+    for retrieval. PREGEN significantly advances the state of the art, surpassing all prior
+    methods on standard CoVR benchmarks with substantial gains in Recall@1 of +27.23 and +69.59.
+    Our method demonstrates robustness across different VLM backbones and exhibits strong
+    zero-shot generalization to more complex textual modifications, highlighting its
+    effectiveness and semantic capabilities.
+
+# ---------------------------------------------------------------- 2025
+- id: ditask
+  title: "DiTASK: Multi-Task Fine-Tuning with Diffeomorphic Transformations"
+  authors: [K. S. I. Mantri, C. B. Schoenlieb, B. Ribeiro, C. Baskin, M. Eliasof]
+  venue: CVPR 2025
+  year: 2025
+  type: conference
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2502.06029", code: "https://github.com/ipsitmantri/DiTASK", project: "https://ditask-mtl.github.io/"}
+  selected: true
+  image: assets/img/pubs/ditask.jpg
+  abstract: >-
+    Pre-trained Vision Transformers now serve as powerful tools for computer vision. Yet,
+    efficiently adapting them for multiple tasks remains a challenge that arises from the need
+    to modify the rich hidden representations encoded by the learned weight matrices, without
+    inducing interference between tasks. Current parameter-efficient methods like LoRA, which
+    apply low-rank updates, force tasks to compete within constrained subspaces, ultimately
+    degrading performance. We introduce DiTASK a novel Diffeomorphic Multi-Task Fine-Tuning
+    approach that maintains pre-trained representations by preserving weight matrix singular
+    vectors, while enabling task-specific adaptations through neural diffeomorphic
+    transformations of the singular values. By following this approach, DiTASK enables both
+    shared and task-specific feature modulations with minimal added parameters. Our theoretical
+    analysis shows that DITASK achieves full-rank updates during optimization, preserving the
+    geometric structure of pre-trained features, and establishing a new paradigm for efficient
+    multi-task learning (MTL). Our experiments on PASCAL MTL and NYUD show that DiTASK achieves
+    state-of-the-art performance across four dense prediction tasks, using 75% fewer parameters
+    than existing methods. Our code is available [here](https://github.com/ipsitmantri/DiTASK).
+
+- id: cri-jailbreak
+  title: "Jailbreak Attack Initializations as Extractors of Compliance Directions"
+  authors: [A. Levi, R. Himelstein, Y. Nemcovsky, A. Mendelson, C. Baskin]
+  venue: Findings of EMNLP 2025
+  year: 2025
+  type: conference
+  areas: [safety, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2502.09755", project: "https://amit1221levi.github.io/CRI-Jailbreak-Init-LLMs-evaluation", code: "https://github.com/wr0om/Compliance-Refusal-Initialization"}
+  image: assets/img/pubs/cri-jailbreak.jpg
+  abstract: >-
+    Safety-aligned LLMs respond to prompts with either compliance or refusal, each corresponding
+    to distinct directions in the model's activation space. Recent works show that initializing
+    attacks via self-transfer from other prompts significantly enhances their performance.
+    However, the underlying mechanisms of these initializations remain unclear, and attacks
+    utilize arbitrary or hand-picked initializations. This work presents that each
+    gradient-based jailbreak attack and subsequent initialization gradually converge to a single
+    compliance direction that suppresses refusal, thereby enabling an efficient transition from
+    refusal to compliance. Based on this insight, we propose CRI, an initialization framework
+    that aims to project unseen prompts further along compliance directions. We demonstrate our
+    approach on multiple attacks, models, and datasets, achieving an increased attack success
+    rate (ASR) and reduced computational overhead, highlighting the fragility of safety-aligned
+    LLMs. A reference implementation is available at:
+    https://amit1221levi.github.io/CRI-Jailbreak-Init-LLMs-evaluation.
+
+- id: codip
+  title: "Class-Conditioned Transformation for Enhanced Robust Image Classification"
+  authors: [T. Blau, R. Ganz, C. Baskin, M. Elad, A. Bronstein]
+  venue: WACV 2025
+  year: 2025
+  type: conference
+  areas: [safety]
+  links: {paper: "https://openaccess.thecvf.com/content/WACV2025/html/Blau_Class-Conditioned_Transformation_for_Enhanced_Robust_Image_Classification_WACV_2025_paper.html", arxiv: "https://arxiv.org/abs/2303.15409"}
+  image: assets/img/pubs/codip.jpg
+
+- id: robot-instance-segmentation
+  title: "Robot Instance Segmentation with Few Annotations for Grasping"
+  authors: [M. Kimhi, D. Vainshtein, C. Baskin, D. Di Castro]
+  venue: WACV 2025
+  year: 2025
+  type: conference
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2407.01302"}
+  image: assets/img/pubs/robot-instance-segmentation.jpg
+  abstract: >-
+    The ability of robots to manipulate objects relies heavily on their aptitude for visual
+    perception. In domains characterized by cluttered scenes and high object variability, most
+    methods call for vast labeled datasets, laboriously hand-annotated, with the aim of training
+    capable models. Once deployed, the challenge of generalizing to unfamiliar objects implies
+    that the model must evolve alongside its domain. To address this, we propose a novel
+    framework that combines Semi-Supervised Learning (SSL) with Learning Through Interaction
+    (LTI), allowing a model to learn by observing scene alterations and leverage visual
+    consistency despite temporal gaps without requiring curated data of interaction sequences.
+    As a result, our approach exploits partially annotated data through self-supervision and
+    incorporates temporal context using pseudo-sequences generated from unlabeled still images.
+    We validate our method on two common benchmarks, ARMBench mix-object-tote and OCID, where it
+    achieves state-of-the-art performance. Notably, on ARMBench, we attain an $\text{AP}_{50}$
+    of $86.37$, almost a $20\%$ improvement over existing work, and obtain remarkable results in
+    scenarios with extremely low annotation, achieving an $\text{AP}_{50}$ score of $84.89$ with
+    just $1 \%$ of annotated data compared to $72$ presented in ARMBench on the fully annotated
+    counterpart.
+
+- id: clear
+  title: "Conceptual Learning via Embedding Approximations for Reinforcing Interpretability and Transparency"
+  authors: [M. Dikter, T. Blau, C. Baskin]
+  venue: WACV 2025
+  year: 2025
+  type: conference
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2406.08840", code: "https://github.com/clearProject/CLEAR/tree/main"}
+  image: assets/img/pubs/clear.jpg
+  abstract: >-
+    Concept bottleneck models (CBMs) have emerged as critical tools in domains where
+    interpretability is paramount. These models rely on predefined textual descriptions,
+    referred to as concepts, to inform their decision-making process and offer more accurate
+    reasoning. As a result, the selection of concepts used in the model is of utmost
+    significance. This study proposes \underline{\textbf{C}}onceptual
+    \underline{\textbf{L}}earning via \underline{\textbf{E}}mbedding
+    \underline{\textbf{A}}pproximations for \underline{\textbf{R}}einforcing Interpretability
+    and Transparency, abbreviated as CLEAR, a framework for constructing a CBM for image
+    classification. Using score matching and Langevin sampling, we approximate the embedding of
+    concepts within the latent space of a vision-language model (VLM) by learning the scores
+    associated with the joint distribution of images and concepts. A concept selection process
+    is then employed to optimize the similarity between the learned embeddings and the
+    predefined ones. The derived bottleneck offers insights into the CBM's decision-making
+    process, enabling more comprehensive interpretations. Our approach was evaluated through
+    extensive experiments and achieved state-of-the-art performance on various benchmarks. The
+    code for our experiments is available at https://github.com/clearProject/CLEAR/tree/main
+
+- id: depth
+  title: "DEPTH: Discourse Education through Pre-Training Hierarchically"
+  authors: [Z. E. Bamberger, O. Glick, C. Baskin, Y. Belinkov]
+  venue: RepL4NLP workshop, NAACL 2025
+  year: 2025
+  type: workshop
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2405.07788", code: "https://github.com/zbambergerNLP/depth.git"}
+  image: assets/img/pubs/depth.jpg
+  abstract: >-
+    Language Models (LMs) struggle with linguistic understanding at the discourse level, even
+    though discourse patterns such as coherence, cohesion, and narrative flow are prevalent in
+    their pre-training data. To improve the discourse capabilities of LMs already at the
+    pre-training stage, we introduce DEPTH, an encoder-decoder model that learns latent
+    representations for sentences using a discourse-oriented pre-training objective. DEPTH
+    combines hierarchical sentence representations with two objectives: (1) Sentence
+    Un-Shuffling, and (2) Span-Corruption. Our approach trains the model to represent both
+    sub-word-level and sentence-level dependencies over a pre-training corpora. When trained
+    either from scratch or continuing from a pre-trained T5 checkpoint, DEPTH learns semantic
+    and discourse-level representations faster than T5, outperforming it in span-corruption loss
+    despite the additional sentence-un-shuffling objective. Evaluations on the GLUE, DiscoEval,
+    and NI benchmarks demonstrate DEPTH's ability to quickly learn diverse downstream tasks,
+    which require syntactic, semantic, and discourse capabilities. Our approach extends the
+    discourse capabilities of T5, while minimally impacting other natural language understanding
+    (NLU) capabilities in the resulting LM. We share our codebase for reproducibility:
+    https://github.com/zbambergerNLP/depth.git.
+
+- id: aerial-navigation-robustness
+  title: "Robustness of Visual-Based Aerial Navigation to Real-World Adversarial Attacks"
+  authors: [Y. Nemcovsky, C. Baskin, A. Mendelson]
+  venue: GENZERO workshop, 2025
+  year: 2025
+  type: workshop
+  areas: [safety]
+
+# ---------------------------------------------------------------- 2024
+- id: ssma
+  title: "Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks"
+  authors: [M. Keren Taraday, A. David, C. Baskin]
+  venue: NeurIPS 2024
+  year: 2024
+  type: conference
+  areas: [graphs]
+  links: {paper: "https://proceedings.neurips.cc/paper_files/paper/2024/hash/aaa0ac4253da75faf9b0dc0dda062612-Abstract-Conference.html", project: "https://almogdavid.github.io/SSMA/", arxiv: "https://arxiv.org/abs/2409.19414", code: "https://github.com/AlmogDavid/SSMA"}
+  selected: true
+  image: assets/img/pubs/ssma.jpg
+  abstract: >-
+    Message Passing Graph Neural Networks (MPGNNs) have emerged as the preferred method for
+    modeling complex interactions across diverse graph entities. While the theory of such models
+    is well understood, their aggregation module has not received sufficient attention.
+    Sum-based aggregators have solid theoretical foundations regarding their separation
+    capabilities. However, practitioners often prefer using more complex aggregations and
+    mixtures of diverse aggregations. In this work, we unveil a possible explanation for this
+    gap. We claim that sum-based aggregators fail to "mix" features belonging to distinct
+    neighbors, preventing them from succeeding at downstream tasks. To this end, we introduce
+    Sequential Signal Mixing Aggregation (SSMA), a novel plug-and-play aggregation for MPGNNs.
+    SSMA treats the neighbor features as 2D discrete signals and sequentially convolves them,
+    inherently enhancing the ability to mix features attributed to distinct neighbors. By
+    performing extensive experiments, we show that when combining SSMA with well-established
+    MPGNN architectures, we achieve substantial performance gains across various benchmarks,
+    achieving new state-of-the-art results in many settings. We published our code at
+    \url{https://almogdavid.github.io/SSMA/}
+
+- id: ldtgn
+  title: "Leveraging Temporal Graph Networks Using Module Decoupling"
+  authors: [O. Feldman, C. Baskin]
+  venue: Learning on Graphs (LoG) 2024
+  year: 2024
+  type: conference
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2310.02721", project: "https://orfeld415.github.io/module-decoupling/", code: "https://github.com/TPFI22/MODULES-DECOUPLING"}
+  image: assets/img/pubs/ldtgn.jpg
+  abstract: >-
+    Modern approaches for learning on dynamic graphs have adopted the use of batches instead of
+    applying updates one by one. The use of batches allows these techniques to become helpful in
+    streaming scenarios where updates to graphs are received at extreme speeds. Using batches,
+    however, forces the models to update infrequently, which results in the degradation of their
+    performance. In this work, we suggest a decoupling strategy that enables the models to
+    update frequently while using batches. By decoupling the core modules of temporal graph
+    networks and implementing them using a minimal number of learnable parameters, we have
+    developed the Lightweight Decoupled Temporal Graph Network (LDTGN), an exceptionally
+    efficient model for learning on dynamic graphs. LDTG was validated on various dynamic graph
+    benchmarks, providing comparable or state-of-the-art results with significantly higher
+    throughput than previous art. Notably, our method outperforms previous approaches by more
+    than 20\% on benchmarks that require rapid model update rates, such as USLegis or UNTrade.
+    The code to reproduce our experiments is available at
+    \href{https://orfeld415.github.io/module-decoupling}{this http url}.
+
+- id: propulsion-noise-shaping
+  title: "Active Propulsion Noise Shaping for Multi-Rotor Aircraft Localization"
+  authors: [G. Serussi, T. Shor, T. Hirshberg, C. Baskin, A. Bronstein]
+  venue: IROS 2024
+  year: 2024
+  type: conference
+  areas: []
+  links: {paper: "https://ieeexplore.ieee.org/abstract/document/10802115", openreview: "https://openreview.net/forum?id=oYkeXCy7Zj", arxiv: "https://arxiv.org/abs/2402.17289", code: "https://github.com/tamirshor7/EARS_code", data: "https://doi.org/10.7910/DVN/F0CVOQ"}
+  also: Also presented at the AI for Science workshop, ICML 2024.
+  image: assets/img/pubs/propulsion-noise-shaping.jpg
+  summary: >-
+    Drones navigate mostly by vision, which fails in poor light and under occlusion. This paper
+    treats the rotors' own noise as a signal instead of a nuisance: a network localises the
+    aircraft in a known environment from its self-noise, and learning a time-varying modulation
+    of the rotor phases together with it makes the localisation accurate and robust. The method
+    is evaluated in a 2D acoustic simulation fitted to real rotor recordings.
+  abstract: >-
+    Multi-rotor aerial autonomous vehicles (MAVs) primarily rely on vision for navigation
+    purposes. However, visual localization and odometry techniques suffer from poor performance
+    in low or direct sunlight, a limited field of view, and vulnerability to occlusions.
+    Acoustic sensing can serve as a complementary or even alternative modality for vision in
+    many situations, and it also has the added benefits of lower system cost and energy
+    footprint, which is especially important for micro aircraft. This paper proposes actively
+    controlling and shaping the aircraft propulsion noise generated by the rotors to benefit
+    localization tasks, rather than considering it a harmful nuisance. We present a neural
+    network architecture for selfnoise-based localization in a known environment. We show that
+    training it simultaneously with learning time-varying rotor phase modulation achieves
+    accurate and robust localization. The proposed methods are evaluated using a computationally
+    affordable simulation of MAV rotor noise in 2D acoustic environments that is fitted to real
+    recordings of rotor pressure fields.
+
+- id: thermography-latents
+  title: "Leveraging Latents for Efficient Thermography Classification and Segmentation"
+  authors: [T. Shor, C. Baskin, A. Bronstein]
+  venue: MIDL 2024 (short paper)
+  year: 2024
+  type: conference
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2404.06589", code: "https://github.com/tamirshor7/Latents-Guided-Thermography"}
+  image: assets/img/pubs/thermography-latents.jpg
+  abstract: >-
+    Breast cancer is a prominent health concern worldwide, currently being the secondmost common
+    and second-deadliest type of cancer in women. While current breast cancer diagnosis mainly
+    relies on mammography imaging, in recent years the use of thermography for breast cancer
+    imaging has been garnering growing popularity. Thermographic imaging relies on infrared
+    cameras to capture body-emitted heat distributions. While these heat signatures have proven
+    useful for computer-vision systems for accurate breast cancer segmentation and
+    classification, prior work often relies on handcrafted feature engineering or complex
+    architectures, potentially limiting the comparability and applicability of these methods. In
+    this work, we present a novel algorithm for both breast cancer classification and
+    segmentation. Rather than focusing efforts on manual feature and architecture engineering,
+    our algorithm focuses on leveraging an informative, learned feature space, thus making our
+    solution simpler to use and extend to other frameworks and downstream tasks, as well as more
+    applicable to data-scarce settings. Our classification produces SOTA results, while we are
+    the first work to produce segmentation regions studied in this paper.
+
+- id: team-pilot
+  title: "TEAM PILOT: Learned Feasible Extendable Set of Dynamic MRI Acquisition Trajectories"
+  authors: [T. Shor, C. Baskin, A. Bronstein]
+  venue: MIDL 2024 (short paper)
+  year: 2024
+  type: conference
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2409.12777"}
+  image: assets/img/pubs/team-pilot.jpg
+  abstract: >-
+    Dynamic Magnetic Resonance Imaging (MRI) is a crucial non-invasive method used to capture
+    the movement of internal organs and tissues, making it a key tool for medical diagnosis.
+    However, dynamic MRI faces a major challenge: long acquisition times needed to achieve high
+    spatial and temporal resolution. This leads to higher costs, patient discomfort, motion
+    artifacts, and lower image quality. Compressed Sensing (CS) addresses this problem by
+    acquiring a reduced amount of MR data in the Fourier domain, based on a chosen sampling
+    pattern, and reconstructing the full image from this partial data. While various deep
+    learning methods have been developed to optimize these sampling patterns and improve
+    reconstruction, they often struggle with slow optimization and inference times or are
+    limited to specific temporal dimensions used during training. In this work, we introduce a
+    novel deep-compressed sensing approach that uses 3D window attention and flexible,
+    temporally extendable acquisition trajectories. Our method significantly reduces both
+    training and inference times compared to existing approaches, while also adapting to
+    different temporal dimensions during inference without requiring additional training. Tests
+    with real data show that our approach outperforms current state-of-theart techniques. The
+    code for reproducing all experiments will be made available upon acceptance of the paper.
+
+- id: amed
+  title: "AMED: Automatic Mixed-Precision Quantization for Edge Devices"
+  authors: [M. Kimhi, T. Rozen, A. Mendelson, C. Baskin]
+  venue: Mathematics 12(12), 2024
+  year: 2024
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://www.mdpi.com/2227-7390/12/12/1810", arxiv: "https://arxiv.org/abs/2205.15437"}
+  image: assets/img/pubs/amed.jpg
+  abstract: >-
+    Quantized neural networks are well known for reducing the latency, power consumption, and
+    model size without significant harm to the performance. This makes them highly appropriate
+    for systems with limited resources and low power capacity. Mixed-precision quantization
+    offers better utilization of customized hardware that supports arithmetic operations at
+    different bitwidths. Quantization methods either aim to minimize the compression loss given
+    a desired reduction or optimize a dependent variable for a specified property of the model
+    (such as FLOPs or model size); both make the performance inefficient when deployed on
+    specific hardware, but more importantly, quantization methods assume that the loss manifold
+    holds a global minimum for a quantized model that copes with the global minimum of the full
+    precision counterpart. Challenging this assumption, we argue that the optimal minimum
+    changes as the precision changes, and thus, it is better to look at quantization as a random
+    process, placing the foundation for a different approach to quantize neural networks, which,
+    during the training procedure, quantizes the model to a different precision, looks at the
+    bit allocation as a Markov Decision Process, and then, finds an optimal bitwidth allocation
+    for measuring specified behaviors on a specific device via direct signals from the
+    particular hardware architecture. By doing so, we avoid the basic assumption that the loss
+    behaves the same way for a quantized model. Automatic Mixed-Precision Quantization for Edge
+    Devices (dubbed AMED) demonstrates its superiority over current state-of-the-art schemes in
+    terms of the trade-off between neural network accuracy and hardware efficiency, backed by a
+    comprehensive evaluation.
+
+- id: sita
+  title: "Single Image Test-Time Adaptation for Segmentation"
+  authors: [K. Janouskova, T. Shor, C. Baskin, J. Matas]
+  venue: Transactions on Machine Learning Research (TMLR), 2024
+  year: 2024
+  type: journal
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2309.14052", project: "https://klarajanouskova.github.io/sitta-seg/"}
+  image: assets/img/pubs/sita.jpg
+  abstract: >-
+    Test-Time Adaptation (TTA) methods improve the robustness of deep neural networks to domain
+    shift on a variety of tasks such as image classification or segmentation. This work explores
+    adapting segmentation models to a single unlabelled image with no other data available at
+    test-time. In particular, this work focuses on adaptation by optimizing self-supervised
+    losses at test-time. Multiple baselines based on different principles are evaluated under
+    diverse conditions and a novel adversarial training is introduced for adaptation with mask
+    refinement. Our additions to the baselines result in a 3.51 and 3.28 % increase over
+    non-adapted baselines, without these improvements, the increase would be 1.7 and 2.16 %
+    only.
+
+- id: s4mc
+  title: "Semi-Supervised Semantic Segmentation via Marginal Contextual Information"
+  authors: [M. Kimhi, S. Kimhi, E. Zheltonozhskii, O. Litany, C. Baskin]
+  venue: Transactions on Machine Learning Research (TMLR), 2024
+  year: 2024
+  type: journal
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2308.13900", project: "https://s4mcontext.github.io/", code: "https://github.com/shaiTheKimhi/s4mc"}
+  image: assets/img/pubs/s4mc.jpg
+  abstract: >-
+    We present a novel confidence refinement scheme that enhances pseudo labels in
+    semi-supervised semantic segmentation. Unlike existing methods, which filter pixels with
+    low-confidence predictions in isolation, our approach leverages the spatial correlation of
+    labels in segmentation maps by grouping neighboring pixels and considering their pseudo
+    labels collectively. With this contextual information, our method, named S4MC, increases the
+    amount of unlabeled data used during training while maintaining the quality of the pseudo
+    labels, all with negligible computational overhead. Through extensive experiments on
+    standard benchmarks, we demonstrate that S4MC outperforms existing state-of-the-art
+    semi-supervised learning approaches, offering a promising solution for reducing the cost of
+    acquiring dense annotations. For example, S4MC achieves a 1.39 mIoU improvement over the
+    prior art on PASCAL VOC 12 with 366 annotated images. The code to reproduce our experiments
+    is available at https://s4mcontext.github.io/
+
+- id: helu
+  title: "Hysteresis Activation Function for Efficient Inference"
+  authors: [M. Kimhi, I. Kashani, A. Mendelson, C. Baskin]
+  venue: ENLSP-IV workshop, NeurIPS 2024
+  year: 2024
+  type: workshop
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2411.10573"}
+  image: assets/img/pubs/helu.jpg
+  abstract: >-
+    The widely used ReLU is favored for its hardware efficiency, {as the implementation at
+    inference is a one bit sign case,} yet suffers from issues such as the ``dying ReLU''
+    problem, where during training, neurons fail to activate and constantly remain at zero, as
+    highlighted by Lu et al. Traditional approaches to mitigate this issue often introduce more
+    complex and less hardware-friendly activation functions. In this work, we propose a
+    Hysteresis Rectified Linear Unit (HeLU), an efficient activation function designed to
+    address the ``dying ReLU'' problem with minimal complexity. Unlike traditional activation
+    functions with fixed thresholds for training and inference, HeLU employs a variable
+    threshold that refines the backpropagation. This refined mechanism allows simpler activation
+    functions to achieve competitive performance comparable to their more complex counterparts
+    without introducing unnecessary complexity or requiring inductive biases. Empirical
+    evaluations demonstrate that HeLU enhances model generalization across diverse datasets,
+    offering a promising solution for efficient and effective inference suitable for a wide
+    range of neural network architectures.
+
+- id: sparse-patches
+  title: "Sparse Patches Adversarial Attacks via Extrapolating Point-Wise Information"
+  authors: [Y. Nemcovsky, A. Mendelson, C. Baskin]
+  venue: AdvML-Frontiers workshop, NeurIPS 2024
+  year: 2024
+  type: workshop
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/2411.16162", code: "https://github.com/yanemcovsky/SparsePatches"}
+  image: assets/img/pubs/sparse-patches.jpg
+  abstract: >-
+    Sparse and patch adversarial attacks were previously shown to be applicable in realistic
+    settings and are considered a security risk to autonomous systems. Sparse adversarial
+    perturbations constitute a setting in which the adversarial perturbations are limited to
+    affecting a relatively small number of points in the input. Patch adversarial attacks denote
+    the setting where the sparse attacks are limited to a given structure, i.e., sparse patches
+    with a given shape and number. However, previous patch adversarial attacks do not
+    simultaneously optimize multiple patches' locations and perturbations. This work suggests a
+    novel approach for sparse patches adversarial attacks via point-wise trimming dense
+    adversarial perturbations. Our approach enables simultaneous optimization of multiple sparse
+    patches' locations and perturbations for any given number and shape. Moreover, our approach
+    is also applicable for standard sparse adversarial attacks, where we show that it
+    significantly improves the state-of-the-art over multiple extensive settings. A reference
+    implementation of the proposed method and the reported experiments is provided at
+    \url{https://github.com/yanemcovsky/SparsePatches.git}
+
+- id: context-aware-prompt-tuning
+  title: "Context-Aware Prompt Tuning: Advancing In-Context Learning with Adversarial Methods"
+  authors: [T. Blau, M. Kimhi, Y. Belinkov, A. Bronstein, C. Baskin]
+  venue: arXiv preprint, 2024
+  year: 2024
+  type: preprint
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2410.17222"}
+  image: assets/img/pubs/context-aware-prompt-tuning.jpg
+  abstract: >-
+    Fine-tuning Large Language Models (LLMs) typically involves updating at least a few billions
+    of parameters. A more parameter-efficient approach is Prompt Tuning (PT), which updates only
+    a few learnable tokens, and differently, In-Context Learning (ICL) adapts the model to a new
+    task by simply including examples in the input without any training. When applying
+    optimization-based methods, such as fine-tuning and PT for few-shot learning, the model is
+    specifically adapted to the small set of training examples, whereas ICL leaves the model
+    unchanged. This distinction makes traditional learning methods more prone to overfitting; in
+    contrast, ICL is less sensitive to the few-shot scenario. While ICL is not prone to
+    overfitting, it does not fully extract the information that exists in the training examples.
+    This work introduces Context-aware Prompt Tuning (CPT), a method inspired by ICL, PT, and
+    adversarial attacks. We build on the ICL strategy of concatenating examples before the
+    input, but we extend this by PT-like learning, refining the context embedding through
+    iterative optimization to extract deeper insights from the training examples. We carefully
+    modify specific context tokens, considering the unique structure of input and output
+    formats. Inspired by adversarial attacks, we adjust the input based on the labels present in
+    the context, focusing on minimizing, rather than maximizing, the loss. Moreover, we apply a
+    projected gradient descent algorithm to keep token embeddings close to their original
+    values, under the assumption that the user-provided data is inherently valuable. Our method
+    has been shown to achieve superior accuracy across multiple classification tasks using
+    various LLM models.
+
+- id: noisy-annotations-segmentation
+  title: "Noisy Annotations in Semantic Segmentation"
+  authors: [M. Kimhi, O. Kerem, E. Grad, E. Rivlin, C. Baskin]
+  venue: arXiv preprint, 2024
+  year: 2024
+  type: preprint
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2406.10891", project: "https://mkimhi.github.io/Sfumato", code: "https://github.com/mkimhi/noisy_labels"}
+  image: assets/img/pubs/noisy-annotations-segmentation.jpg
+
+- id: label-noise-instance-segmentation
+  title: "Benchmarking Label Noise in Instance Segmentation: Spatial Noise Matters"
+  authors: [E. Grad, M. Kimhi, L. Halika, C. Baskin]
+  venue: CoRR, 2024
+  year: 2024
+  type: preprint
+  areas: [efficient-learning]
+
+- id: quantization-noise-patent
+  title: "System and method for emulating quantization noise for a neural network"
+  authors: [C. Baskin, E. Schwartz, E. Zheltonozhskii, A. Bronstein, N. Liss, A. Mendelson]
+  venue: US Patent 11,972,347, 2024
+  year: 2024
+  type: patent
+  areas: [efficient-learning]
+  links: {paper: "https://patents.google.com/patent/US11972347B2/en"}
+
+# ---------------------------------------------------------------- 2023
+- id: strategic-classification-gnn
+  title: "Strategic Classification with Graph Neural Networks"
+  authors: [I. Eilat, B. Finkelshtein, C. Baskin, N. Rozenfeld]
+  venue: ICLR 2023
+  year: 2023
+  type: conference
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2205.15765"}
+  image: assets/img/pubs/strategic-classification-gnn.jpg
+  abstract: >-
+    Strategic classification studies learning in settings where users can modify their features
+    to obtain favorable predictions. Most current works focus on simple classifiers that trigger
+    independent user responses. Here we examine the implications of learning with more elaborate
+    models that break the independence assumption. Motivated by the idea that applications of
+    strategic classification are often social in nature, we focus on \emph{graph neural
+    networks}, which make use of social relations between users to improve predictions. Using a
+    graph for learning introduces inter-user dependencies in prediction; our key point is that
+    strategic users can exploit these to promote their goals. As we show through analysis and
+    simulation, this can work either against the system -- or for it. Based on this, we propose
+    a differentiable framework for strategically-robust learning of graph-based classifiers.
+    Experiments on several real networked datasets demonstrate the utility of our approach.
+
+- id: emlc
+  title: "Enhanced Meta Label Correction for Coping with Label Corruption"
+  authors: [M. Keren Taraday, C. Baskin]
+  venue: ICCV 2023
+  year: 2023
+  type: conference
+  areas: [efficient-learning]
+  links: {paper: "https://openaccess.thecvf.com/content/ICCV2023/html/Taraday_Enhanced_Meta_Label_Correction_for_Coping_with_Label_Corruption_ICCV_2023_paper.html", code: "https://github.com/iccv23anonymous/Enhanced-Meta-Label-Correction", arxiv: "https://arxiv.org/abs/2305.12961"}
+  image: assets/img/pubs/emlc.jpg
+  abstract: >-
+    Traditional methods for learning with the presence of noisy labels have successfully handled
+    datasets with artificially injected noise but still fall short of adequately handling
+    real-world noise. With the increasing use of meta-learning in the diverse fields of machine
+    learning, researchers leveraged auxiliary small clean datasets to meta-correct the training
+    labels. Nonetheless, existing meta-label correction approaches are not fully exploiting
+    their potential. In this study, we propose an Enhanced Meta Label Correction approach
+    abbreviated as EMLC for the learning with noisy labels (LNL) problem. We re-examine the
+    meta-learning process and introduce faster and more accurate meta-gradient derivations. We
+    propose a novel teacher architecture tailored explicitly to the LNL problem, equipped with
+    novel training objectives. EMLC outperforms prior approaches and achieves state-of-the-art
+    results in all standard benchmarks. Notably, EMLC enhances the previous art on the noisy
+    real-world dataset Clothing1M by $1.52\%$ while requiring $\times 0.5$ the time per epoch
+    and with much faster convergence of the meta-objective when compared to the baseline
+    approach.
+
+- id: noise-injection-smoothed
+  title: "Adversarial Robustness via Noise Injection in Smoothed Models"
+  authors: [Y. Nemcovsky, E. Zheltonozhskii, C. Baskin, B. Chmiel, A. Bronstein, A. Mendelson]
+  venue: Applied Intelligence 53(8), 2023
+  year: 2023
+  type: journal
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/1911.07198", code: "https://github.com/yanemcovsky/SIAM"}
+  image: assets/img/pubs/noise-injection-smoothed.jpg
+
+- id: wl-go-infinite
+  title: "Weisfeiler and Leman Go Infinite: Spectral and Combinatorial Pre-Colorings"
+  authors: [O. Feldman, A. Boyarski, S. Feldman, D. Kogan, A. Mendelson, C. Baskin]
+  venue: Transactions on Machine Learning Research (TMLR), 2023
+  year: 2023
+  type: journal
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2201.13410", code: "https://github.com/TPFI22/Spectral-and-Combinatorial"}
+  image: assets/img/pubs/wl-go-infinite.jpg
+  abstract: >-
+    Graph isomorphism testing is usually approached via the comparison of graph invariants. Two
+    popular alternatives that offer a good trade-off between expressive power and computational
+    efficiency are combinatorial (i.e., obtained via the Weisfeiler-Leman (WL) test) and
+    spectral invariants. While the exact power of the latter is still an open question, the
+    former is regularly criticized for its limited power, when a standard configuration of
+    uniform pre-coloring is used. This drawback hinders the applicability of Message Passing
+    Graph Neural Networks (MPGNNs), whose expressive power is upper bounded by the WL test.
+    Relaxing the assumption of uniform pre-coloring, we show that one can increase the
+    expressive power of the WL test ad infinitum. Following that, we propose an efficient
+    pre-coloring based on spectral features that provably increase the expressive power of the
+    vanilla WL test. The above claims are accompanied by extensive synthetic and real data
+    experiments. The code to reproduce our experiments is available at
+    https://github.com/TPFI22/Spectral-and-Combinatorial
+
+- id: test-time-transformation
+  title: "Classifier Robustness Enhancement via Test-Time Transformation"
+  authors: [T. Blau, R. Ganz, C. Baskin, M. Elad, A. M. Bronstein]
+  venue: AdvML-Frontiers workshop, ICML 2023
+  year: 2023
+  type: workshop
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/2303.15409"}
+  image: assets/img/pubs/test-time-transformation.jpg
+
+# ---------------------------------------------------------------- 2022
+- id: mttr
+  title: "End-to-End Referring Video Object Segmentation with Multimodal Transformers"
+  authors: [A. Botach, E. Zheltonozhskii, C. Baskin]
+  venue: CVPR 2022
+  year: 2022
+  type: conference
+  areas: [foundation-models]
+  links: {paper: "https://openaccess.thecvf.com/content/CVPR2022/html/Botach_End-to-End_Referring_Video_Object_Segmentation_With_Multimodal_Transformers_CVPR_2022_paper.html", code: "https://github.com/mttr2021/MTTR", arxiv: "https://arxiv.org/abs/2111.14821"}
+  selected: true
+  image: assets/img/pubs/mttr.jpg
+  abstract: >-
+    The referring video object segmentation task (RVOS) involves segmentation of a text-referred
+    object instance in the frames of a given video. Due to the complex nature of this multimodal
+    task, which combines text reasoning, video understanding, instance segmentation and
+    tracking, existing approaches typically rely on sophisticated pipelines in order to tackle
+    it. In this paper, we propose a simple Transformer-based approach to RVOS. Our framework,
+    termed Multimodal Tracking Transformer (MTTR), models the RVOS task as a sequence prediction
+    problem. Following recent advancements in computer vision and natural language processing,
+    MTTR is based on the realization that video and text can be processed together effectively
+    and elegantly by a single multimodal Transformer model. MTTR is end-to-end trainable, free
+    of text-related inductive bias components and requires no additional mask-refinement
+    post-processing steps. As such, it simplifies the RVOS pipeline considerably compared to
+    existing methods. Evaluation on standard benchmarks reveals that MTTR significantly
+    outperforms previous art across multiple metrics. In particular, MTTR shows impressive +5.7
+    and +5.0 mAP gains on the A2D-Sentences and JHMDB-Sentences datasets respectively, while
+    processing 76 frames per second. In addition, we report strong results on the public
+    validation set of Refer-YouTube-VOS, a more challenging RVOS dataset that has yet to receive
+    the attention of researchers. The code to reproduce our experiments is available at
+    https://github.com/mttr2021/MTTR
+
+- id: c2d
+  title: "Contrast to Divide: Self-Supervised Pre-Training for Learning with Noisy Labels"
+  authors: [E. Zheltonozhskii, C. Baskin, A. Mendelson, A. Bronstein, O. Litany]
+  venue: WACV 2022
+  year: 2022
+  type: conference
+  areas: [efficient-learning]
+  links: {paper: "https://openaccess.thecvf.com/content/WACV2022/html/Zheltonozhskii_Contrast_To_Divide_Self-Supervised_Pre-Training_for_Learning_With_Noisy_Labels_WACV_2022_paper.html", code: "https://github.com/ContrastToDivide/C2D", arxiv: "https://arxiv.org/abs/2103.13646"}
+  selected: true
+  image: assets/img/pubs/c2d.jpg
+  abstract: >-
+    The success of learning with noisy labels (LNL) methods relies heavily on the success of a
+    warm-up stage where standard supervised training is performed using the full (noisy)
+    training set. In this paper, we identify a "warm-up obstacle": the inability of standard
+    warm-up stages to train high quality feature extractors and avert memorization of noisy
+    labels. We propose "Contrast to Divide" (C2D), a simple framework that solves this problem
+    by pre-training the feature extractor in a self-supervised fashion. Using self-supervised
+    pre-training boosts the performance of existing LNL approaches by drastically reducing the
+    warm-up stage's susceptibility to noise level, shortening its duration, and improving
+    extracted feature quality. C2D works out of the box with existing methods and demonstrates
+    markedly improved performance, especially in the high noise regime, where we get a boost of
+    more than 27% for CIFAR-100 with 90% noise over the previous state of the art. In real-life
+    noise settings, C2D trained on mini-WebVision outperforms previous works both in WebVision
+    and ImageNet validation sets by 3% top-1 accuracy. We perform an in-depth analysis of the
+    framework, including investigating the performance of different pre-training approaches and
+    estimating the effective upper bound of the LNL performance with semi-supervised learning.
+    Code for reproducing our experiments is available at https://github.com/ContrastToDivide/C2D
+
+- id: visual-odometry-patch-attacks
+  title: "Physical Passive Patch Adversarial Attacks on Visual Odometry Systems"
+  authors: [Y. Nemcovsky, M. Jacoby, A. Bronstein, C. Baskin]
+  venue: ACCV 2022
+  year: 2022
+  type: conference
+  note: Best Paper Award, AROW workshop at ECCV 2022
+  areas: [safety]
+  links: {paper: "https://openaccess.thecvf.com/content/ACCV2022/html/Nemcovsky_Physical_Passive_Patch_Adversarial_Attacks_on_Visual_Odometry_Systems_ACCV_2022_paper.html", code: "https://github.com/patchadversarialattacks/patchadversarialattacks", arxiv: "https://arxiv.org/abs/2207.05729"}
+  image: assets/img/pubs/visual-odometry-patch-attacks.jpg
+  abstract: >-
+    Deep neural networks are known to be susceptible to adversarial perturbations -- small
+    perturbations that alter the output of the network and exist under strict norm limitations.
+    While such perturbations are usually discussed as tailored to a specific input, a universal
+    perturbation can be constructed to alter the model's output on a set of inputs. Universal
+    perturbations present a more realistic case of adversarial attacks, as awareness of the
+    model's exact input is not required. In addition, the universal attack setting raises the
+    subject of generalization to unseen data, where given a set of inputs, the universal
+    perturbations aim to alter the model's output on out-of-sample data. In this work, we study
+    physical passive patch adversarial attacks on visual odometry-based autonomous navigation
+    systems. A visual odometry system aims to infer the relative camera motion between two
+    corresponding viewpoints, and is frequently used by vision-based autonomous navigation
+    systems to estimate their state. For such navigation systems, a patch adversarial
+    perturbation poses a severe security issue, as it can be used to mislead a system onto some
+    collision course. To the best of our knowledge, we show for the first time that the error
+    margin of a visual odometry model can be significantly increased by deploying patch
+    adversarial attacks in the scene. We provide evaluation on synthetic closed-loop drone
+    navigation data and demonstrate that a comparable vulnerability exists in real data. A
+    reference implementation of the proposed method and the reported experiments is provided at
+    https://github.com/patchadversarialattacks/patchadversarialattacks.
+
+- id: semantic-attributes
+  title: "Weakly Supervised Discovery of Semantic Attributes"
+  authors: [A. A. Ali, T. Galanti, E. Zheltonozhskii, C. Baskin, L. Wolf]
+  venue: CLeaR 2022
+  year: 2022
+  type: conference
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2103.11888"}
+  image: assets/img/pubs/semantic-attributes.jpg
+
+- id: single-node-attacks
+  title: "Single-Node Attacks for Fooling Graph Neural Networks"
+  authors: [B. Finkelshtein, C. Baskin, E. Zheltonozhskii, U. Alon]
+  venue: Neurocomputing 513, 2022
+  year: 2022
+  type: journal
+  areas: [safety, graphs]
+  links: {paper: "https://doi.org/10.1016/j.neucom.2022.09.115", code: "https://github.com/gnnattack/SINGLE", arxiv: "https://arxiv.org/abs/2011.03574"}
+  image: assets/img/pubs/single-node-attacks.jpg
+  abstract: >-
+    Graph neural networks (GNNs) have shown broad applicability in a variety of domains. These
+    domains, e.g., social networks and product recommendations, are fertile ground for malicious
+    users and behavior. In this paper, we show that GNNs are vulnerable to the extremely limited
+    (and thus quite realistic) scenarios of a single-node adversarial attack, where the
+    perturbed node cannot be chosen by the attacker. That is, an attacker can force the GNN to
+    classify any target node to a chosen label, by only slightly perturbing the features or the
+    neighbor list of another single arbitrary node in the graph, even when not being able to
+    select that specific attacker node. When the adversary is allowed to select the attacker
+    node, these attacks are even more effective. We demonstrate empirically that our attack is
+    effective across various common GNN types (e.g., GCN, GraphSAGE, GAT, GIN) and robustly
+    optimized GNNs (e.g., Robust GCN, SM GCN, GAL, LAT-GCN), outperforming previous attacks
+    across different real-world datasets both in a targeted and non-targeted attacks. Our code
+    is available at https://github.com/benfinkelshtein/SINGLE .
+
+- id: bd-bnn
+  title: "Bimodal-Distributed Binarized Neural Networks"
+  authors: [T. Rozen, M. Kimhi, B. Chmiel, A. Mendelson, C. Baskin]
+  venue: Mathematics 10(21), 2022
+  year: 2022
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://doi.org/10.3390/math10214107", arxiv: "https://arxiv.org/abs/2204.02004", code: "https://github.com/BlueAnon/BD-BNN"}
+  image: assets/img/pubs/bd-bnn.jpg
+  abstract: >-
+    Binary Neural Networks (BNNs) are an extremely promising method to reduce deep neural
+    networks' complexity and power consumption massively. Binarization techniques, however,
+    suffer from ineligible performance degradation compared to their full-precision
+    counterparts. Prior work mainly focused on strategies for sign function approximation during
+    forward and backward phases to reduce the quantization error during the binarization
+    process. In this work, we propose a Bi-Modal Distributed binarization method
+    (BD-BNN). That imposes bi-modal distribution of the network weights by kurtosis
+    regularization. The proposed method consists of a training scheme that we call Weight
+    Distribution Mimicking (WDM), which efficiently imitates the full-precision network weight
+    distribution to their binary counterpart. Preserving this distribution during
+    binarization-aware training creates robust and informative binary feature maps and
+    significantly reduces the generalization error of the BNN. Extensive evaluations on CIFAR-10
+    and ImageNet demonstrate the superiority of our method over current state-of-the-art
+    schemes. Our source code, experimental settings, training logs, and binary models are
+    available at \url{https://github.com/BlueAnon/BD-BNN}.
+
+- id: gotonet
+  title: "GoToNet: Fast Monocular Scene Exposure and Exploration"
+  authors: [T. Avrech, E. Zheltonozhskii, C. Baskin, E. Rivlin]
+  venue: Journal of Intelligent & Robotic Systems 105(3), 2022
+  year: 2022
+  type: journal
+  areas: []
+  links: {paper: "https://link.springer.com/article/10.1007/s10846-022-01646-9", arxiv: "https://arxiv.org/abs/2206.05967"}
+  image: assets/img/pubs/gotonet.jpg
+  abstract: >-
+    Autonomous scene exposure and exploration, especially in localization or
+    communication-denied areas, useful for finding targets in unknown scenes, remains a
+    challenging problem in computer navigation. In this work, we present a novel method for
+    real-time environment exploration, whose only requirements are a visually similar dataset
+    for pre-training, enough lighting in the scene, and an on-board forward-looking RGB camera
+    for environmental sensing. As opposed to existing methods, our method requires only one look
+    (image) to make a good tactical decision, and therefore works at a non-growing, constant
+    time. Two direction predictions, characterized by pixels dubbed the Goto and Lookat pixels,
+    comprise the core of our method. These pixels encode the recommended flight instructions in
+    the following way: the Goto pixel defines the direction in which the agent should move by
+    one distance unit, and the Lookat pixel defines the direction in which the camera should be
+    pointing at in the next step. These flying-instruction pixels are optimized to expose the
+    largest amount of currently unexplored areas. Our method presents a novel deep
+    learning-based navigation approach that is able to solve this problem and demonstrate its
+    ability in an even more complicated setup, i.e., when computational power is limited. In
+    addition, we propose a way to generate a navigation-oriented dataset, enabling efficient
+    training of our method using RGB and depth images. Tests conducted in a simulator evaluating
+    both the sparse pixels' coordinations inferring process, and 2D and 3D test flights aimed to
+    unveil areas and decrease distances to targets achieve promising results. Comparison against
+    a state-of-the-art algorithm shows our method is able to overperform it, that while
+    measuring the new voxels per camera pose, minimum distance to target, percentage of surface
+    voxels seen, and compute time metrics.
+
+- id: rotation-equivariant-point-cloud
+  title: "A Simple and Universal Rotation Equivariant Point-Cloud Network"
+  authors: [B. Finkelshtein, C. Baskin, H. Maron, N. Dym]
+  venue: Topological, Algebraic and Geometric Learning workshops, 2022 (PMLR 196)
+  year: 2022
+  type: workshop
+  areas: [graphs]
+  links: {paper: "https://proceedings.mlr.press/v196/finkelshtein22a.html", arxiv: "https://arxiv.org/abs/2203.01216", code: "https://github.com/simpleinvariance/UniversalNetwork"}
+  image: assets/img/pubs/rotation-equivariant-point-cloud.jpg
+  abstract: >-
+    Equivariance to permutations and rigid motions is an important inductive bias for various 3D
+    learning problems. Recently it has been shown that the equivariant Tensor Field Network
+    architecture is universal -- it can approximate any equivariant function. In this paper we
+    suggest a much simpler architecture, prove that it enjoys the same universality guarantees
+    and evaluate its performance on Modelnet40. The code to reproduce our experiments is
+    available at \url{https://github.com/simpleinvariance/UniversalNetwork}
+
+- id: gnn-recoverability
+  title: "On Recoverability of Graph Neural Network Representations"
+  authors: [M. Fishman, C. Baskin, E. Zheltonozhskii, R. Banner, A. Mendelson]
+  venue: Geometrical and Topological Representation Learning workshop, ICLR 2022
+  year: 2022
+  type: workshop
+  areas: [graphs]
+  links: {arxiv: "https://arxiv.org/abs/2201.12843", code: "https://github.com/Anonymous1252022/KR_for_GNNs"}
+  image: assets/img/pubs/gnn-recoverability.jpg
+
+- id: fbm
+  title: "FBM: Fast-Bit Allocation for Mixed-Precision Quantization"
+  authors: [M. Kimhi, T. Rozen, T. Kopetz, O. Sirkin, A. Mendelson, C. Baskin]
+  venue: CoRR, 2022
+  year: 2022
+  type: preprint
+  areas: [efficient-learning]
+
+# ---------------------------------------------------------------- 2021
+- id: lapq
+  title: "Loss Aware Post-Training Quantization"
+  authors: [Y. Nahshan, B. Chmiel, C. Baskin, E. Zheltonozhskii, R. Banner, A. Bronstein, A. Mendelson]
+  venue: Machine Learning 110, 2021
+  year: 2021
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://link.springer.com/article/10.1007/s10994-021-06053-z", code: "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq", arxiv: "https://arxiv.org/abs/1911.07190"}
+  selected: true
+  image: assets/img/pubs/lapq.jpg
+  abstract: >-
+    Neural network quantization enables the deployment of large models on resource-constrained
+    devices. Current post-training quantization methods fall short in terms of accuracy for INT4
+    (or lower) but provide reasonable accuracy for INT8 (or above). In this work, we study the
+    effect of quantization on the structure of the loss landscape. Additionally, we show that
+    the structure is flat and separable for mild quantization, enabling straightforward
+    post-training quantization methods to achieve good results. We show that with more
+    aggressive quantization, the loss landscape becomes highly non-separable with steep
+    curvature, making the selection of quantization parameters more challenging. Armed with this
+    understanding, we design a method that quantizes the layer parameters jointly, enabling
+    significant accuracy improvement over current post-training quantization methods. Reference
+    implementation is available at
+    https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq
+
+- id: uniq
+  title: "UNIQ: Uniform Noise Injection for Non-Uniform Quantization of Neural Networks"
+  authors: [C. Baskin, N. Liss, E. Schwartz, E. Zheltonozhskii, R. Giryes, A. Bronstein, A. Mendelson]
+  venue: ACM Transactions on Computer Systems 37(1-4), 2021
+  year: 2021
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://dl.acm.org/doi/abs/10.1145/3444943", arxiv: "https://arxiv.org/abs/1804.10969"}
+  selected: true
+  image: assets/img/pubs/uniq.jpg
+  abstract: >-
+    We present a novel method for neural network quantization that emulates a non-uniform
+    $k$-quantile quantizer, which adapts to the distribution of the quantized parameters. Our
+    approach provides a novel alternative to the existing uniform quantization techniques for
+    neural networks. We suggest to compare the results as a function of the bit-operations
+    (BOPS) performed, assuming a look-up table availability for the non-uniform case. In this
+    setup, we show the advantages of our strategy in the low computational budget regime. While
+    the proposed solution is harder to implement in hardware, we believe it sets a basis for new
+    alternatives to neural networks quantization.
+
+- id: cat
+  title: "CAT: Compression-Aware Training for Bandwidth Reduction"
+  authors: [C. Baskin, B. Chmiel, E. Zheltonozhskii, R. Banner, A. Bronstein, A. Mendelson]
+  venue: Journal of Machine Learning Research 22(269), 2021
+  year: 2021
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://www.jmlr.org/papers/v22/20-1374.html", arxiv: "https://arxiv.org/abs/1909.11481", code: "https://github.com/CAT-teams/CAT"}
+  image: assets/img/pubs/cat.jpg
+  abstract: >-
+    Convolutional neural networks (CNNs) have become the dominant neural network architecture
+    for solving visual processing tasks. One of the major obstacles hindering the ubiquitous use
+    of CNNs for inference is their relatively high memory bandwidth requirements, which can be a
+    main energy consumer and throughput bottleneck in hardware accelerators. Accordingly, an
+    efficient feature map compression method can result in substantial performance gains.
+    Inspired by quantization-aware training approaches, we propose a compression-aware training
+    (CAT) method that involves training the model in a way that allows better compression of
+    feature maps during inference. Our method trains the model to achieve low-entropy feature
+    maps, which enables efficient compression at inference time using classical transform coding
+    methods. CAT significantly improves the state-of-the-art results reported for quantization.
+    For example, on ResNet-34 we achieve 73.1% accuracy (0.2% degradation from the baseline)
+    with an average representation of only 1.79 bits per value. Reference implementation
+    accompanies the paper at https://github.com/CAT-teams/CAT
+
+- id: nice
+  title: "NICE: Noise Injection and Clamping Estimation for Neural Network Quantization"
+  authors: [C. Baskin, E. Zheltonozhskii, T. Rozen, N. Liss, Y. Chai, E. Schwartz, R. Giryes, A. Bronstein, A. Mendelson]
+  venue: Mathematics 9(17), 2021
+  year: 2021
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://www.mdpi.com/2227-7390/9/17/2144", arxiv: "https://arxiv.org/abs/1810.00162", code: "https://github.com/Lancer555/NICE"}
+  image: assets/img/pubs/nice.jpg
+  abstract: >-
+    Convolutional Neural Networks (CNN) are very popular in many fields including computer
+    vision, speech recognition, natural language processing, to name a few. Though deep learning
+    leads to groundbreaking performance in these domains, the networks used are very demanding
+    computationally and are far from real-time even on a GPU, which is not power efficient and
+    therefore does not suit low power systems such as mobile devices. To overcome this
+    challenge, some solutions have been proposed for quantizing the weights and activations of
+    these networks, which accelerate the runtime significantly. Yet, this acceleration comes at
+    the cost of a larger error. The NICE method proposed in this work trains quantized
+    neural networks by noise injection and a learned clamping, which improve the accuracy. This
+    leads to state-of-the-art results on various regression and classification tasks, e.g.,
+    ImageNet classification with architectures such as ResNet-18/34/50 with low as 3-bit weights
+    and activations. We implement the proposed solution on an FPGA to demonstrate its
+    applicability for low power real-time applications. The implementation of the paper is
+    available at https://github.com/Lancer555/NICE
+
+- id: early-stage-hardware-analysis
+  title: "Early-Stage Neural Network Hardware Performance Analysis"
+  authors: [A. Karbachevsky, C. Baskin, E. Zheltonozhskii, Y. Yermolin, F. Gabbay, A. Bronstein, A. Mendelson]
+  venue: Sustainability 13(2), 2021
+  year: 2021
+  type: journal
+  areas: [efficient-learning]
+  links: {paper: "https://www.mdpi.com/2071-1050/13/2/717"}
+
+- id: phd-thesis
+  title: "Designing Deep Neural Networks for Efficient and Robust Inference"
+  authors: [C. Baskin]
+  venue: Ph.D. dissertation, Technion, 2021
+  year: 2021
+  type: thesis
+  areas: [efficient-learning, safety]
+  links: {paper: "https://www.cs.technion.ac.il/users/wwwb/cgi-bin/tr-info.cgi/2021/PHD/PHD-2021-05", openreview: "https://openreview.net/forum?id=w5cZjFPA8n"}
+
+# ---------------------------------------------------------------- 2020
+- id: feature-map-transform-coding
+  title: "Feature Map Transform Coding for Energy-Efficient CNN Inference"
+  authors: [B. Chmiel, C. Baskin, E. Zheltonozhskii, R. Banner, Y. Yermolin, A. Karbachevsky, A. Bronstein, A. Mendelson]
+  venue: IJCNN 2020
+  year: 2020
+  type: conference
+  areas: [efficient-learning]
+  links: {paper: "https://ieeexplore.ieee.org/abstract/document/9206968", arxiv: "https://arxiv.org/abs/1905.10830", code: "https://github.com/CompressTeam/TransformCodingInference"}
+  image: assets/img/pubs/feature-map-transform-coding.jpg
+  abstract: >-
+    Convolutional neural networks (CNNs) achieve state-of-the-art accuracy in a variety of tasks
+    in computer vision and beyond. One of the major obstacles hindering the ubiquitous use of
+    CNNs for inference on low-power edge devices is their high computational complexity and
+    memory bandwidth requirements. The latter often dominates the energy footprint on modern
+    hardware. In this paper, we introduce a lossy transform coding approach, inspired by image
+    and video compression, designed to reduce the memory bandwidth due to the storage of
+    intermediate activation calculation results. Our method does not require fine-tuning the
+    network weights and halves the data transfer volumes to the main memory by compressing
+    feature maps, which are highly correlated, with variable length coding. Our method
+    outperform previous approach in term of the number of bits per value with minor accuracy
+    degradation on ResNet-34 and MobileNetV2. We analyze the performance of our approach on a
+    variety of CNN architectures and demonstrate that FPGA implementation of ResNet-18 with our
+    approach results in a reduction of around 40% in the memory energy footprint, compared to
+    quantized network, with negligible impact on accuracy. When allowing accuracy degradation of
+    up to 2%, the reduction of 60% is achieved. A reference implementation is available at
+    https://github.com/CompressTeam/TransformCodingInference
+
+- id: colored-noise-injection
+  title: "Colored Noise Injection for Training Adversarially Robust Neural Networks"
+  authors: [E. Zheltonozhskii, C. Baskin, Y. Nemcovsky, B. Chmiel, A. Mendelson, A. M. Bronstein]
+  venue: Adversarial Robustness workshop, CVPR 2020
+  year: 2020
+  type: workshop
+  areas: [safety]
+  links: {arxiv: "https://arxiv.org/abs/2003.02188"}
+  image: assets/img/pubs/colored-noise-injection.jpg
+  abstract: >-
+    Even though deep learning has shown unmatched performance on various tasks, neural networks
+    have been shown to be vulnerable to small adversarial perturbations of the input that lead
+    to significant performance degradation. In this work we extend the idea of adding white
+    Gaussian noise to the network weights and activations during adversarial training (PNI) to
+    the injection of colored noise for defense against common white-box and black-box attacks.
+    We show that our approach outperforms PNI and various previous approaches in terms of
+    adversarial accuracy on CIFAR-10 and CIFAR-100 datasets. In addition, we provide an
+    extensive ablation study of the proposed method justifying the chosen configurations.
+
+- id: hcm
+  title: "HCM: Hardware-Aware Complexity Metric for Neural Network Architectures"
+  authors: [A. Karbachevsky, C. Baskin, E. Zheltonozhskii, Y. Yermolin, F. Gabbay, A. M. Bronstein, A. Mendelson]
+  venue: Accelerated Machine Learning workshop, ISCA 2020
+  year: 2020
+  type: workshop
+  links: {arxiv: "https://arxiv.org/abs/2004.08906"}
+  areas: [efficient-learning]
+  image: assets/img/pubs/hcm.jpg
+  abstract: >-
+    Convolutional Neural Networks (CNNs) have become common in many fields including computer
+    vision, speech recognition, and natural language processing. Although CNN hardware
+    accelerators are already included as part of many SoC architectures, the task of achieving
+    high accuracy on resource-restricted devices is still considered challenging, mainly due to
+    the vast number of design parameters that need to be balanced to achieve an efficient
+    solution. Quantization techniques, when applied to the network parameters, lead to a
+    reduction of power and area and may also change the ratio between communication and
+    computation. As a result, some algorithmic solutions may suffer from lack of memory
+    bandwidth or computational resources and fail to achieve the expected performance due to
+    hardware constraints. Thus, the system designer and the micro-architect need to understand
+    at early development stages the impact of their high-level decisions (e.g., the architecture
+    of the CNN and the amount of bits used to represent its parameters) on the final product
+    (e.g., the expected power saving, area, and accuracy). Unfortunately, existing tools fall
+    short of supporting such decisions. This paper introduces a hardware-aware complexity metric
+    that aims to assist the system designer of the neural network architectures, through the
+    entire project lifetime (especially at its early stages) by predicting the impact of
+    architectural and micro-architectural decisions on the final product. We demonstrate how the
+    proposed metric can help evaluate different design alternatives of neural network models on
+    resource-restricted devices such as real-time embedded systems, and to avoid making design
+    mistakes at early stages.
+
+- id: ssl-image-clustering
+  title: "Self-Supervised Learning for Large-Scale Unsupervised Image Clustering"
+  authors: [E. Zheltonozhskii, C. Baskin, A. M. Bronstein, A. Mendelson]
+  venue: "Self-Supervised Learning: Theory and Practice workshop, NeurIPS 2020"
+  year: 2020
+  type: workshop
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/2008.10312", code: "https://github.com/Randl/kmeans_selfsuper"}
+  image: assets/img/pubs/ssl-image-clustering.jpg
+  abstract: >-
+    Unsupervised learning has always been appealing to machine learning researchers and
+    practitioners, allowing them to avoid an expensive and complicated process of labeling the
+    data. However, unsupervised learning of complex data is challenging, and even the best
+    approaches show much weaker performance than their supervised counterparts. Self-supervised
+    deep learning has become a strong instrument for representation learning in computer vision.
+    However, those methods have not been evaluated in a fully unsupervised setting. In this
+    paper, we propose a simple scheme for unsupervised classification based on self-supervised
+    representations. We evaluate the proposed approach with several recent self-supervised
+    methods showing that it achieves competitive results for ImageNet classification (39%
+    accuracy on ImageNet with 1000 clusters and 46% with overclustering). We suggest adding the
+    unsupervised evaluation to a set of standard benchmarks for self-supervised learning. The
+    code is available at https://github.com/Randl/kmeans_selfsuper
+
+# ---------------------------------------------------------------- 2019
+- id: beholder-gan
+  title: "Beholder-GAN: Generation and Beautification of Facial Images with Conditioning on Their Beauty Level"
+  authors: [N. Diamant, D. Zadok, C. Baskin, E. Schwartz, A. Bronstein]
+  venue: ICIP 2019
+  year: 2019
+  type: conference
+  areas: []
+  links: {paper: "https://ieeexplore.ieee.org/abstract/document/8803807", code: "https://github.com/beholdergan/Beholder-GAN", arxiv: "https://arxiv.org/abs/1902.02593"}
+  image: assets/img/pubs/beholder-gan.jpg
+  abstract: >-
+    Beauty is in the eye of the beholder. This maxim, emphasizing the subjectivity of the
+    perception of beauty, has enjoyed a wide consensus since ancient times. In the digitalera,
+    data-driven methods have been shown to be able to predict human-assigned beauty scores for
+    facial images. In this work, we augment this ability and train a generative model that
+    generates faces conditioned on a requested beauty score. In addition, we show how this
+    trained generator can be used to beautify an input face image. By doing so, we achieve an
+    unsupervised beautification model, in the sense that it relies on no ground truth target
+    images.
+
+- id: filter-level-compression
+  title: "Towards Learning of Filter-Level Heterogeneous Compression of Convolutional Neural Networks"
+  authors: [Y. Zur, C. Baskin, E. Zheltonozhskii, B. Chmiel, I. Evron, A. M. Bronstein]
+  venue: AutoML workshop, ICML 2019
+  year: 2019
+  type: workshop
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/1904.09872", code: "https://github.com/yochaiz/Slimmable"}
+  image: assets/img/pubs/filter-level-compression.jpg
+  abstract: >-
+    Recently, deep learning has become a de facto standard in machine learning with
+    convolutional neural networks (CNNs) demonstrating spectacular success on a wide variety of
+    tasks. However, CNNs are typically very demanding computationally at inference time. One of
+    the ways to alleviate this burden on certain hardware platforms is quantization relying on
+    the use of low-precision arithmetic representation for the weights and the activations.
+    Another popular method is the pruning of the number of filters in each layer. While
+    mainstream deep learning methods train the neural networks weights while keeping the network
+    architecture fixed, the emerging neural architecture search (NAS) techniques make the latter
+    also amenable to training. In this paper, we formulate optimal arithmetic bit length
+    allocation and neural network pruning as a NAS problem, searching for the configurations
+    satisfying a computational complexity budget while maximizing the accuracy. We use a
+    differentiable search method based on the continuous relaxation of the search space proposed
+    by Liu et al. (arXiv:1806.09055). We show, by grid search, that heterogeneous quantized
+    networks suffer from a high variance which renders the benefit of the search questionable.
+    For pruning, improvement over homogeneous cases is possible, but it is still challenging to
+    find those configurations with the proposed method. The code is publicly available at
+    https://github.com/yochaiz/Slimmable and https://github.com/yochaiz/darts-UNIQ
+
+# ---------------------------------------------------------------- 2018
+- id: streaming-fpga
+  title: "Streaming Architecture for Large-Scale Quantized Neural Networks on an FPGA-Based Dataflow Platform"
+  authors: [C. Baskin, N. Liss, E. Zheltonozhskii, A. M. Bronstein, A. Mendelson]
+  venue: IPDPS Workshops 2018
+  year: 2018
+  type: workshop
+  areas: [efficient-learning]
+  links: {paper: "https://ieeexplore.ieee.org/abstract/document/8425399", arxiv: "https://arxiv.org/abs/1708.00052"}
+  image: assets/img/pubs/streaming-fpga.jpg
+  abstract: >-
+    Deep neural networks (DNNs) are used by different applications that are executed on a range
+    of computer architectures, from IoT devices to supercomputers. The footprint of these
+    networks is huge as well as their computational and communication needs. In order to ease
+    the pressure on resources, research indicates that in many cases a low precision
+    representation (1-2 bit per parameter) of weights and other parameters can achieve similar
+    accuracy while requiring less resources. Using quantized values enables the use of FPGAs to
+    run NNs, since FPGAs are well fitted to these primitives; e.g., FPGAs provide efficient
+    support for bitwise operations and can work with arbitrary-precision representation of
+    numbers. This paper presents a new streaming architecture for running QNNs on FPGAs. The
+    proposed architecture scales out better than alternatives, allowing us to take advantage of
+    systems with multiple FPGAs. We also included support for skip connections, that are used in
+    state-of-the art NNs, and shown that our architecture allows to add those connections almost
+    for free. All this allowed us to implement an 18-layer ResNet for 224x224 images
+    classification, achieving 57.5% top-1 accuracy. In addition, we implemented a full-sized
+    quantized AlexNet. In contrast to previous works, we use 2-bit activations instead of 1-bit
+    ones, which improves AlexNet's top-1 accuracy from 41.8% to 51.03% for the ImageNet
+    classification. Both AlexNet and ResNet can handle 1000-class real-time classification on an
+    FPGA. Our implementation of ResNet-18 consumes 5x less power and is 4x slower for ImageNet,
+    when compared to the same NN on the latest Nvidia GPUs. Smaller NNs, that fit a single FPGA,
+    are running faster then on GPUs on small (32x32) inputs, while consuming up to 20x less
+    energy and power.
+
+- id: non-uniform-quantizer
+  title: "Efficient Non-Uniform Quantizer for Quantized Neural Network Targeting Reconfigurable Hardware"
+  authors: [N. Liss, C. Baskin, A. Mendelson, A. Bronstein, R. Giryes]
+  venue: arXiv preprint, 2018
+  year: 2018
+  type: preprint
+  areas: [efficient-learning]
+  links: {arxiv: "https://arxiv.org/abs/1811.10869"}
+  image: assets/img/pubs/non-uniform-quantizer.jpg
+  abstract: >-
+    Convolutional Neural Networks (CNN) has become more popular choice for various tasks such as
+    computer vision, speech recognition and natural language processing. Thanks to their large
+    computational capability and throughput, GPUs ,which are not power efficient and therefore
+    does not suit low power systems such as mobile devices, are the most common platform for
+    both training and inferencing tasks. Recent studies has shown that FPGAs can provide a good
+    alternative to GPUs as a CNN accelerator, due to their re-configurable nature, low power and
+    small latency. In order for FPGA-based accelerators outperform GPUs in inference task, both
+    the parameters of the network and the activations must be quantized. While most works use
+    uniform quantizers for both parameters and activations, it is not always the optimal one,
+    and a non-uniform quantizer need to be considered. In this work we introduce a custom
+    hardware-friendly approach to implement non-uniform quantizers. In addition, we use a single
+    scale integer representation of both parameters and activations, for both training and
+    inference. The combined method yields a hardware efficient non-uniform quantizer, fit for
+    real-time applications. We have tested our method on CIFAR-10 and CIFAR-100 image
+    classification datasets with ResNet-18 and VGG-like architectures, and saw little
+    degradation in accuracy.
+
+# ---------------------------------------------------------------- 2017
+- id: horizon-line-detection
+  title: "Efficient Horizon Line Detection Using an Energy Function"
+  authors: [E. Gershikov, C. Baskin]
+  venue: RACS 2017
+  year: 2017
+  type: conference
+  areas: [efficient-learning]
+  links: {paper: "https://dl.acm.org/doi/abs/10.1145/3129676.3129732"}

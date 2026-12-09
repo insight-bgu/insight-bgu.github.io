@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "Teaching" %}
+{% set page_description = "Courses taught by the INSIGHT Lab at Ben-Gurion University of the Negev: " ~ data.teaching.courses|map(attribute="title")|join(", ") ~ "." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Teaching</h1>
+  <p>Courses the lab teaches at the School of Electrical &amp; Computer Engineering, Ben-Gurion University.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  <ul class="courses">
+    {% for c in data.teaching.courses %}
+    <li class="course">
+      <h2>{{ c.title }}</h2>
+      <p class="course__meta">{% if c.number %}{{ c.number }}, {% endif %}{% if c.level %}{{ c.level|lower if c.number else c.level }}, {% endif %}{{ c.terms|join(' and ') }}</p>
+      {% if c.description or c.prerequisites or c.url %}
+      <div class="course__body">
+        {% if c.description %}<p>{{ c.description }}</p>{% endif %}
+        {% if c.prerequisites %}<p class="soft small">Prerequisites: {{ c.prerequisites }}</p>{% endif %}
+        {% if c.url %}<p><a href="{{ c.url }}" rel="noopener">Course website</a></p>{% endif %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="prose soft" style="margin-top:2.6rem">Course code is on <a href="https://github.com/insight-bgu" rel="noopener">GitHub</a>.</p>
+</div>
+{% endblock %}

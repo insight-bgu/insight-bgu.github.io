@@ -1,0 +1,25 @@
+# Courses taught by the lab at Ben-Gurion University.
+courses:
+  - title: Intro to Machine Learning
+    number: 361-2-2260
+    level: Undergraduate
+    terms: [Spring 2025, Spring 2026]
+    description: >-
+      From classical machine learning (linear models, decision trees) to CNNs, VAEs, diffusion models
+      and Transformers, with weekly PyTorch tutorials and four programming assignments.
+    prerequisites: Introduction to Probability; Introduction to Computer Science
+
+  - title: Graph Machine Learning   # called "Graph Neural Networks" in Spring 2025
+    number: 361-2-2410
+    level: Graduate
+    terms: [Spring 2025, Winter 2026]
+    description: >-
+      Theory and methods of graph neural networks: message passing, spectral approaches,
+      Graph Transformers, dynamic graphs and the integration of LLMs with graphs. Exercises use
+      PyTorch Geometric and NetworkX, and the course ends with a research project.
+    prerequisites: Foundational machine learning; proficiency in Python
+
+  - title: Logic Design
+    number: 361-1-3201
+    level: Undergraduate
+    terms: [Spring 2025, Spring 2026]

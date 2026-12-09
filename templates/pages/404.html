@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set page_title = "Page not found" %}
+{% set page_description = "This page does not exist." %}
+{% block head %}<meta name="robots" content="noindex"><base href="{{ base_path }}">{% endblock %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>This page does not exist.</h1>
+  <p>The address may have changed when the site was rebuilt. Try the menu above or go back to the <a href="{{ url('/') }}">home page</a>.</p>
+</div>
+{% endblock %}

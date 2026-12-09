@@ -1,0 +1,29 @@
+{# Shared by projects/proposed/ and projects/completed/. Expects `status`. #}
+{% set items = data.projects[status] or [] %}
+<div class="wrap page-head">
+  <h1>Student projects</h1>
+  <p>
+    {% if status == 'proposed' %}Project ideas for undergraduate and M.Sc. students.{% else %}Projects students have completed in the lab.{% endif %}
+  </p>
+  <div class="seg" style="margin-top:1.2rem">
+    <a class="btn{% if status != 'proposed' %} btn--quiet{% endif %}" href="{{ url('projects/proposed/') }}"{% if status == 'proposed' %} aria-current="page"{% endif %}>Proposed</a>
+    <a class="btn{% if status != 'completed' %} btn--quiet{% endif %}" href="{{ url('projects/completed/') }}"{% if status == 'completed' %} aria-current="page"{% endif %}>Completed</a>
+  </div>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {% if items %}
+  <ul class="courses">
+    {% for p in items %}
+    <li class="course">
+      <h2>{% if p.link %}<a href="{{ p.link }}" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+      <p class="course__meta">{{ [p.year, p.students, p.contact]|select|join(', ') }}</p>
+      {% if p.summary %}<div class="course__body"><p>{{ p.summary|md }}</p></div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% elif status == 'proposed' %}
+  <p class="prose">No projects are listed right now. If you would like to do a project with us, write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> and tell us what you are interested in.</p>
+  {% else %}
+  <p class="prose">Completed projects will be listed here. In the meantime, see our <a href="{{ url('publications/') }}">publications</a>.</p>
+  {% endif %}
+</div>

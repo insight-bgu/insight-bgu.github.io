@@ -1,0 +1,5 @@
+# Workplaces shown as small logo badges next to a person (`badges:` in people.yml) and in
+# "Collaboration and support" on the home page. The logo is the file assets/img/logos/<id>.png
+# (or .svg / .webp / .jpg); without a file the badge shows the short name.
+# `wordmark` (optional) is the wide logo shown in "Collaboration and support".
+- {id: decart, name: Decart, short: D, url: "https://decart.ai", wordmark: assets/img/logos/decart-wordmark.png}

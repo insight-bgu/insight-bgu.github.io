@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set page_title = "Contact" %}
+{% set page_description = "Contact the INSIGHT Lab: address at Ben-Gurion University of the Negev in Beer-Sheva, email and directions." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Contact</h1>
+</div>
+<div class="wrap band" style="padding-top:0">
+  <div class="contact-grid">
+    <div>
+      <h2>Visit</h2>
+      <address>{% for line in site.contact.lines %}{{ line }}<br>{% endfor %}</address>
+    </div>
+    <div>
+      <h2>Write or call</h2>
+      <ul class="linklist">
+        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> (Prof. Chaim Baskin)</li>
+        {% if site.contact.phone %}<li><a href="tel:{{ site.contact.phone|replace(' ', '') }}">{{ site.contact.phone }}</a></li>{% endif %}
+      </ul>
+    </div>
+    <div>
+      <h2>Find us online</h2>
+      <ul class="linklist">
+        {% for s in site.social %}<li><a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <p class="prose" style="margin-top:2.6rem">Interested in a position? See <a href="{{ url('join-us/') }}">Join us</a> for what to send.</p>
+</div>
+{% endblock %}

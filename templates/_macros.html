@@ -1,0 +1,245 @@
+{# Shared building blocks. Imported by base.html as `m`. #}
+
+{% macro ext_icon() -%}
+<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 1.5h7v7M10.5 1.5 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden"> (external site)</span>
+{%- endmacro %}
+
+{# Small line icons for link buttons. To use your own picture for one of them, put
+   assets/img/icons/<name>.svg in place and it is used instead. #}
+{% set icon_paths = {
+  'mail': 'M3.5 6h17v12h-17z M3.5 7l8.5 6.5L20.5 7',
+  'scholar': 'M2 9.5 12 5l10 4.5L12 14z M6 11.6V16c1.6 1.6 3.6 2.4 6 2.4s4.4-.8 6-2.4v-4.4 M22 9.5V15',
+  'book': 'M12 6.5C9.8 5.3 6.9 4.8 3 5v13c3.9-.2 6.8.3 9 1.5 2.2-1.2 5.1-1.7 9-1.5V5c-3.9-.2-6.8.3-9 1.5z M12 6.5v13',
+  'list': 'M9 6.5h12 M9 12h12 M9 17.5h12 M4 6.5h1.5 M4 12h1.5 M4 17.5h1.5',
+  'review': 'M4 5h16v11.5H9.5L4 20.5z M8.8 10.6l2.2 2.2 4.2-4.2',
+  'chat': 'M4 5h16v11.5H9.5L4 20.5z M8 9.2h8 M8 12.4h5.5',
+  'id': 'M3 5.5h18v13H3z M8.4 11.2a1.9 1.9 0 1 0 0-.01z M5.4 15.8c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2 M14 10h4.5 M14 13.5h4.5',
+  'code': 'M8 7.5 3.5 12 8 16.5 M16 7.5l4.5 4.5-4.5 4.5 M13.6 5l-3.2 14',
+  'briefcase': 'M3 8.5h18v10.5H3z M9 8.5V6.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2v2.3 M3 13.5h18',
+  'megaphone': 'M4 10v4h3l6 4V6l-6 4z M16.5 9.3a4 4 0 0 1 0 5.4 M7 14v4.5h2.6V15.6',
+  'file': 'M6.5 3.5h7.5l4 4V20.5h-11.5z M14 3.5v4h4 M9.5 12.5h5.5 M9.5 16h5.5',
+  'globe': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.500 5.7 12 3z',
+  'link': 'M10 14.2a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.2 1.2 M14 9.800a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1.2-1.2'
+} %}
+{% macro icon(name) -%}
+{% set file = 'assets/img/icons/' ~ name ~ '.svg' %}
+{% if asset_exists(file) %}<img class="icon" src="{{ url(file) }}" alt="" width="18" height="18">
+{%- else %}<svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="{{ icon_paths[name] or icon_paths['link'] }}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endif %}
+{%- endmacro %}
+
+{# Workplace badge: the logo if assets/img/logos/<id>.(svg|png|webp|jpg) exists, otherwise a monogram. #}
+{% macro org(org_id, size='') -%}
+{% set o = orgs[org_id] %}
+<span class="org{% if size %} org--{{ size }}{% endif %}" title="{{ o.name }}">
+  {%- if o.logo %}<img src="{{ url(o.logo) }}" alt="{{ o.name }}"{{ dims(o.logo) }} loading="lazy">
+  {%- else %}<span class="org__mono" aria-hidden="true">{{ o.short }}</span>{% endif -%}
+</span>
+{%- endmacro %}
+
+{# width and height attributes of a picture in assets/, so the page does not jump while it loads #}
+{% macro dims(path) -%}{% set _d = asset_size(path) if path else none %}{% if _d %} width="{{ _d[0] }}" height="{{ _d[1] }}"{% endif %}{%- endmacro %}
+
+{% macro avatar(name, photo, cls='') -%}
+<div class="avatar{% if cls %} {{ cls }}{% endif %}"><span aria-hidden="true">{{ name|initials }}</span>
+  {%- if photo %}{% set _s = asset_size(photo) %}<img src="{{ url(photo) }}" alt=""{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %} loading="lazy" decoding="async" onerror="this.remove()">{% endif -%}
+</div>
+{%- endmacro %}
+
+{# Authors in paper order. On the lab site a current member's name links to that member's page. #}
+{% macro authors(p) -%}
+{% for a in p.author_list %}{% if member_pages and a.person and a.person.path %}<a href="{{ url(a.person.path) }}">{{ a.name }}</a>{% elif a.bold %}<b>{{ a.name }}</b>{% else %}{{ a.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endmacro %}
+
+{# Where a paper's title leads: its own page on the lab site, otherwise its first link. #}
+{% macro pub_href(p) -%}{% if paper_pages %}{{ url(p.path) }}{% else %}{{ p.href or '' }}{% endif %}{%- endmacro %}
+
+{# Attributes that make GoatCounter count a click as an event. Empty when visit counting is off. #}
+{% macro track(name, title='') -%}
+{% if site.analytics and site.analytics.goatcounter %} data-goatcounter-click="{{ name }}"{% if title %} data-goatcounter-title="{{ title }}"{% endif %}{% endif %}
+{%- endmacro %}
+
+{% macro pub_links(p) -%}
+{% if p.link_list or (p.details_url and not paper_pages) %}
+<ul class="pub__links">
+  {% for l in p.link_list %}<li><a href="{{ l.url }}" rel="noopener"{{ track('paper-link/' ~ l.key ~ '/' ~ p.id, l.label ~ ': ' ~ p.title) }}>{{ l.label }}</a></li>{% endfor %}
+  {% if p.details_url and not paper_pages %}<li><a href="{{ p.details_url }}"{{ track('paper-link/details/' ~ p.id, 'Details: ' ~ p.title) }}>Details</a></li>{% endif %}
+</ul>
+{% endif %}
+{%- endmacro %}
+
+{% macro pub(p) -%}
+<li class="pub{% if pubs_have_pictures %} pub--pic{% endif %}" data-type="{{ p.type }}" data-areas="{{ p.areas|join(' ') }}" data-year="{{ p.year }}" data-selected="{{ 'true' if p.selected else 'false' }}" data-search="{{ p.search }}">
+  {% if pubs_have_pictures %}
+  {# the picture column: the paper's teaser, or a plain tile with the venue when there is none #}
+  {% set _s = asset_size(p.image) if p.image else none %}
+  {% if p.image %}<a class="pub__pic" href="{{ pub_href(p) or url(p.image) }}"{% if p.href and not paper_pages %} rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{{ url(p.image) }}" alt=""{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %} loading="lazy" decoding="async"></a>
+  {% else %}<span class="pub__pic pub__pic--none" aria-hidden="true">{{ p.venue }}</span>{% endif %}
+  <div class="pub__text">
+  {% endif %}
+  <p class="pub__title">{% if pub_href(p) %}<a href="{{ pub_href(p) }}"{% if not paper_pages %} rel="noopener"{% endif %}>{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+  <p class="pub__authors">{{ authors(p) }}</p>
+  <div class="pub__meta">
+    <span class="pub__venue">{{ p.venue }}</span>
+    {% if p.note %}<mark>{{ p.note }}</mark>{% endif %}
+    {{ pub_links(p) }}
+  </div>
+  {% if p.also %}<p class="pub__authors">{{ p.also }}</p>{% endif %}
+  {% if pubs_have_pictures %}</div>{% endif %}
+</li>
+{%- endmacro %}
+
+{# Selected work as picture cards: the paper's figure, venue, title, authors and links. #}
+{% macro work_cards(pubs, level=3) -%}
+<ul class="works">
+  {% for p in pubs %}
+  <li class="work">
+    {% set _s = asset_size(p.image) if p.image else none %}
+    {% if p.image %}<a class="work__pic" href="{{ pub_href(p) or url(p.image) }}"{% if p.href and not paper_pages %} rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="{{ url(p.image) }}" alt=""{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %} loading="lazy" decoding="async"></a>
+    {% else %}<span class="work__pic work__pic--none" aria-hidden="true">{{ p.venue }}</span>{% endif %}
+    <p class="work__venue"><span>{{ p.venue }}</span>{% if p.note %}<mark>{{ p.note }}</mark>{% endif %}</p>
+    <h{{ level }} class="work__title">{% if pub_href(p) %}<a href="{{ pub_href(p) }}"{% if not paper_pages %} rel="noopener"{% endif %}>{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h{{ level }}>
+    <p class="work__authors">{{ authors(p) }}</p>
+    {{ pub_links(p) }}
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{# The full list with search and filters. Options: view toggle (selected / all), area filter. #}
+{% macro pub_browser(default_view='all', show_view=false, show_area=false, level=3) -%}
+<div data-pubs data-default-view="{{ default_view }}">
+  <form class="filters" data-pub-controls hidden role="search" aria-label="Filter publications" onsubmit="return false">
+    <div class="filters__row">
+      <label for="pub-search">Search</label>
+      <input id="pub-search" type="search" data-pub-search placeholder="Title, author or venue" autocomplete="off">
+      {% if show_view %}
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-set="view" data-value="selected">Selected</button>
+        <button type="button" data-set="view" data-value="all">All</button>
+      </div>
+      {% endif %}
+    </div>
+    <div class="filters__row">
+      <span class="filters__name" id="pub-type-label">Type</span>
+      <div class="seg" role="group" aria-labelledby="pub-type-label">
+        <button type="button" data-set="type" data-value="all">All</button>
+        <button type="button" data-set="type" data-value="conference">Conference</button>
+        <button type="button" data-set="type" data-value="journal">Journal</button>
+        <button type="button" data-set="type" data-value="workshop">Workshop</button>
+        <button type="button" data-set="type" data-value="preprint">Preprint</button>
+        <button type="button" data-set="type" data-value="other">Thesis and patent</button>
+      </div>
+    </div>
+    <div class="filters__row">
+      {% if show_area and areas %}
+      <label for="pub-area">Research area</label>
+      <select id="pub-area" data-set="area">
+        <option value="all">All areas</option>
+        {% for a in areas %}<option value="{{ a.id }}">{{ a.title }}</option>{% endfor %}
+      </select>
+      {% endif %}
+      <label for="pub-year">Year</label>
+      <select id="pub-year" data-set="year">
+        <option value="all">All years</option>
+        {% for g in pub_years %}<option value="{{ g.year }}">{{ g.year }}</option>{% endfor %}
+      </select>
+      <span class="filters__count" data-pub-count aria-live="polite"></span>
+    </div>
+  </form>
+  {% for g in pub_years %}
+  <section class="yeargroup" aria-label="{{ g.year }}">
+    <h{{ level }} class="yeargroup__label">{{ g.year }}</h{{ level }}>
+    <ul class="pubs">
+      {% for p in g['items'] %}{{ pub(p) }}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="empty" data-pub-empty hidden>No publications match these filters. <button type="button" class="btn btn--quiet" data-pub-reset>Clear filters</button></p>
+</div>
+{%- endmacro %}
+
+{% macro news_years(groups, level=3) -%}
+{% for g in groups %}
+<section class="yeargroup" aria-label="{{ g.year }}">
+  <h{{ level }} class="yeargroup__label">{{ g.year }}</h{{ level }}>
+  <ul class="news">
+    {% for n in g['items'] %}
+    <li>{% if n.when.short %}<time datetime="{{ n.when.iso }}">{{ n.when.short }}</time>{% endif %}{{ n.text|md }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{%- endmacro %}
+
+{% set link_names = {'website': 'Website', 'scholar': 'Scholar', 'github': 'GitHub', 'linkedin': 'LinkedIn', 'x': 'X', 'email': 'Email', 'dblp': 'DBLP', 'semantic_scholar': 'Semantic Scholar', 'openreview': 'OpenReview', 'alphaxiv': 'alphaXiv', 'orcid': 'ORCID'} %}
+{# `short` keeps a card compact: the main links only. A member's own page shows every link. #}
+{% macro person_links(links, short=false) -%}
+{% if links %}
+<ul class="person__links">
+  {% for key in (['website', 'scholar', 'alphaxiv', 'github', 'linkedin', 'x', 'email'] if short else ['website', 'scholar', 'alphaxiv', 'semantic_scholar', 'dblp', 'github', 'linkedin', 'x', 'openreview', 'orcid', 'email']) %}
+  {% if links[key] %}<li><a href="{{ links[key] }}" rel="noopener">{{ link_names[key] }}</a></li>{% endif %}
+  {% endfor %}
+</ul>
+{% endif %}
+{%- endmacro %}
+
+{# A member card: round photo (or initials) with the name and role beside it, then the topic and links. #}
+{# Small logos of a person's other workplaces (people.yml: badges), each a link to that workplace. #}
+{% macro badges(p) -%}
+{% for b in p.badges or [] %}{% set o = orgs[b] %} <a class="badge-link" href="{{ o.url }}" rel="noopener" title="{{ o.name }}">{{ org(b, 'sm') }}</a>{% endfor %}
+{%- endmacro %}
+
+{% macro person_inner(p, short=false) -%}
+{{ avatar(p.name, p.photo) }}
+<div class="person__head">
+  <h3 class="person__name">{% if member_pages and p.path %}<a href="{{ url(p.path) }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+  {% if p.role %}<p class="person__role">{{ p.role }}{{ badges(p) }}</p>{% endif %}
+</div>
+{% if p.topic %}<p class="person__topic">{{ p.topic }}</p>{% endif %}
+{{ person_links(p.links, short) }}
+{%- endmacro %}
+
+{% macro person(p) -%}
+<li class="person">
+  {{ person_inner(p, short=true) }}
+</li>
+{%- endmacro %}
+
+{# A former member: no photo, the degree and year, the thesis and where they are now. #}
+{% macro alum(p) -%}
+<li class="person person--plain">
+  <div class="person__head">
+    <h3 class="person__name">{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+    <p class="person__role">{{ p.degree }}, {{ p.year }}{% if p.with %}, with {{ p.with }}{% endif %}</p>
+  </div>
+  {% if p.thesis %}<p class="person__topic">{{ p.thesis }}</p>{% endif %}
+  {% if p.now %}<p class="person__now">Now {{ p.now }}</p>{% endif %}
+</li>
+{%- endmacro %}
+
+{% macro chevron(dir) -%}
+<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{{ 'M10 3 5 8l5 5' if dir == 'left' else 'M6 3l5 5-5 5' }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# Photo carousel. `gallery` is data/gallery.yml after build.py has read the dates. #}
+{% macro carousel(gallery) -%}
+<div class="carousel" data-carousel data-autoplay="{{ gallery.autoplay or 0 }}">
+  <ul class="carousel__track" data-carousel-track tabindex="0" aria-label="Photos. Use the left and right arrow keys to move between them.">
+    {% for ph in gallery.photos %}
+    <li class="slide">
+      <figure>
+        <img src="{{ url(ph.image) }}" alt="{{ ph.alt }}"{{ dims(ph.image) }}{% if not loop.first %} loading="lazy"{% endif %} decoding="async"{% if ph.focus %} style="object-position: {{ ph.focus }}"{% endif %}>
+        <figcaption><span>{{ ph.caption }}</span>{% if ph.when %}<time class="slide__when" datetime="{{ ph.when.iso }}">{{ ph.when.label }}</time>{% endif %}</figcaption>
+      </figure>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="carousel__bar" data-carousel-bar hidden>
+    <button type="button" data-carousel-prev aria-label="Previous photo">{{ chevron('left') }}</button>
+    <span class="carousel__count" data-carousel-count></span>
+    <button type="button" data-carousel-next aria-label="Next photo">{{ chevron('right') }}</button>
+    <button type="button" class="carousel__toggle" data-carousel-toggle hidden>Pause</button>
+  </div>
+</div>
+{%- endmacro %}

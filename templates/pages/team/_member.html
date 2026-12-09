@@ -1,0 +1,37 @@
+{# One page per current member (team/<name>/), built for every entry under `members` in data/people.yml. #}
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set p = member %}
+{% set group = (data.people.groups|selectattr('id', 'equalto', p.group)|list)[0] %}
+{% set page_title = p.name %}
+{% set page_description = p.name ~ ": " ~ (p.role or group.one)|plain ~ ". INSIGHT Lab, Ben-Gurion University of the Negev." ~ ((" " ~ p.topic|plain) if p.topic else "") %}
+{% set page_image = p.photo %}
+{% set page_image_alt = p.name %}
+{% set og_type = "profile" %}
+{% set page_kind = "member" %}
+{% set page_subject = p %}
+{% set crumbs = [("People", "team/")] %}
+{% block main %}
+<article class="wrap member">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url('team/') }}">People</a><span aria-hidden="true">/</span><a href="{{ url('team/') }}#{{ group.id }}">{{ group.title }}</a></nav>
+  <header class="member__head">
+    {{ m.avatar(p.name, p.photo) }}
+    <div>
+      <h1>{{ p.name }}</h1>
+      {% if p.role %}<p class="member__role">{{ p.role }}{{ m.badges(p) }}</p>{% endif %}
+      {% if p.topic %}<p class="member__topic">{{ p.topic }}</p>{% endif %}
+      {{ m.person_links(p.links) }}
+    </div>
+  </header>
+
+  {% if p.papers %}
+  <section class="member__papers" aria-labelledby="h-papers">
+    <h2 id="h-papers">Papers</h2>
+    <ul class="pubs">
+      {% for r in p.papers %}{{ m.pub(r) }}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <p class="member__back"><a href="{{ url('team/') }}">Everyone in the lab</a></p>
+</article>
+{% endblock %}

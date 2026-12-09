@@ -1,0 +1,32 @@
+# Open positions and how to apply.
+intro: >-
+  We are looking for postdoctoral researchers, Ph.D. students and M.Sc. students
+  who want to work on efficient AI.
+apply: >-
+  Send your application to Prof. Chaim Baskin at
+  [chaimbaskin@bgu.ac.il](mailto:chaimbaskin@bgu.ac.il).
+positions:
+  - title: Postdoctoral researchers
+    requirements:
+      - Ph.D. in ECE, CS or Data Science, completed within the last three years, with a thesis close to the lab's research
+      - Roughly three or four papers at premier machine-learning venues such as NeurIPS, ICML, ICLR, CVPR, ECCV or ICCV
+    send:
+      - CV
+      - Research statement
+      - Two or three faculty referees, including your Ph.D. and M.Sc. advisors
+  - title: Ph.D. students
+    requirements:
+      - M.Sc. with a thesis in ECE, CS or Data Science, preferably with distinction
+      - At least one publication at a top-tier venue in a related field
+    send:
+      - CV
+      - Grade sheet
+      - Anything else that shows your qualifications
+  - title: M.Sc. students
+    requirements:
+      - B.Sc. in ECE, CS or Data Science, preferably with honours
+      - Proficiency in deep learning, shown by a strong project or relevant industry experience
+    send:
+      - CV
+      - Grade sheet
+      - Details of a relevant project or research experience
