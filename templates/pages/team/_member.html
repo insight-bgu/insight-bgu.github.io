@@ -15,12 +15,12 @@
 <article class="wrap member">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url('team/') }}">People</a><span aria-hidden="true">/</span><a href="{{ url('team/') }}#{{ group.id }}">{{ group.title }}</a></nav>
   <header class="member__head">
-    {{ m.avatar(p.name, p.photo) }}
+    {{ m.avatar(p.name, p.photo, alt='Portrait of ' ~ p.name) }}
     <div>
       <h1>{{ p.name }}</h1>
       {% if p.role %}<p class="member__role">{{ p.role }}{{ m.badges(p) }}</p>{% endif %}
       {% if p.topic %}<p class="member__topic">{{ p.topic }}</p>{% endif %}
-      {{ m.person_links(p.links) }}
+      {{ m.person_links(p.links, name=p.name) }}
     </div>
   </header>
 

@@ -19,11 +19,23 @@ description: >-
   We develop models and algorithms that make AI efficient, with a special focus on world models, AI safety and large language models.
   We also work on foundation models and graph neural networks.
 
-# Address the site is served from. Used for canonical links and the sitemap.
-# When the bgu.ac.il domain points here, change `url` and uncomment `cname`
-# (see "Move insight.bgu.ac.il to this site" in the README).
+# ---- Addresses ------------------------------------------------------------------------------
+# Where this site is served. It goes into canonical links, the sitemap and the 404 page.
+# On GitHub the build takes the address from the repository's Pages settings, so it follows the
+# repository when it moves to another owner or gets its own domain; this line is what a build on
+# your own computer uses. Keep it true anyway.
 url: https://gabrieleserussi.github.io/insight-bgu.github.io
 # cname: insight.bgu.ac.il
+
+# The other site this one links to. Write {chaim} in data/ wherever a link goes there, for
+# example [Prof. Chaim Baskin]({chaim}/). The build works the address out:
+#   repo    its GitHub repository; the address is the GitHub Pages address under the same owner
+#           as this repository, so nothing changes here when both move together
+#   domain  its own domain, once it has one. Uncomment the line when that domain points at it.
+sites:
+  chaim:
+    repo: chaimbaskin.github.io
+    # domain: chaimbaskin.bgu.ac.il
 
 full_name: Intelligent Systems Geometric Computing & Perception Lab
 
@@ -55,7 +67,7 @@ hero:
 about:
   - >-
     INSIGHT, the Intelligent Systems Geometric Computing & Perception Lab, was founded in 2024 by
-    [Prof. Chaim Baskin](https://gabrieleserussi.github.io/chaimbaskin.github.io/) at the School of Electrical & Computer Engineering,
+    [Prof. Chaim Baskin]({chaim}/) at the School of Electrical & Computer Engineering,
     Ben-Gurion University of the Negev.
   - >-
     Our aim is AI that holds up outside the benchmark: models that stay accurate with limited data,
@@ -131,19 +143,37 @@ footer:
         - {label: Student projects, href: projects/proposed/}
         - {label: Join us, href: join-us/}
         - {label: Contact, href: contact-us/}
-        - {label: Accessibility, href: accessibility-info/}
+        - {label: Accessibility statement, href: accessibility-info/}
     - title: Elsewhere
       links:
         - {label: GitHub, href: "https://github.com/insight-bgu"}
         - {label: Hugging Face, href: "https://huggingface.co/Insight-bgu"}
         - {label: X, href: "https://x.com/INSIGHTLabBGU"}
         - {label: LinkedIn, href: "https://www.linkedin.com/company/insight-lab-bgu"}
-        - {label: Prof. Chaim Baskin, href: "https://gabrieleserussi.github.io/chaimbaskin.github.io/"}
+        - {label: Prof. Chaim Baskin, href: "{chaim}/"}
         - {label: School of ECE, href: "https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/"}
         - {label: Ben-Gurion University, href: "https://www.bgu.ac.il/en/"}
 
 # Addresses from the previous site that should keep working.
+# ---- Accessibility statement (the page accessibility-info/) ----------------------------------
+# The statement's wording is in templates/_accessibility.html; these are its facts.
+#   checked  the day the accessibility checks were last run on the built site
+#   updated  the day the statement or these facts last changed
+# Change both whenever the checks are rerun. `contact` describes who reads contact.email.
+accessibility:
+  updated: 10 December 2026
+  checked: 10 December 2026
+  about: This is the website of the INSIGHT Lab at Ben-Gurion University of the Negev.
+  contact: Prof. Chaim Baskin, head of the lab
+  visit_title: Visiting the lab
+  visit: >-
+    The lab is in Building 33, Rooms 515-517, at the School of Electrical & Computer Engineering
+    of Ben-Gurion University of the Negev in Beer-Sheva.
+  university_statement: "https://www.bgu.ac.il/en/general/accessibility/"
+
 redirects:
+  accessibility-statement: accessibility-info/
+  accessibility: accessibility-info/
   research-areas/resource-efficient-learning: research-areas/#efficient-learning
   research-areas/graph-neural-networks: research-areas/#graphs
   research-areas/multimodal-foundation-models: research-areas/#foundation-models

@@ -40,9 +40,9 @@
 {# width and height attributes of a picture in assets/, so the page does not jump while it loads #}
 {% macro dims(path) -%}{% set _d = asset_size(path) if path else none %}{% if _d %} width="{{ _d[0] }}" height="{{ _d[1] }}"{% endif %}{%- endmacro %}
 
-{% macro avatar(name, photo, cls='') -%}
+{% macro avatar(name, photo, cls='', alt='') -%}
 <div class="avatar{% if cls %} {{ cls }}{% endif %}"><span aria-hidden="true">{{ name|initials }}</span>
-  {%- if photo %}{% set _s = asset_size(photo) %}<img src="{{ url(photo) }}" alt=""{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %} loading="lazy" decoding="async" onerror="this.remove()">{% endif -%}
+  {%- if photo %}{% set _s = asset_size(photo) %}<img src="{{ url(photo) }}" alt="{{ alt }}"{% if _s %} width="{{ _s[0] }}" height="{{ _s[1] }}"{% endif %} loading="lazy" decoding="async" onerror="this.remove()">{% endif -%}
 </div>
 {%- endmacro %}
 
@@ -62,8 +62,8 @@
 {% macro pub_links(p) -%}
 {% if p.link_list or (p.details_url and not paper_pages) %}
 <ul class="pub__links">
-  {% for l in p.link_list %}<li><a href="{{ l.url }}" rel="noopener"{{ track('paper-link/' ~ l.key ~ '/' ~ p.id, l.label ~ ': ' ~ p.title) }}>{{ l.label }}</a></li>{% endfor %}
-  {% if p.details_url and not paper_pages %}<li><a href="{{ p.details_url }}"{{ track('paper-link/details/' ~ p.id, 'Details: ' ~ p.title) }}>Details</a></li>{% endif %}
+  {% for l in p.link_list %}<li><a href="{{ l.url }}" rel="noopener"{{ track('paper-link/' ~ l.key ~ '/' ~ p.id, l.label ~ ': ' ~ p.title) }}>{{ l.label }}<span class="visually-hidden">: {{ p.title }}</span></a></li>{% endfor %}
+  {% if p.details_url and not paper_pages %}<li><a href="{{ p.details_url }}"{{ track('paper-link/details/' ~ p.id, 'Details: ' ~ p.title) }}>Details<span class="visually-hidden">: {{ p.title }}</span></a></li>{% endif %}
 </ul>
 {% endif %}
 {%- endmacro %}
@@ -174,11 +174,11 @@
 
 {% set link_names = {'website': 'Website', 'scholar': 'Scholar', 'github': 'GitHub', 'linkedin': 'LinkedIn', 'x': 'X', 'email': 'Email', 'dblp': 'DBLP', 'semantic_scholar': 'Semantic Scholar', 'openreview': 'OpenReview', 'alphaxiv': 'alphaXiv', 'orcid': 'ORCID'} %}
 {# `short` keeps a card compact: the main links only. A member's own page shows every link. #}
-{% macro person_links(links, short=false) -%}
+{% macro person_links(links, short=false, name='') -%}
 {% if links %}
 <ul class="person__links">
   {% for key in (['website', 'scholar', 'alphaxiv', 'github', 'linkedin', 'x', 'email'] if short else ['website', 'scholar', 'alphaxiv', 'semantic_scholar', 'dblp', 'github', 'linkedin', 'x', 'openreview', 'orcid', 'email']) %}
-  {% if links[key] %}<li><a href="{{ links[key] }}" rel="noopener">{{ link_names[key] }}</a></li>{% endif %}
+  {% if links[key] %}<li><a href="{{ links[key] }}" rel="noopener">{{ link_names[key] }}{% if name %}<span class="visually-hidden">, {{ name }}</span>{% endif %}</a></li>{% endif %}
   {% endfor %}
 </ul>
 {% endif %}
@@ -197,7 +197,7 @@
   {% if p.role %}<p class="person__role">{{ p.role }}{{ badges(p) }}</p>{% endif %}
 </div>
 {% if p.topic %}<p class="person__topic">{{ p.topic }}</p>{% endif %}
-{{ person_links(p.links, short) }}
+{{ person_links(p.links, short, p.name) }}
 {%- endmacro %}
 
 {% macro person(p) -%}

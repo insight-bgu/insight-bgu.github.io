@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import os
 import html
 import json
 import math
@@ -347,9 +348,66 @@ def page_url_path(rel: Path) -> str:
     return posix
 
 
+def pages_address(owner: str, repo: str) -> str:
+    """Where GitHub Pages serves a repository: https://<owner>.github.io/<repo>, or the bare
+    https://<owner>.github.io when the repository is the owner's own <owner>.github.io."""
+    owner, repo = owner.strip().lower(), repo.strip()
+    host = f"https://{owner}.github.io"
+    return host if repo.lower() == f"{owner}.github.io" else f"{host}/{repo}"
+
+
+def resolve_addresses(data: dict) -> list[str]:
+    """Work out this site's address and the address of each site it links to, then write them
+    into the data wherever a placeholder such as {lab} or {chaim} stands.
+
+    This site: on GitHub the workflow passes the address GitHub Pages reports (SITE_URL), which
+    follows the repository when it moves to another owner or gets its own domain. Elsewhere it is
+    `url` in data/site.yml.
+    Another site (`sites` in data/site.yml): its `domain` when it has one, otherwise the GitHub
+    Pages address of its `repo` under the same owner as this repository.
+    """
+    site = data.get("site")
+    if not isinstance(site, dict) or not site.get("url"):
+        return []     # validate reports it
+    own = (os.environ.get("SITE_URL") or str(site["url"])).strip().rstrip("/")
+    site["url"] = own
+    host = urlparse(own).hostname or ""
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (host[: -len(".github.io")] if host.endswith(".github.io") else "")
+    problems, table = [], {}
+    for key, entry in (site.get("sites") or {}).items():
+        if isinstance(entry, str):
+            table[key] = entry.strip().rstrip("/")
+        elif isinstance(entry, dict) and entry.get("domain"):
+            table[key] = "https://" + str(entry["domain"]).strip().strip("/")
+        elif isinstance(entry, dict) and entry.get("repo") and (entry.get("owner") or owner):
+            table[key] = pages_address(str(entry.get("owner") or owner), str(entry["repo"]))
+        else:
+            problems.append(f"site.yml: sites.{key} needs `domain` (the other site's own address) or `repo` (its GitHub repository)")
+    site["sites"] = table
+
+    def expand(node):
+        if isinstance(node, str):
+            for key, address in table.items():
+                node = node.replace("{" + key + "}", address)
+            return node
+        if isinstance(node, list):
+            return [expand(item) for item in node]
+        if isinstance(node, dict):
+            return {key: expand(value) for key, value in node.items()}
+        return node
+
+    for name in list(data):
+        if name != "publications":
+            data[name] = expand(data[name])
+    left = sorted(set(re.findall(r"\{(?:lab|chaim)\}", json.dumps({k: v for k, v in data.items() if k != "publications"}, default=str))))
+    for token in left:
+        problems.append(f"data/: {token} is used but site.yml has no `sites.{token[1:-1]}` entry to say where that site is")
+    return problems
+
+
 def build() -> int:
     data = load_data()
-    problems = validate.check(data, ROOT)
+    problems = resolve_addresses(data) + validate.check(data, ROOT)
     if problems:
         print(f"\n{len(problems)} problem(s) in data/ - nothing was built:\n", file=sys.stderr)
         for line in problems:

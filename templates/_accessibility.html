@@ -1,0 +1,54 @@
+{# The accessibility statement, shared by both sites. The facts come from `accessibility` in
+   data/site.yml; the layout follows the statements on Ben-Gurion University's own sites and the
+   items the Israeli accessibility regulations ask a statement to cover: what was done, how to use
+   the site, what is not accessible and the alternative, physical access, a contact, and a date. #}
+{% set a = site.accessibility %}
+{% set lab = site.kind == 'lab' %}
+{% set We = 'We' if lab else 'I' %}{% set we = 'we' if lab else 'I' %}{% set us = 'us' if lab else 'me' %}
+<div class="wrap page-head">
+  <h1>Accessibility statement</h1>
+</div>
+<div class="wrap band" style="padding-top:0">
+  <div class="prose">
+    <p class="lede">{{ We }} want everyone, including people with disabilities, to be able to use this site.</p>
+    <p>{{ a.about }} It was built to meet the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, which call for Israeli Standard 5568 at level AA. The standard adopts the W3C Web Content Accessibility Guidelines (WCAG) 2.0. {{ We }} also check the level AA criteria that WCAG 2.1 added, such as reflow and text spacing.</p>
+
+    <h2 id="level">Level of accessibility</h2>
+    <p>Every page was checked on {{ a.checked }}: automated tests of structure, names, text alternatives and colour contrast, at desktop size and at 320 pixels wide, and a pass through each kind of page with the keyboard alone. The pages passed these checks. Automated tests cannot catch everything, so if something does not work for you, please write to {{ us }} at the address below.</p>
+
+    <h2 id="adjustments">What makes the site accessible</h2>
+    <ul>
+      <li>Pages are plain, semantic HTML with headings, landmarks and lists, so a screen reader can announce the structure and move through it. "Skip to content" is the first stop on every page.</li>
+      <li>Everything works from the keyboard, and the element in focus is always outlined.</li>
+      <li>Text and controls meet the contrast requirements: at least 4.5:1 for text, and 3:1 for large text and for the outlines of controls.</li>
+      <li>Pages adapt to phones and to zoom. Text can be enlarged to 200%, and the layout reflows down to 320 pixels wide (400% zoom) without sideways scrolling.</li>
+      <li>Images that carry information have a text alternative. Decorative images are hidden from screen readers.</li>
+      <li>Links say where they lead. Links that repeat for every paper, such as "arXiv" or "Code", include the paper's title for screen readers.</li>
+      <li>Nothing flashes. Anything that moves can be paused, and stays still when your device asks for reduced motion.</li>
+      <li>The pages can be read with scripts turned off, and nothing on them has a time limit.</li>
+    </ul>
+
+    <h2 id="keyboard">Using the keyboard</h2>
+    <p>Press <kbd>Tab</kbd> to move forward through links and controls and <kbd>Shift</kbd> + <kbd>Tab</kbd> to move back. Press <kbd>Enter</kbd> to follow a link or press a button. In the publication filters, the arrow keys change the value of a menu and <kbd>Space</kbd> presses a button. To enlarge the page, press <kbd>Ctrl</kbd> and <kbd>+</kbd> (<kbd>Cmd</kbd> and <kbd>+</kbd> on a Mac).</p>
+
+    <h2 id="limitations">Known limitations</h2>
+    <ul>
+      <li>The papers, code and project pages linked from the publication lists are on other sites, such as arXiv, OpenReview and GitHub, which {{ we }} do not control. Papers there are usually PDF files and may not be accessible. If you need a paper in another form, write to {{ us }}.</li>
+      {% if paper_pages %}<li>A figure taken from a paper has only a short text alternative that names the paper. The abstract on the same page says what the paper shows, and {{ we }} will describe a figure on request.</li>{% endif %}
+      {% if data.profile and data.profile.cv_pdf %}<li>The CV is also offered as a PDF file. The file is tagged, so a screen reader gets its headings, reading order and links, but its lists are not marked as lists. The same CV is on the <a href="{{ url('cv/') }}">CV page</a> in fully accessible form.</li>{% endif %}
+    </ul>
+
+    <h2 id="visiting">{{ a.visit_title }}</h2>
+    <p>{{ a.visit }} The University describes the accessibility arrangements on its campuses, among them lifts, accessible toilets, automatic doors and hearing systems, and names its accessibility coordinator in <a href="{{ a.university_statement }}" rel="noopener">its own accessibility statement</a>. If you plan to visit and need an arrangement, write ahead and {{ we }} will prepare it.</p>
+
+    <h2 id="contact">Contact about accessibility</h2>
+    <p>If you meet a barrier on this site, or need something here in another form, write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if a.contact %} ({{ a.contact }}){% endif %}. It helps to include the address of the page, what you were trying to do, and the browser and assistive technology you use. {{ We }} will answer as soon as {{ we }} can and tell you what was done.</p>
+
+    {% if site.analytics and site.analytics.goatcounter %}
+    <h2 id="privacy">Privacy</h2>
+    <p>This site counts visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. It sets no cookies and keeps no personal data: it records which page was opened, the site you came from, your browser and system, language, screen width and country.</p>
+    {% endif %}
+
+    <p class="soft small" style="margin-top:2rem">This statement was last updated on {{ a.updated }}.</p>
+  </div>
+</div>

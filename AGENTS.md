@@ -250,6 +250,39 @@ the site is `contact.email` in the same file.
   counted as events (`paper-link/<kind>/<paper id>`), and the Accessibility page gains a short
   privacy note.
 
+## Addresses
+
+Never write the address of this site or of Prof. Baskin's site into `data/` or a template.
+Links inside the site are relative (`team/`, `publications/himu/`). A link to Prof. Baskin's
+site is written `{chaim}/...`; the build fills in the address from `sites` in `data/site.yml`.
+This site's own address comes from GitHub Pages when the site is published, so both keep working
+when the repositories move to another owner or to their own domains (see "Publishing" in the
+README).
+
+## Accessibility
+
+The site has an accessibility statement (`accessibility-info/`, wording in
+`templates/_accessibility.html`, facts under `accessibility` in `data/site.yml`). It says the
+pages meet Israeli Standard 5568 at level AA (WCAG 2.0, plus the level AA criteria WCAG 2.1
+added) and gives the day they were last checked. Keep it true:
+
+- After changing a template, `assets/css/site.css` or `assets/js/site.js`, build and run
+  `python scripts/check_accessibility.py`. It tests every page at desktop size and at 320 pixels
+  wide, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
+  set `accessibility.checked` and `accessibility.updated` to today's date.
+- A picture that carries information needs `alt` text that says what it shows. A picture that
+  only decorates gets `alt=""`. A portrait on a person's own page is described ("Portrait of
+  ..."); in a list where the name stands next to it, it stays silent.
+- A link says where it goes. Links that repeat for every paper or person already carry the
+  title or name for screen readers; keep the `visually-hidden` span when editing those macros.
+- Text needs a contrast of 4.5:1 against its background (3:1 for large text and for the outline
+  of a form control). Do not remove the focus outline, and do not add anything that moves by
+  itself without a pause button.
+- Do not paste a third-party accessibility widget or any other outside script into the pages
+  unless the lab asks for it.
+- If something becomes inaccessible and cannot be fixed at once, say so under "Known
+  limitations" in the statement, with the alternative.
+
 ## Search engines and AI assistants
 
 The build writes everything they read, from the same data as the pages. Nothing to edit by hand:

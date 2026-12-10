@@ -1,19 +1,6 @@
 {% extends "base.html" %}
-{% set page_title = "Accessibility" %}
-{% set page_description = "Accessibility statement of the INSIGHT Lab website." %}
+{% set page_title = "Accessibility statement" %}
+{% set page_description = "Accessibility statement of the INSIGHT Lab website: the standard it follows, what was done, known limitations and who to contact." %}
 {% block main %}
-<div class="wrap page-head">
-  <h1>Accessibility</h1>
-</div>
-<div class="wrap band" style="padding-top:0">
-  <div class="prose">
-    <p class="lede">We want everyone to be able to read this site.</p>
-    <p>The pages are built from plain, semantic HTML. They work with a keyboard and with screen readers, respond to the text size and zoom you choose, respect the reduced-motion setting of your device, and read fine with scripts turned off. Text and controls are checked for colour contrast.</p>
-    <p>If something here gets in your way, please tell us at <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> and we will fix it.</p>
-    {% if site.analytics and site.analytics.goatcounter %}
-    <h2 id="privacy">Privacy</h2>
-    <p>This site counts visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. It sets no cookies and keeps no personal data: it records which page was opened, the site you came from, your browser and system, language, screen width and country.</p>
-    {% endif %}
-  </div>
-</div>
+{% include "_accessibility.html" %}
 {% endblock %}

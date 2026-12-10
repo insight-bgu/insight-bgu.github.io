@@ -30,7 +30,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python build.py
       - id: pages
         name: Check whether GitHub Pages is switched on
         if: github.event_name != 'pull_request'
@@ -46,6 +45,14 @@ jobs:
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
+      # The address GitHub Pages serves this repository from (it follows a move to another owner
+      # and a custom domain). The build writes it into canonical links, the sitemap and the 404 page.
+      - id: address
+        if: steps.pages.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+      - run: python build.py
+        env:
+          SITE_URL: ${{ steps.address.outputs.base_url }}
       - if: steps.pages.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:

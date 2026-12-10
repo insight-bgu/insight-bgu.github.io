@@ -164,6 +164,16 @@ def check(data: dict, root: Path) -> list[str]:
     for item in site.get("collaborators") or []:
         if item.get("org") not in org_ids or not item.get("text"):
             errors.append(f"site.yml: collaborators: each needs 'org' (an id in orgs.yml) and 'text' ({item.get('org')!r})")
+    acc = site.get("accessibility")
+    if not isinstance(acc, dict):
+        errors.append("site.yml: accessibility is missing (the facts of the accessibility statement)")
+    else:
+        for key in ("updated", "checked", "about", "visit_title", "visit", "university_statement"):
+            if not str(acc.get(key) or "").strip():
+                errors.append(f"site.yml: accessibility.{key} is missing")
+        for key in ("updated", "checked"):
+            if acc.get(key) and not re.fullmatch(r"\d{1,2} [A-Z][a-z]+ \d{4}", str(acc[key])):
+                errors.append(f"site.yml: accessibility.{key} should be a date written like 10 December 2026")
     if site.get("show_supporters") not in (None, True, False):
         errors.append("site.yml: show_supporters must be true or false")
     for item in site.get("supporters") or []:
