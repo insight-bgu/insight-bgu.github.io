@@ -482,7 +482,7 @@
 
 - id: providing-context
   title: "Providing Context: Enriching Graph Learning Using Language Model Priors"
-  authors: [Z. Mor, R. Mahlab, C. Baskin, M. Eliasof]
+  authors: [Z. Mor, R. Mahlab, M. Eliasof, C. Baskin]
   venue: Graph Foundation Models workshop, ICML 2026
   year: 2026
   type: workshop
@@ -564,6 +564,7 @@
   type: preprint
   areas: [world-models]
   links: {arxiv: "https://arxiv.org/abs/2612.09450"}
+  image: assets/img/pubs/recover-then-reinforce.jpg
   summary: >-
     Real-time video world models are distilled into few-step generators, and distillation tends to
     lose rare behaviours such as staying with an object through a long interaction. Recover, Then
@@ -1602,6 +1603,14 @@
   areas: [graphs]
   links: {arxiv: "https://arxiv.org/abs/2201.12843", code: "https://github.com/Anonymous1252022/KR_for_GNNs"}
   image: assets/img/pubs/gnn-recoverability.jpg
+
+- id: fbm
+  title: "FBM: Fast-Bit Allocation for Mixed-Precision Quantization"
+  authors: [M. Kimhi, T. Rozen, T. Kopetz, O. Sirkin, A. Mendelson, C. Baskin]
+  venue: CoRR, 2022
+  year: 2022
+  type: preprint
+  areas: [efficient-learning]
 
 # ---------------------------------------------------------------- 2021
 - id: lapq
