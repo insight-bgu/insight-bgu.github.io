@@ -24,7 +24,7 @@ description: >-
 # On GitHub the build takes the address from the repository's Pages settings, so it follows the
 # repository when it moves to another owner or gets its own domain; this line is what a build on
 # your own computer uses. Keep it true anyway.
-url: https://gabrieleserussi.github.io/insight-bgu.github.io
+url: https://insight-bgu.github.io
 # cname: insight.bgu.ac.il
 
 # The other site this one links to. Write {chaim} in data/ wherever a link goes there, for
