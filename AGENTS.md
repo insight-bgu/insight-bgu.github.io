@@ -75,8 +75,8 @@ Add an entry to `data/publications.yml`, at the top of its year.
 Link types: `paper`, `arxiv`, `pdf`, `openreview`, `project`, `code`, `data`, `model`,
 `video`, `slides`, `poster`.
 
-The home page shows the six newest `featured` papers. When you feature a new one, you can
-leave the older flags alone.
+The home page shows every `featured` paper, newest first, three to a row. When you feature a
+new one, consider removing the flag from an older one so that the rows stay full.
 
 **This file is shared with Chaim Baskin's personal site.** After changing it, copy
 `data/publications.yml` to the other repository unchanged. (`selected: true` is used there.)
@@ -213,14 +213,27 @@ The `id` is what publications refer to, so if you rename one, rename it in
 `data/publications.yml` too. The build tells you if they disagree.
 
 ### Header, logo and colours
-The header has two parts. On top is a strip with the university's logo, which links to the
-university, and the button for the dark theme. The strip is there because `institution.in_header`
-is true in `data/site.yml`; the logo is `institution.logo` (`assets/img/bgu.png`, the
-university's own three-language logo, unchanged). Under it is a navy band with the wide INSIGHT
-logo (`brand.logo`, the file `assets/img/insight-lab.png`) and the menu. The small square logo
-is `assets/img/logos/insight.png`; the browser-tab icon is `favicon`. The lab's colours (navy
+The header is a navy band. Its top row has the wide INSIGHT logo on the left (`brand.logo` in
+`data/site.yml`, the file `assets/img/insight-lab.png`) and the university's logo on the right,
+linked to the university; the menu, the external links and the button for the dark theme are on
+the row below. On a phone the two logos stand one under the other. The small square logo is
+`assets/img/logos/insight.png`; the browser-tab icon is `favicon`. The lab's colours (navy
 `#191e36`, orange `#f1823d`) are set in the `body.lab` rules near the top of
 `assets/css/site.css`.
+
+The university's logo is there because `institution.in_header` is true. Two files hold it:
+
+- `assets/img/bgu.png` (`institution.logo`): the three-language logo, for light backgrounds.
+- `assets/img/bgu-negative.png` (`institution.logo_negative`): the same logo with white
+  lettering, for the navy header and for the dark theme. This is the "negative" form shown in
+  the university's Brand Guidelines (page 15). It was made from `bgu.png` by turning the
+  lettering white; the orange symbol is untouched. If the university gives you its own negative
+  file, use that one.
+
+The Brand Guidelines (linked from the university's "Graphic Materials and Standards" page) set
+the rules the header follows: the symbol and the lettering stay together, the colours are not
+changed, the logo is at least 160 pixels wide on a screen, and it keeps a clear space of half
+the symbol's height on every side. Keep to them when changing the header.
 
 ### Change a logo
 The lab logo, its icon and the university logo are files in `assets/img/`, named in

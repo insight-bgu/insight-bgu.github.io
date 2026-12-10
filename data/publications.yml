@@ -563,7 +563,9 @@
   year: 2026
   type: preprint
   areas: [world-models]
-  links: {arxiv: "https://arxiv.org/abs/2612.09450"}
+  links: {arxiv: "https://arxiv.org/abs/2612.09450", project: "https://chuyangke.github.io/recover-then-reinforce/"}
+  selected: true
+  featured: true
   image: assets/img/pubs/recover-then-reinforce.jpg
   summary: >-
     Real-time video world models are distilled into few-step generators, and distillation tends to

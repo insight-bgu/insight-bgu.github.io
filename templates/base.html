@@ -58,19 +58,15 @@
 </head>
 <body class="{{ site.kind }}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  {% set _uni = site.institution and site.institution.in_header %}
-  {% if _uni %}
-  {# the university's logo, on its own strip above the site's header #}
-  <div class="unibar">
-    <div class="wrap unibar__in">
-      <a class="unibar__logo" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(site.institution.logo) }}" alt="{{ site.institution.name }}"{{ m.dims(site.institution.logo) }}></a>
-      {% if site.night %}{{ m.theme_button(text=true) }}{% endif %}
-    </div>
-  </div>
-  {% endif %}
+{% set _uni = site.institution and site.institution.in_header %}
+<header class="site-head{% if _uni %} site-head--uni{% endif %}">
   <div class="wrap site-head__in">
     <a class="brand" href="{{ url('/') }}">{% if site.brand.logo %}<img class="brand__logo" src="{{ url(site.brand.logo) }}" alt="{{ site.brand.logo_alt or site.title }}"{{ m.dims(site.brand.logo) }}>{% else %}{% if site.brand.mark %}<img class="brand__mark" src="{{ url(site.brand.mark) }}" alt=""{{ m.dims(site.brand.mark) }}>{% endif %}<span>{{ site.brand.name }}{% if site.brand.suffix %}<span class="brand__suffix">{{ site.brand.suffix }}</span>{% endif %}</span>{% endif %}</a>
+    {% if _uni %}
+    {# the university's logo, at the other end of the header's top row; the menu takes the row below #}
+    {% set _unilogo = site.institution.logo_negative or site.institution.logo %}
+    <a class="unilogo{% if not site.institution.logo_negative %} unilogo--plate{% endif %}" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(_unilogo) }}" alt="{{ site.institution.name }}"{{ m.dims(_unilogo) }}></a>
+    {% endif %}
     <nav class="nav" aria-label="Main">
       <ul>
         {% for item in site.nav %}
@@ -84,7 +80,7 @@
         {% endfor %}
       </ul>
       {% endif %}
-      {% if site.night and not _uni %}{{ m.theme_button() }}{% endif %}
+      {% if site.night %}{{ m.theme_button() }}{% endif %}
     </nav>
   </div>
 </header>

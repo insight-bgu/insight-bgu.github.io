@@ -107,11 +107,14 @@ social:
   - {label: X, url: "https://x.com/INSIGHTLabBGU"}
   - {label: LinkedIn, url: "https://www.linkedin.com/company/insight-lab-bgu"}
 
-# The university. `in_header: true` shows its logo in a strip above the header of every page.
+# The university. `logo` is its logo for light backgrounds; `logo_negative` is the same logo with
+# white lettering, the form the university's brand guidelines give for dark backgrounds.
+# `in_header: true` shows the logo in the header of every page, opposite the lab's own logo.
 institution:
   name: Ben-Gurion University of the Negev
   url: "https://www.bgu.ac.il/en/"
   logo: assets/img/bgu.png
+  logo_negative: assets/img/bgu-negative.png
   in_header: true
 
 affiliations:

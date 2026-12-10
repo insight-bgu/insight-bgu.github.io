@@ -4,6 +4,13 @@
 <svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 1.5h7v7M10.5 1.5 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden"> (external site)</span>
 {%- endmacro %}
 
+{# The institution's logo inside a page, linked to the institution. With `logo_negative` in
+   site.yml the dark theme shows that version (white lettering) instead of the usual one. #}
+{% macro institution_logo(cls='') -%}
+{% set i = site.institution %}
+<a class="{{ cls }}" href="{{ i.url }}" rel="noopener"><img{% if i.logo_negative %} class="only-light"{% endif %} src="{{ url(i.logo) }}" alt="{{ i.name }}"{{ dims(i.logo) }} loading="lazy">{% if i.logo_negative %}<img class="only-dark" src="{{ url(i.logo_negative) }}" alt="{{ i.name }}"{{ dims(i.logo_negative) }} loading="lazy">{% endif %}</a>
+{%- endmacro %}
+
 {# The button that switches between the light and the dark theme. It is hidden until the script
    has started (it does nothing without it). `text=true` shows the words beside the icon. #}
 {% macro theme_button(text=false) -%}

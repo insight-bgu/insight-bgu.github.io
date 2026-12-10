@@ -71,6 +71,7 @@ def check(data: dict, root: Path) -> list[str]:
     _local_file(root, (site.get("brand") or {}).get("mark"), "site.yml: brand.mark", errors)
     _local_file(root, (site.get("footer") or {}).get("logo"), "site.yml: footer.logo", errors)
     _local_file(root, (site.get("institution") or {}).get("logo"), "site.yml: institution.logo", errors)
+    _local_file(root, (site.get("institution") or {}).get("logo_negative"), "site.yml: institution.logo_negative", errors)
     institution = site.get("institution") or {}
     if institution.get("in_header") and not (institution.get("logo") and institution.get("url") and institution.get("name")):
         errors.append("site.yml: institution.in_header needs institution.name, institution.url and institution.logo")

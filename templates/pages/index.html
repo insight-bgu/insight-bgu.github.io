@@ -143,7 +143,7 @@
     <div class="split__head"><h2 id="h-home">Where we are</h2></div>
     <div>
       <div class="where">
-        <a class="where__logo" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(site.institution.logo) }}" alt="{{ site.institution.name }}"{{ m.dims(site.institution.logo) }} loading="lazy"></a>
+        {{ m.institution_logo('where__logo') }}
         <ul class="linklist">
           {% for a in site.affiliations %}<li><a href="{{ a.url }}" rel="noopener">{{ a.label }}</a></li>{% endfor %}
         </ul>
