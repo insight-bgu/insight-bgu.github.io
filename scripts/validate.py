@@ -71,6 +71,17 @@ def check(data: dict, root: Path) -> list[str]:
     _local_file(root, (site.get("brand") or {}).get("mark"), "site.yml: brand.mark", errors)
     _local_file(root, (site.get("footer") or {}).get("logo"), "site.yml: footer.logo", errors)
     _local_file(root, (site.get("institution") or {}).get("logo"), "site.yml: institution.logo", errors)
+    institution = site.get("institution") or {}
+    if institution.get("in_header") and not (institution.get("logo") and institution.get("url") and institution.get("name")):
+        errors.append("site.yml: institution.in_header needs institution.name, institution.url and institution.logo")
+    night = site.get("night")
+    if night is not None:
+        hours = [night.get("from"), night.get("until")] if isinstance(night, dict) else []
+        if len(hours) != 2 or not all(isinstance(h, int) and not isinstance(h, bool) and 0 <= h <= 23 for h in hours) or hours[0] == hours[1]:
+            errors.append("site.yml: night must be two different whole hours from 0 to 23, for example {from: 19, until: 7}")
+    mosaic = site.get("mosaic") or {}
+    if mosaic.get("tones_dark") and len(mosaic["tones_dark"]) != len(mosaic.get("tones") or []):
+        errors.append("site.yml: mosaic.tones_dark must have as many colours as mosaic.tones")
 
     area_ids = None
     research = data.get("research")

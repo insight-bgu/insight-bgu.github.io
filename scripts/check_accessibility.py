@@ -7,7 +7,8 @@ after changing a template, the stylesheet or the script, and before changing the
     pip install playwright && playwright install chromium      (once)
     python scripts/check_accessibility.py
 
-Checks every page at 1280 px and at 320 px:
+Checks every page at 1280 px and at 320 px, in the light theme and, when the site has one
+(`night` in data/site.yml), in the dark theme as well:
   structure   lang, title, one h1, heading order, landmarks, skip link, duplicate ids, broken ARIA refs
   names       every link, button and form control has an accessible name; images have alt
   contrast    text against its background (4.5:1, or 3:1 for large text)
@@ -300,27 +301,31 @@ def main() -> int:
     base = f"http://127.0.0.1:{srv.server_address[1]}/{prefix}"
     found = collections.defaultdict(list)
     keyboard_pages = [p for p in pages if p.count("/") <= 1][:14] + [p for p in pages if p.count("/") > 1][:2]
+    themes = ["light", "dark"] if "data-night=" in (dist / "index.html").read_text(encoding="utf-8") else ["light"]
     with sync_playwright() as pw:
         chrome = next((p for p in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if pathlib.Path(p).exists()), None)
         browser = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else pw.chromium.launch()
-        for width, height in ((1280, 900), (320, 640)):
+        for theme, width, height in [(t, w, h) for t in themes for w, h in ((1280, 900), (320, 640))]:
             ctx = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            # the theme is fixed for the run, whatever the hour is
+            ctx.add_init_script("try { localStorage.setItem('theme', JSON.stringify({value: '%s', until: Date.now() + 864e5})); } catch (e) {}" % theme)
             page = ctx.new_page()
+            width_label = width if theme == "light" else f"{width} dark"
             for rel in pages:
                 page.goto(base + rel, wait_until="load")
                 for item in page.evaluate(PAGE_JS):
                     if width == 320 and item["rule"] not in ("reflow-horizontal-scroll", "target-size", "contrast", "contrast-over-image", "link-name", "button-name"):
                         continue
-                    found[item["rule"]].append((rel, width, item["where"], item["note"]))
+                    found[item["rule"]].append((rel, width_label, item["where"], item["note"]))
                 for item in page.evaluate(SPACING_JS):
-                    found[item["rule"]].append((rel, width, item["where"], item["note"]))
+                    found[item["rule"]].append((rel, width_label, item["where"], item["note"]))
                 if rel in keyboard_pages:
                     if width == 320:   # open the menu from the keyboard, if there is a toggle
                         toggle = page.locator("button[aria-expanded]").first
                         if toggle.count() and toggle.is_visible():
                             toggle.focus(); page.keyboard.press("Enter")
                             if toggle.get_attribute("aria-expanded") != "true":
-                                found["menu-toggle-keyboard"].append((rel, width, "", "aria-expanded did not become true"))
+                                found["menu-toggle-keyboard"].append((rel, width_label, "", "aria-expanded did not become true"))
                             page.keyboard.press("Escape")
                     page.evaluate("() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); }")
                     stops, last = 0, None
@@ -334,21 +339,21 @@ def main() -> int:
                             break
                         stops += 1
                         if not info["ring"]:
-                            found["focus-not-visible"].append((rel, width, info["desc"], info["outline"]))
+                            found["focus-not-visible"].append((rel, width_label, info["desc"], info["outline"]))
                         if info["zero"] or info["off"]:
-                            found["focus-on-hidden"].append((rel, width, info["desc"], ""))
+                            found["focus-on-hidden"].append((rel, width_label, info["desc"], ""))
                         elif info["covered"]:
-                            found["focus-covered"].append((rel, width, info["desc"], f"top={info['top']}"))
+                            found["focus-covered"].append((rel, width_label, info["desc"], f"top={info['top']}"))
                         last = info["desc"]
                     if expected < 495:
                         missed = page.evaluate("() => [...document.querySelectorAll('a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, summary, [tabindex]:not([tabindex=\"-1\"])')].filter(e => e.getAttribute('tabindex') !== '-1' && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !window.__reached.has(e) && !e.closest('details:not([open]) > :not(summary)')).map(e => e.tagName.toLowerCase() + '.' + (e.className || '').toString().split(' ')[0] + ' ' + (e.textContent || '').trim().slice(0, 30)).slice(0, 4)")
                         for m in missed:
-                            found["keyboard-unreachable"].append((rel, width, m, f"{stops} stops"))
+                            found["keyboard-unreachable"].append((rel, width_label, m, f"{stops} stops"))
             ctx.close()
         browser.close()
     srv.shutdown()
 
-    print(f"{dist}: {len(pages)} pages checked at 1280 px and 320 px; keyboard pass on {len(keyboard_pages)} pages")
+    print(f"{dist}: {len(pages)} pages checked at 1280 px and 320 px, {' and '.join(themes)} theme; keyboard pass on {len(keyboard_pages)} pages")
     advice = {"link-same-name-different-target"}   # worth a look, not a failure: the context tells the links apart
     failures = [r for r in found if r not in advice]
     if not failures:

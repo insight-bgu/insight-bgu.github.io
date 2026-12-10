@@ -19,6 +19,13 @@ description: >-
   We develop models and algorithms that make AI efficient, with a special focus on world models, AI safety and large language models.
   We also work on foundation models and graph neural networks.
 
+# ---- Dark theme -----------------------------------------------------------------------------
+# The pages turn dark between these hours on the visitor's own clock (24-hour, `from` in the
+# evening, `until` in the morning), and for visitors whose device asks for dark pages. The
+# button in the header switches by hand; that choice holds for twelve hours. Delete this block
+# to keep the site light at all hours. The dark colours are in assets/css/site.css.
+night: {from: 19, until: 7}
+
 # ---- Addresses ------------------------------------------------------------------------------
 # Where this site is served. It goes into canonical links, the sitemap and the 404 page.
 # On GitHub the build takes the address from the repository's Pages settings, so it follows the
@@ -100,14 +107,15 @@ social:
   - {label: X, url: "https://x.com/INSIGHTLabBGU"}
   - {label: LinkedIn, url: "https://www.linkedin.com/company/insight-lab-bgu"}
 
+# The university. `in_header: true` shows its logo in a strip above the header of every page.
 institution:
   name: Ben-Gurion University of the Negev
   url: "https://www.bgu.ac.il/en/"
   logo: assets/img/bgu.png
+  in_header: true
 
 affiliations:
   - {label: School of Electrical & Computer Engineering, url: "https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/"}
-  - {label: Data Science Research Center, url: "https://www.bgu.ac.il/en/u/research-centers/data-science-research-center/"}
 
 # ---- Collaboration and support (home page and About) ------------------------------------------
 # Companies the lab works with. `org` is an id from data/orgs.yml (its logo is shown);
@@ -187,6 +195,7 @@ mosaic:
   cell: 64
   depth: 3
   tones: ["#e4efeb", "#9dcfc4", "#2f8a8b", "#191e36"]
+  tones_dark: ["#0e1224", "#1d3b4d", "#2f8a8b", "#9dcfc4"]   # the same picture in the dark theme
   blobs:
     - [0.70, 0.34, 0.20, 0.95]
     - [0.24, 0.86, 0.17, 0.80]

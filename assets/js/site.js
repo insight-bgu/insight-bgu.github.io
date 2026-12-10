@@ -3,7 +3,9 @@
    2. Photo carousel: buttons, counter and optional auto-advance.
    3. Lab home page: the hero picture refines itself around the pointer.
    4. A paper's page: the "Copy BibTeX" button.
-   5. Home page: a link to a section that has become a page of its own is sent on to that page. */
+   5. Home page: a link to a section that has become a page of its own is sent on to that page.
+   6. The button that switches between the light and the dark theme. (Which theme a page opens
+      in is decided by the short script in its <head>, before anything is painted.) */
 (function () {
   "use strict";
 
@@ -231,21 +233,27 @@
     var canvas = document.createElement("canvas");
     var ctx = cfg && canvas.getContext && canvas.getContext("2d");
     if (ctx) {
-      var W = cfg.w, H = cfg.h, BASE = cfg.cell, DEPTH = cfg.depth, TONES = cfg.tones;
-      var LEVELS = TONES.length;
+      var W = cfg.w, H = cfg.h, BASE = cfg.cell, DEPTH = cfg.depth;
+      var TONES, FINE, LEVELS = cfg.tones.length;
       var RADIUS = 150;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      var rgb = TONES.map(function (hex) {
-        return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
-      });
-      /* Around the pointer the picture gets twice the tonal steps as well as smaller cells. */
-      var FINE = [];
-      for (var i = 0; i < LEVELS * 2; i++) {
-        var a = rgb[Math.floor(i / 2)], b = rgb[Math.min(LEVELS - 1, Math.floor(i / 2) + 1)], t = (i % 2) * 0.5;
-        FINE.push("rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")");
-      }
+      /* The tones of the current theme (site.yml: mosaic.tones and mosaic.tones_dark). */
+      var pickTones = function () {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        TONES = dark && cfg.tones_dark && cfg.tones_dark.length === LEVELS ? cfg.tones_dark : cfg.tones;
+        var rgb = TONES.map(function (hex) {
+          return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+        });
+        /* Around the pointer the picture gets twice the tonal steps as well as smaller cells. */
+        FINE = [];
+        for (var i = 0; i < LEVELS * 2; i++) {
+          var a = rgb[Math.floor(i / 2)], b = rgb[Math.min(LEVELS - 1, Math.floor(i / 2) + 1)], t = (i % 2) * 0.5;
+          FINE.push("rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")");
+        }
+      };
+      pickTones();
 
       var field = function (x, y) {
         var total = 0;
@@ -321,6 +329,7 @@
       canvas.addEventListener("pointerleave", function () { target = 0; schedule(); });
       figure.insertBefore(canvas, figure.querySelector("figcaption"));
       draw();
+      document.addEventListener("themechange", function () { pickTones(); draw(); });
       var hint = figure.querySelector("[data-mosaic-hint]");
       if (hint) hint.hidden = false;
     }
@@ -339,5 +348,33 @@
     };
     follow();
     window.addEventListener("hashchange", follow);
+  }
+
+  /* ---------------------------------------------------------------- 6. light and dark theme */
+  var root = document.documentElement;
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
+  if (themeButtons.length && root.getAttribute("data-theme")) {
+    var HOLD = 12 * 60 * 60 * 1000;   // a choice made by hand lasts twelve hours, then the clock decides again
+    var label = function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light theme" : "dark theme";
+      themeButtons.forEach(function (button) {
+        var text = button.querySelector("[data-theme-label]");
+        if (text) text.textContent = next;
+        button.title = "Switch to " + next;
+        button.hidden = false;
+      });
+    };
+    themeButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { window.localStorage.setItem("theme", JSON.stringify({ value: next, until: Date.now() + HOLD })); } catch (e) { /* private mode: the choice lasts for this page */ }
+        label();
+        var changed;
+        try { changed = new Event("themechange"); } catch (e) { changed = document.createEvent("Event"); changed.initEvent("themechange", false, false); }
+        document.dispatchEvent(changed);
+      });
+    });
+    label();
   }
 })();

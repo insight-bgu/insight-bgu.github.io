@@ -33,7 +33,8 @@ needs is here.
 | Menu, external links, hero text, about text, contact, footer, logos | `data/site.yml` |
 | Photos, paper thumbnails | `assets/img/people/`, `assets/img/pubs/` |
 | Layout and wording of a page | `templates/pages/<page>/index.html` |
-| Colours, type, spacing | `assets/css/site.css` (variables at the top) |
+| Colours, type, spacing | `assets/css/site.css` (variables at the top; see "Dark theme" below) |
+| Hours of the dark theme, the university logo in the header | `data/site.yml` (`night`, `institution`) |
 
 Page addresses match the previous website (`/team/`, `/publications/`, `/news-events/`,
 `/research-areas/`, `/courses-seminars/`, `/join-us/`, `/about-us/`, `/contact-us/`,
@@ -212,10 +213,14 @@ The `id` is what publications refer to, so if you rename one, rename it in
 `data/publications.yml` too. The build tells you if they disagree.
 
 ### Header, logo and colours
-The header is a navy band with the wide INSIGHT logo (`brand.logo` in `data/site.yml`, the file
-`assets/img/insight-lab.png`). The small square logo is `assets/img/logos/insight.png`; the
-browser-tab icon is `favicon`. The lab's colours (navy `#191e36`, orange `#f1823d`) are set in
-the `body.lab` rules near the top of `assets/css/site.css`.
+The header has two parts. On top is a strip with the university's logo, which links to the
+university, and the button for the dark theme. The strip is there because `institution.in_header`
+is true in `data/site.yml`; the logo is `institution.logo` (`assets/img/bgu.png`, the
+university's own three-language logo, unchanged). Under it is a navy band with the wide INSIGHT
+logo (`brand.logo`, the file `assets/img/insight-lab.png`) and the menu. The small square logo
+is `assets/img/logos/insight.png`; the browser-tab icon is `favicon`. The lab's colours (navy
+`#191e36`, orange `#f1823d`) are set in the `body.lab` rules near the top of
+`assets/css/site.css`.
 
 ### Change a logo
 The lab logo, its icon and the university logo are files in `assets/img/`, named in
@@ -226,6 +231,28 @@ point to a new one.
 `data/site.yml`: `nav` is the main menu, `nav_external` the links that leave the site
 (GitHub, Hugging Face), `footer.columns` the footer links. The contact address everywhere on
 the site is `contact.email` in the same file.
+
+## Dark theme
+
+The pages turn dark in the evening and at night, so that they do not glare. `night` in
+`data/site.yml` sets the hours (`{from: 19, until: 7}`, on the visitor's own clock). The pages are
+also dark for visitors whose device asks for dark pages, and the button at the top of every page
+switches by hand; that choice is kept for twelve hours, then the clock decides again. Delete the
+`night` block to keep the site light at all hours.
+
+- **Only colours change.** The dark colours are the block headed "dark theme" in
+  `assets/css/site.css`; they override the variables at the top of the file.
+- **Never write a fixed colour for text or a background** in a template or a new rule. Use the
+  variables: `--paper` and `--wash` for surfaces, `--ink` and `--ink-soft` for text, `--link`,
+  `--rule` and `--edge` for lines, `--field` inside a form control, `--on-ink` for text on an
+  ink-coloured button, `--on-signal` for text on the signal colour, `--plate` for the white card
+  behind a figure or a logo. A fixed colour looks right in one theme and breaks in the other.
+- **The picture on the home page** is drawn again in the dark tones: `mosaic.tones_dark` in
+  `data/site.yml`, as many colours as `mosaic.tones`, from the page's background to the lightest.
+- **Figures and logos stay as they are.** They are drawn for white paper, so in the dark theme
+  they sit on a white card that is dimmed a little. No second version of a picture is needed.
+- After changing a colour, build and run `python scripts/check_accessibility.py`: it tests the
+  contrast of every page in both themes.
 
 ## Collaboration and support, badges, visit counting
 
@@ -268,7 +295,7 @@ added) and gives the day they were last checked. Keep it true:
 
 - After changing a template, `assets/css/site.css` or `assets/js/site.js`, build and run
   `python scripts/check_accessibility.py`. It tests every page at desktop size and at 320 pixels
-  wide, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
+  wide, in the light and in the dark theme, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
   set `accessibility.checked` and `accessibility.updated` to today's date.
 - A picture that carries information needs `alt` text that says what it shows. A picture that
   only decorates gets `alt=""`. A portrait on a person's own page is described ("Portrait of

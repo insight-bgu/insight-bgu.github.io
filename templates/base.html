@@ -1,6 +1,6 @@
 {% import "_macros.html" as m with context %}
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if site.night %} data-night="{{ site.night.from }}-{{ site.night.until }}"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,6 +45,12 @@
 <meta name="theme-color" content="{{ site.theme_color or '#12303a' }}">
 {% if site.favicon %}<link rel="icon" href="{{ url(site.favicon) }}">
 {% else %}<link rel="icon" href="{{ url('assets/favicon.svg') }}" type="image/svg+xml">{% endif %}
+{% if site.night %}
+{# Dark theme: decided before the page is painted, so that it never flashes white at night.
+   A choice made with the button in the last twelve hours wins; otherwise it is dark between the
+   hours in site.yml (`night`), on the visitor's clock, or when their device asks for dark pages. #}
+<script>(function(){var d=document.documentElement,t;try{var s=JSON.parse(localStorage.getItem("theme")||"null");if(s&&s.until>Date.now())t=s.value}catch(e){}if(t!=="dark"&&t!=="light"){var n=(d.getAttribute("data-night")||"").split("-"),a=+n[0],b=+n[1],h=new Date().getHours(),night=a>b?(h>=a||h<b):(h>=a&&h<b),sys=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;t=night||sys?"dark":"light"}d.setAttribute("data-theme",t)})();</script>
+{% endif %}
 <link rel="preload" href="{{ url('assets/fonts/bitter-var.woff') }}" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="{{ url('assets/fonts/fira-sans-400.woff') }}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="{{ url('assets/css/site.css') }}?v={{ build.hash }}">
@@ -53,6 +59,16 @@
 <body class="{{ site.kind }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
+  {% set _uni = site.institution and site.institution.in_header %}
+  {% if _uni %}
+  {# the university's logo, on its own strip above the site's header #}
+  <div class="unibar">
+    <div class="wrap unibar__in">
+      <a class="unibar__logo" href="{{ site.institution.url }}" rel="noopener"><img src="{{ url(site.institution.logo) }}" alt="{{ site.institution.name }}"{{ m.dims(site.institution.logo) }}></a>
+      {% if site.night %}{{ m.theme_button(text=true) }}{% endif %}
+    </div>
+  </div>
+  {% endif %}
   <div class="wrap site-head__in">
     <a class="brand" href="{{ url('/') }}">{% if site.brand.logo %}<img class="brand__logo" src="{{ url(site.brand.logo) }}" alt="{{ site.brand.logo_alt or site.title }}"{{ m.dims(site.brand.logo) }}>{% else %}{% if site.brand.mark %}<img class="brand__mark" src="{{ url(site.brand.mark) }}" alt=""{{ m.dims(site.brand.mark) }}>{% endif %}<span>{{ site.brand.name }}{% if site.brand.suffix %}<span class="brand__suffix">{{ site.brand.suffix }}</span>{% endif %}</span>{% endif %}</a>
     <nav class="nav" aria-label="Main">
@@ -68,6 +84,7 @@
         {% endfor %}
       </ul>
       {% endif %}
+      {% if site.night and not _uni %}{{ m.theme_button() }}{% endif %}
     </nav>
   </div>
 </header>

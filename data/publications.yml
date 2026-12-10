@@ -487,6 +487,7 @@
   year: 2026
   type: workshop
   areas: [graphs, foundation-models]
+  image: assets/img/pubs/providing-context.jpg
 
 - id: bankcodec
   title: "BankCodec: Compact Memory Banks for Multi-Turn Novel View Synthesis"
@@ -496,6 +497,7 @@
   type: workshop
   areas: [world-models, efficient-learning]
   links: {openreview: "https://openreview.net/forum?id=rk0IXch4hW"}
+  image: assets/img/pubs/bankcodec.jpg
   summary: >-
     Multi-turn novel view synthesis builds a scene one view at a time, which makes it a testbed
     for long-horizon video generation. BankCodec reads the retrieved past views with learned
@@ -553,6 +555,43 @@
     using a single deployed model. Our approach requires only lightweight distillation from a
     frozen CLIP teacher and achieves competitive accuracy with significant computational
     savings.
+
+- id: recover-then-reinforce
+  title: "Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction"
+  authors: [C. Ke, N. Vemuri, K. Gu, G. Serussi, K. Aberman, N. Malali, C. Baskin]
+  venue: arXiv preprint, 2026
+  year: 2026
+  type: preprint
+  areas: [world-models]
+  links: {arxiv: "https://arxiv.org/abs/2612.09450"}
+  summary: >-
+    Real-time video world models are distilled into few-step generators, and distillation tends to
+    lose rare behaviours such as staying with an object through a long interaction. Recover, Then
+    Reinforce first fine-tunes the undistilled teacher on interaction data and moves the resulting
+    weight change onto the distilled model, then improves that model by reinforcement learning on
+    its own rollouts, crediting each chunk of video at a short and a long horizon. On Lucy, a
+    real-time video world model, trajectory error falls by 73.6%, 67.8% and 21.3% on ball,
+    cat-following and punching-bag interactions.
+  abstract: >-
+    World models enable interactive generation by evolving virtual environments in response to user
+    actions. While traditionally driven by discrete controls, real-time video-to-video world models
+    support richer interactions by continuously responding to visual inputs. Such interactions can
+    span long horizons, requiring the generated world to remain consistent with the input. However,
+    these behaviors are often sparsely represented in training data and fragile in aggressively
+    distilled autoregressive generators. Mode-seeking distillation can suppress rare interaction
+    trajectories, leaving successful behaviors inaccessible to reinforcement learning; supervised
+    fine-tuning on the few-step model can degrade generation quality. We introduce Recover, Then
+    Reinforce (RTR), a two-stage post-training framework for enhancing long-horizon interactions in
+    distilled autoregressive models. The recovery stage fine-tunes the non-distilled teacher on
+    interaction data and transfers the resulting task vector to the distilled generator, making
+    successful interactions reachable without redistillation. The reinforcement stage optimizes the
+    recovered generator using its own rollouts through Dual-horizon Autoregressive Video Policy
+    Optimization (DAVPO), which estimates each chunk's advantage at two horizons: short-horizon
+    credit captures its immediate consequences, while long-horizon credit captures its impact over
+    the remainder of the episode. We evaluate RTR on Lucy, a real-time video world model, across
+    three interaction scenarios: ball interaction, cat following, and punching bag interaction. RTR
+    reduces trajectory error by 73.6%, 67.8%, and 21.3% over the baseline. Live deployments
+    demonstrate that these improvements persist during real-time interaction.
 
 - id: different-tasks-different-timesteps
   title: "Different Tasks, Different Timesteps: Temporal Task-Aware Quantization for Diffusion Language Models"
@@ -940,6 +979,7 @@
   year: 2025
   type: workshop
   areas: [safety]
+  image: assets/img/pubs/aerial-navigation-robustness.jpg
 
 # ---------------------------------------------------------------- 2024
 - id: ssma
@@ -1249,6 +1289,7 @@
   year: 2024
   type: preprint
   areas: [efficient-learning]
+  image: assets/img/pubs/label-noise-instance-segmentation.jpg
 
 - id: quantization-noise-patent
   title: "System and method for emulating quantization noise for a neural network"
@@ -1258,6 +1299,7 @@
   type: patent
   areas: [efficient-learning]
   links: {paper: "https://patents.google.com/patent/US11972347B2/en"}
+  image: assets/img/pubs/quantization-noise-patent.jpg
 
 # ---------------------------------------------------------------- 2023
 - id: strategic-classification-gnn
@@ -1560,14 +1602,6 @@
   areas: [graphs]
   links: {arxiv: "https://arxiv.org/abs/2201.12843", code: "https://github.com/Anonymous1252022/KR_for_GNNs"}
   image: assets/img/pubs/gnn-recoverability.jpg
-
-- id: fbm
-  title: "FBM: Fast-Bit Allocation for Mixed-Precision Quantization"
-  authors: [M. Kimhi, T. Rozen, T. Kopetz, O. Sirkin, A. Mendelson, C. Baskin]
-  venue: CoRR, 2022
-  year: 2022
-  type: preprint
-  areas: [efficient-learning]
 
 # ---------------------------------------------------------------- 2021
 - id: lapq

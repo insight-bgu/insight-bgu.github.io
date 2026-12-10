@@ -20,7 +20,10 @@
     <ul>
       <li>Pages are plain, semantic HTML with headings, landmarks and lists, so a screen reader can announce the structure and move through it. "Skip to content" is the first stop on every page.</li>
       <li>Everything works from the keyboard, and the element in focus is always outlined.</li>
-      <li>Text and controls meet the contrast requirements: at least 4.5:1 for text, and 3:1 for large text and for the outlines of controls.</li>
+      <li>Text and controls meet the contrast requirements: at least 4.5:1 for text, and 3:1 for large text and for the outlines of controls.{% if site.night %} This holds in the light theme and in the dark one.{% endif %}</li>
+{% if site.night %}
+      <li>The pages have a dark theme. It is shown in the evening and at night (from {{ '%02d'|format(site.night.from) }}:00 to {{ '%02d'|format(site.night.until) }}:00 on your device's clock) and whenever your device asks for dark pages. The button at the top of every page switches between the two themes; your choice is kept for twelve hours.</li>
+{% endif %}
       <li>Pages adapt to phones and to zoom. Text can be enlarged to 200%, and the layout reflows down to 320 pixels wide (400% zoom) without sideways scrolling.</li>
       <li>Images that carry information have a text alternative. Decorative images are hidden from screen readers.</li>
       <li>Links say where they lead. Links that repeat for every paper, such as "arXiv" or "Code", include the paper's title for screen readers.</li>
