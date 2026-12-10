@@ -2,7 +2,8 @@
    1. Publication list: search and filters.
    2. Photo carousel: buttons, counter and optional auto-advance.
    3. Lab home page: the hero picture refines itself around the pointer.
-   4. A paper's page: the "Copy BibTeX" button. */
+   4. A paper's page: the "Copy BibTeX" button.
+   5. Home page: a link to a section that has become a page of its own is sent on to that page. */
 (function () {
   "use strict";
 
@@ -323,5 +324,20 @@
       var hint = figure.querySelector("[data-mosaic-hint]");
       if (hint) hint.hidden = false;
     }
+  }
+
+  /* ---------------------------------------------------------------- 5. sections that moved */
+  var movedHolder = document.querySelector("[data-moved]");
+  if (movedHolder) {
+    var moved = {};
+    try { moved = JSON.parse(movedHolder.getAttribute("data-moved")) || {}; } catch (e) { moved = {}; }
+    var follow = function () {
+      var key = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (key && Object.prototype.hasOwnProperty.call(moved, key) && !document.getElementById(key)) {
+        location.replace(moved[key]);
+      }
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
   }
 })();

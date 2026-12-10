@@ -472,6 +472,8 @@ def build() -> int:
     def asset_size(path: str):
         return None if is_remote(path) else seo.image_size(ROOT / path)
 
+    # the addresses of the pages this site has ('' is the home page), for the code that describes them
+    site["page_paths"] = sorted(page_url_path(p.relative_to(PAGES)) for p in PAGES.rglob("*.html") if not p.name.startswith("_"))
     schema = seo.Schema(site, data, base_url, publications, areas, roster, today.isoformat(), asset_size)
 
     env = Environment(

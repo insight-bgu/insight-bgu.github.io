@@ -316,6 +316,9 @@ class Schema:
             self.lab_org_id = lab_url + "/#organization" if lab_url else None
 
     # -- shared bits
+    def has_page(self, path: str) -> bool:
+        return path in (self.site.get("page_paths") or [])
+
     def abs(self, path: str) -> str:
         if re.match(r"^https?://", path or ""):
             return path
@@ -532,7 +535,7 @@ class Schema:
             return self.abs(pub["path"])
         if pub.get("details_url"):
             return pub["details_url"]
-        return pub.get("href") or self.base + "/#publications"
+        return pub.get("href") or self.base + "/publications/"
 
     # -- one page
     def page(self, path: str, title, description: str, crumbs=None, kind: str = "page", subject=None) -> dict:
@@ -541,7 +544,7 @@ class Schema:
         home = path == ""
         name = title or self.site["title"]
         types = {"about-us/": "AboutPage", "contact-us/": "ContactPage", "publications/": "CollectionPage",
-                 "team/": "CollectionPage", "news-events/": "CollectionPage"}
+                 "team/": "CollectionPage", "news-events/": "CollectionPage", "news/": "CollectionPage", "talks/": "CollectionPage"}
         page_type = "ProfilePage" if kind in ("member", "profile") else types.get(path, "WebPage")
         page = {"@type": page_type, "@id": canonical + "#webpage", "url": canonical, "name": name,
                 "description": clip(plain(description), 300), "isPartOf": {"@id": self.site_id}, "inLanguage": "en"}
@@ -595,11 +598,22 @@ class Schema:
         else:
             graph.append(self.owner_person(full=home or kind == "profile"))
             page["about" if not home else "mainEntity"] = {"@id": self.owner_id}
-            if home:
-                graph.append({"@type": "ItemList", "@id": canonical + "#publications", "name": f"Publications of {self.site['title']}",
-                              "numberOfItems": len(self.publications),
-                              "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": self.article(p, self.paper_url(p), full=False)}
-                                                  for i, p in enumerate(self.publications)]})
+            # each list is described on the page that shows it: selected work on the home page,
+            # every publication on publications/ (or on the home page of a site without that page)
+            has_pub_page = self.has_page("publications/")
+            listed = None
+            if path == "publications/" or (home and not has_pub_page):
+                listed = ("#publications", f"Publications of {self.site['title']}", self.publications)
+            elif home:
+                listed = ("#selected", f"Selected work of {self.site['title']}", [p for p in self.publications if p.get("featured")])
+            if listed and listed[2]:
+                node = {"@type": "ItemList", "@id": canonical + listed[0], "name": listed[1], "numberOfItems": len(listed[2]),
+                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": self.article(p, self.paper_url(p), full=False)}
+                                            for i, p in enumerate(listed[2])]}
+                graph.append(node)
+                if not home:
+                    page["mainEntity"] = {"@id": node["@id"]}
+                    page["about"] = {"@id": self.owner_id}
         return {"@context": SCHEMA, "@graph": graph}
 
 
@@ -786,9 +800,18 @@ def llms_personal(site, data, base, publications, full: bool) -> str:
         out += [_pub_line(p, p.get("details_url") or p.get("href") or base + "/") for p in featured]
         out.append("")
 
-    out += ["## Pages", "",
-            f"- {_link('Home', base + '/')}: about, news, selected work, all publications, recognition, invited talks, students",
-            f"- {_link('CV', base + '/cv/')}: positions, education, service, teaching, talks and grants"]
+    pages = site.get("page_paths") or []
+    out += ["## Pages", ""]
+    if "publications/" in pages:
+        out += [f"- {_link('Home', base + '/')}: about, selected work, latest news, recognition, students, contact",
+                f"- {_link('Publications', base + '/publications/')}: all {len(publications)} publications, with links to papers, code and project pages"]
+        if "news/" in pages:
+            out.append(f"- {_link('News', base + '/news/')}: accepted papers, awards, talks and service")
+        if "talks/" in pages:
+            out.append(f"- {_link('Invited talks', base + '/talks/')}: lectures and seminars, by year")
+    else:
+        out.append(f"- {_link('Home', base + '/')}: about, news, selected work, all publications, recognition, invited talks, students")
+    out.append(f"- {_link('CV', base + '/cv/')}: positions, education, service, teaching, talks and grants")
     if profile.get("cv_pdf"):
         out.append(f"- {_link('CV (PDF)', base + '/' + profile['cv_pdf'])}")
     lab = site.get("lab") or {}
