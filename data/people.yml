@@ -92,7 +92,7 @@ members:
   - name: Dan Ben Ami
     group: phd
     role: Ph.D. student, with Prof. Kobi Cohen
-    topic: Foundation models for video question answering.
+    topic: Computer vision, video understanding, vision-language models.
     photo: assets/img/people/dan-ben-ami.jpg
     links:
       website: "https://danbenami.github.io/"
