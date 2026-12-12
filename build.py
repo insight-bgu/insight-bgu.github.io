@@ -362,14 +362,19 @@ def resolve_addresses(data: dict) -> list[str]:
 
     This site: on GitHub the workflow passes the address GitHub Pages reports (SITE_URL), which
     follows the repository when it moves to another owner or gets its own domain. Elsewhere it is
-    `url` in data/site.yml.
+    `url` in data/site.yml. One exception: GitHub reports a custom domain with http:// until
+    "Enforce HTTPS" is switched on in the repository's Pages settings. When `url` gives the very
+    same address with https://, https is kept, so canonical links and the sitemap never say http.
     Another site (`sites` in data/site.yml): its `domain` when it has one, otherwise the GitHub
     Pages address of its `repo` under the same owner as this repository.
     """
     site = data.get("site")
     if not isinstance(site, dict) or not site.get("url"):
         return []     # validate reports it
-    own = (os.environ.get("SITE_URL") or str(site["url"])).strip().rstrip("/")
+    declared = str(site["url"]).strip().rstrip("/")
+    own = (os.environ.get("SITE_URL") or declared).strip().rstrip("/")
+    if own.startswith("http://") and declared == "https://" + own[len("http://"):]:
+        own = declared
     site["url"] = own
     host = urlparse(own).hostname or ""
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (host[: -len(".github.io")] if host.endswith(".github.io") else "")

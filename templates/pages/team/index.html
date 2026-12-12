@@ -11,6 +11,19 @@
   <p>Staff, students and alumni of the INSIGHT Lab.</p>
 </div>
 
+{# Shortcuts to the sections. On phones and tablets the row stays at the top while the page scrolls. #}
+{% set _jump = [] %}
+{% for g in people.groups %}{% set n = people.members|selectattr('group', 'equalto', g.id)|list|length %}{% if n %}{% set _ = _jump.append({'id': g.id, 'label': g.short or g.title, 'n': n}) %}{% endif %}{% endfor %}
+{% if people.alumni %}{% set _ = _jump.append({'id': 'alumni', 'label': 'Alumni', 'n': people.alumni|length}) %}{% endif %}
+{% if _jump|length > 1 %}
+<nav class="jump" aria-label="Sections of this page" data-jump>
+  <ul class="wrap">
+    {% for j in _jump %}<li><a href="#{{ j.id }}">{{ j.label }} <span class="jump__n">{{ j.n }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <div class="split__head"><h2>Head of the lab</h2></div>

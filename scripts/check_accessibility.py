@@ -12,6 +12,7 @@ Checks every page at 1280 px and at 320 px, in the light theme and, when the sit
   structure   lang, title, one h1, heading order, landmarks, skip link, duplicate ids, broken ARIA refs
   names       every link, button and form control has an accessible name; images have alt
   contrast    text against its background (4.5:1, or 3:1 for large text)
+              and the hint (placeholder) inside an empty field against the field (4.5:1)
   keyboard    every tab stop shows a visible focus ring and is not hidden or covered
   reflow      no sideways scrolling at 320 px; text survives the WCAG text-spacing overrides
   targets     pointer targets of at least 24 x 24 px (WCAG 2.2), inline text links excepted
@@ -199,6 +200,16 @@ PAGE_JS = r"""
     const hasBorder = parseFloat(cs.borderTopWidth) > 0 && border && border.a > 0;
     const edge = hasBorder ? ratio(over(border, outer), outer) : ratio(innerC, outer);
     if (edge < 3) add('control-boundary-contrast', el, edge.toFixed(2) + ':1');
+  });
+  // the hint inside an empty field (placeholder) is text too: 4.5:1 against the field
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    if (!visible(el) || !(el.getAttribute('placeholder') || '').trim()) return;
+    const ps = getComputedStyle(el, '::placeholder');
+    let fg = parse(ps.color); if (!fg) return;
+    const bg = bgOf(el).color;
+    const op = parseFloat(ps.opacity); fg = over({...fg, a: fg.a * (isNaN(op) ? 1 : op)}, bg);
+    const cr = ratio(fg, bg);
+    if (cr < 4.5 - 0.005) add('placeholder-contrast', el, cr.toFixed(2) + ':1 ' + ps.color + ' on rgb(' + [bg.r, bg.g, bg.b].map(Math.round).join(',') + ')');
   });
 
   // ---- reflow and targets

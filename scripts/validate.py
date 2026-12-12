@@ -56,8 +56,26 @@ def _links(links, where: str, errors: list, allowed: set | None = None) -> None:
             errors.append(f"{where}: link '{key}' is not a full URL: {value!r}")
 
 
+def _plain_http(node, where: str, errors: list) -> None:
+    """Links in data/ are written with https://, so that nobody lands on an unencrypted page."""
+    if isinstance(node, str):
+        for found in re.findall(r"http://[^\s)\]>\"']+", node):
+            errors.append(f"{where}: {found} is a plain http link: write it with https:// "
+                          f"(if that site has no https, leave the link out)")
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            _plain_http(value, f"{where}.{key}", errors)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            _plain_http(value, f"{where}[{i}]", errors)
+
+
 def check(data: dict, root: Path) -> list[str]:
     errors: list[str] = []
+    for name, content in data.items():
+        if name == "site" and isinstance(content, dict):   # its own address comes from GitHub and may be http for a while
+            content = {k: v for k, v in content.items() if k not in ("url", "sites")}
+        _plain_http(content, f"{name}.yml", errors)
 
     site = data.get("site")
     if not isinstance(site, dict):
@@ -69,6 +87,7 @@ def check(data: dict, root: Path) -> list[str]:
         errors.append("site.yml: 'url' must be a full URL such as https://example.github.io")
 
     _local_file(root, (site.get("brand") or {}).get("mark"), "site.yml: brand.mark", errors)
+    _local_file(root, (site.get("brand") or {}).get("logo_compact"), "site.yml: brand.logo_compact", errors)
     _local_file(root, (site.get("footer") or {}).get("logo"), "site.yml: footer.logo", errors)
     _local_file(root, (site.get("institution") or {}).get("logo"), "site.yml: institution.logo", errors)
     _local_file(root, (site.get("institution") or {}).get("logo_negative"), "site.yml: institution.logo_negative", errors)

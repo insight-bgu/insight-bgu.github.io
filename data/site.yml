@@ -6,10 +6,13 @@ title_suffix: Ben-Gurion University of the Negev
 title_home: INSIGHT Lab | AI research at Ben-Gurion University (BGU)
 # The header shows `logo` (the wide INSIGHT lockup, made for a dark background). `mark` is the
 # small square logo; it is the browser-tab icon and the fallback if `logo` is removed.
+# `logo_compact` is the same lockup without the three-line name beside it (cut from the same
+# file). Phones show it, so that it shares one row with the university's logo.
 brand:
   name: INSIGHT
   suffix: Lab
   logo: assets/img/insight-lab.png
+  logo_compact: assets/img/insight-lab-compact.png
   logo_alt: "INSIGHT: Intelligent Systems Geometric Computing & Perception Lab"
   mark: assets/img/logos/insight.png
 favicon: assets/img/insight-icon.png
@@ -30,19 +33,20 @@ night: {from: 19, until: 7}
 # Where this site is served. It goes into canonical links, the sitemap and the 404 page.
 # On GitHub the build takes the address from the repository's Pages settings, so it follows the
 # repository when it moves to another owner or gets its own domain; this line is what a build on
-# your own computer uses. Keep it true anyway.
-url: https://insight-bgu.github.io
-# cname: insight.bgu.ac.il
+# your own computer uses. Keep it true anyway, and keep it https: when GitHub reports this same
+# address with http (a custom domain before "Enforce HTTPS" is ticked), the build keeps https.
+url: https://insight.bgu.ac.il
 
 # The other site this one links to. Write {chaim} in data/ wherever a link goes there, for
 # example [Prof. Chaim Baskin]({chaim}/). The build works the address out:
 #   repo    its GitHub repository; the address is the GitHub Pages address under the same owner
 #           as this repository, so nothing changes here when both move together
-#   domain  its own domain, once it has one. Uncomment the line when that domain points at it.
+#   domain  its own domain. When this line is there it wins, and links go straight to
+#           https://<domain>; without it they go to the GitHub Pages address of `repo`.
 sites:
   chaim:
     repo: chaimbaskin.github.io
-    # domain: chaimbaskin.bgu.ac.il
+    domain: chaimbaskin.bgu.ac.il
 
 full_name: Intelligent Systems Geometric Computing & Perception Lab
 
@@ -172,8 +176,8 @@ footer:
 #   updated  the day the statement or these facts last changed
 # Change both whenever the checks are rerun. `contact` describes who reads contact.email.
 accessibility:
-  updated: 10 December 2026
-  checked: 10 December 2026
+  updated: 12 December 2026
+  checked: 12 December 2026
   about: This is the website of the INSIGHT Lab at Ben-Gurion University of the Negev.
   contact: Prof. Chaim Baskin, head of the lab
   visit_title: Visiting the lab

@@ -5,7 +5,9 @@
    4. A paper's page: the "Copy BibTeX" button.
    5. Home page: a link to a section that has become a page of its own is sent on to that page.
    6. The button that switches between the light and the dark theme. (Which theme a page opens
-      in is decided by the short script in its <head>, before anything is painted.) */
+      in is decided by the short script in its <head>, before anything is painted.)
+   7. Phones: the menu row starts with the current page in view.
+   8. Shortcuts to the sections of a long page: the section on screen is marked. */
 (function () {
   "use strict";
 
@@ -376,5 +378,52 @@
       });
     });
     label();
+  }
+
+  /* ---------------------------------------------------------------- 7. the menu row on phones */
+  // On a phone the menu is one row that scrolls sideways. If the link of the current page starts
+  // out of sight, the row opens scrolled to it. (On wider screens the row does not scroll.)
+  var menu = document.querySelector(".site-head .nav");
+  if (menu) {
+    // the left edge fades too once the row has been scrolled away from its start
+    var edge = function () { menu.classList.toggle("is-scrolled", menu.scrollLeft > 4); };
+    menu.addEventListener("scroll", edge, { passive: true });
+    var here = menu.querySelector('[aria-current="page"]');
+    if (here && menu.scrollWidth > menu.clientWidth + 1) {
+      var start = here.getBoundingClientRect().left - menu.getBoundingClientRect().left + menu.scrollLeft;
+      var margin = menu.clientWidth * 0.3;
+      if (start + here.offsetWidth > menu.clientWidth - margin) menu.scrollLeft = Math.max(0, start - margin);
+    }
+    edge();
+  }
+
+  /* ---------------------------------------------------------------- 8. section shortcuts */
+  // The link of the section that is on screen is marked, so the row also shows where you are.
+  var jump = document.querySelector("[data-jump]");
+  if (jump) {
+    var jumpLinks = Array.prototype.slice.call(jump.querySelectorAll('a[href^="#"]'));
+    var jumpTargets = jumpLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var jumpList = jump.querySelector("ul");
+    var waiting = false;
+    var markSection = function () {
+      waiting = false;
+      // a section counts once its top is within 48px of the row (a jump lands it about 30px below)
+      var line = Math.max(0, jump.getBoundingClientRect().bottom) + 48, current = -1;
+      jumpTargets.forEach(function (target, i) { if (target && target.getBoundingClientRect().top <= line) current = i; });
+      jumpLinks.forEach(function (a, i) {
+        if (i === current) {
+          if (!a.hasAttribute("aria-current")) {
+            a.setAttribute("aria-current", "location");
+            // keep the marked link in view when the row itself scrolls sideways
+            if (jumpList && jumpList.scrollWidth > jumpList.clientWidth + 1) {
+              var x = a.offsetLeft - jumpList.offsetLeft;
+              if (x < jumpList.scrollLeft || x + a.offsetWidth > jumpList.scrollLeft + jumpList.clientWidth) jumpList.scrollLeft = Math.max(0, x - 24);
+            }
+          }
+        } else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", function () { if (!waiting) { waiting = true; window.requestAnimationFrame(markSection); } }, { passive: true });
+    markSection();
   }
 })();

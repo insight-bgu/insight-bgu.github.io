@@ -15,11 +15,13 @@
 
 # Sections of the People page, in the order they appear (after "Head of the lab").
 # `one` / `many` are used in the sentence on the home page ("12 Ph.D. students, ...").
+# `short` is the name in the row of shortcuts at the top of the People page, where the four or
+# five names have to fit side by side on a phone. Without it the title is used.
 groups:
   - {id: staff, title: Staff, one: staff member, many: staff members}
-  - {id: postdoc, title: Postdoctoral researchers, one: postdoctoral researcher, many: postdoctoral researchers}
-  - {id: phd, title: Ph.D. students, one: Ph.D. student, many: Ph.D. students}
-  - {id: msc, title: M.Sc. students, one: M.Sc. student, many: M.Sc. students}
+  - {id: postdoc, title: Postdoctoral researchers, short: Postdocs, one: postdoctoral researcher, many: postdoctoral researchers}
+  - {id: phd, title: Ph.D. students, short: Ph.D., one: Ph.D. student, many: Ph.D. students}
+  - {id: msc, title: M.Sc. students, short: M.Sc., one: M.Sc. student, many: M.Sc. students}
 
 head:
   name: Prof. Chaim Baskin
@@ -119,7 +121,7 @@ members:
     topic: Efficient joint encoders for cross-modal retrieval.
     photo: assets/img/people/shahaf-wagner.jpg
     links:
-      github: "http://github.com/shahafwa"
+      github: "https://github.com/shahafwa"
       linkedin: "https://www.linkedin.com/in/shahafw"
       alphaxiv: "https://www.alphaxiv.org/@shahaf-wagner"
       email: "mailto:shahafwg@post.bgu.ac.il"

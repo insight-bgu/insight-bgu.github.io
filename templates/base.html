@@ -4,6 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% if site.url.startswith('https://') %}
+{# A visitor who arrives over http is moved to https, on this site's own address only. GitHub does
+   this by itself once "Enforce HTTPS" is ticked in the repository's Pages settings; until then,
+   and for anyone with an old http link, this line does it. #}
+<script>if(location.protocol==="http:"&&location.hostname==="{{ site.url.split('//')[1].split('/')[0] }}")location.replace("https:"+location.href.slice(5))</script>
+{% endif %}
 {# ---- what search engines, link previews and AI assistants read. Pages set page_title,
      page_description, page_image, og_type; generated pages also pass crumbs and citation tags. #}
 {% set _desc = (page_description or site.description)|plain|clip(300) %}
@@ -61,7 +67,7 @@
 {% set _uni = site.institution and site.institution.in_header %}
 <header class="site-head{% if _uni %} site-head--uni{% endif %}">
   <div class="wrap site-head__in">
-    <a class="brand" href="{{ url('/') }}">{% if site.brand.logo %}<img class="brand__logo" src="{{ url(site.brand.logo) }}" alt="{{ site.brand.logo_alt or site.title }}"{{ m.dims(site.brand.logo) }}>{% else %}{% if site.brand.mark %}<img class="brand__mark" src="{{ url(site.brand.mark) }}" alt=""{{ m.dims(site.brand.mark) }}>{% endif %}<span>{{ site.brand.name }}{% if site.brand.suffix %}<span class="brand__suffix">{{ site.brand.suffix }}</span>{% endif %}</span>{% endif %}</a>
+    <a class="brand" href="{{ url('/') }}">{% if site.brand.logo %}{% if site.brand.logo_compact %}<picture><source media="(max-width: 36rem)" srcset="{{ url(site.brand.logo_compact) }}"{{ m.dims(site.brand.logo_compact) }}>{% endif %}<img class="brand__logo" src="{{ url(site.brand.logo) }}" alt="{{ site.brand.logo_alt or site.title }}"{{ m.dims(site.brand.logo) }}>{% if site.brand.logo_compact %}</picture>{% endif %}{% else %}{% if site.brand.mark %}<img class="brand__mark" src="{{ url(site.brand.mark) }}" alt=""{{ m.dims(site.brand.mark) }}>{% endif %}<span>{{ site.brand.name }}{% if site.brand.suffix %}<span class="brand__suffix">{{ site.brand.suffix }}</span>{% endif %}</span>{% endif %}</a>
     {% if _uni %}
     {# the university's logo, at the other end of the header's top row; the menu takes the row below #}
     {% set _unilogo = site.institution.logo_negative or site.institution.logo %}

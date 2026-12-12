@@ -126,6 +126,11 @@ Do not add a second entry. Edit the existing one: change `venue`, `year` and `ty
 Add to `members` in `data/people.yml`. `group` is one of `staff`, `postdoc`, `phd`, `msc`.
 The People page shows Head of the lab, then one section per group in the order of `groups` at the
 top of the file (Staff comes first), then Alumni. A section with nobody in it is not shown.
+Under the page title there is a row of shortcuts to the sections, with the number of people in
+each; on phones and tablets it stays at the top of the screen while the page scrolls. It uses
+the group's `short` name (`Ph.D.`, `M.Sc.`) so that all of them fit side by side on a phone:
+give a new group a `short` name too. On a phone the cards become a plain list with a line
+between entries, which makes the page about a fifth shorter; nothing is left out.
 
 ```yaml
   - name: First Last
@@ -218,7 +223,13 @@ The `id` is what publications refer to, so if you rename one, rename it in
 The header is a navy band. Its top row has the wide INSIGHT logo on the left (`brand.logo` in
 `data/site.yml`, the file `assets/img/insight-lab.png`) and the university's logo on the right,
 linked to the university; the menu, the external links and the button for the dark theme are on
-the row below. On a phone the two logos stand one under the other. The small square logo is
+the row below. On a phone (up to 36rem wide) the header is two short rows, about a seventh of
+the screen: the two logos side by side, then the menu as one row that scrolls sideways, with a
+fade on the edge where there is more. It opens scrolled to the current page. For the logos to
+share a row the phone shows `brand.logo_compact` (`assets/img/insight-lab-compact.png`): the
+same lockup cut off after the word INSIGHT, without the three-line name beside it. If the
+lockup changes, cut a new compact file from it. Do not let the menu wrap onto several rows
+again; that is what made the header a third of a phone screen. The small square logo is
 `assets/img/logos/insight.png`; the browser-tab icon is `favicon`. The lab's colours (navy
 `#191e36`, orange `#f1823d`) are set in the `body.lab` rules near the top of
 `assets/css/site.css`.
@@ -301,6 +312,12 @@ This site's own address comes from GitHub Pages when the site is published, so b
 when the repositories move to another owner or to their own domains (see "Publishing" in the
 README).
 
+Every address is https. Links in `data/` are written with `https://`; the build stops on a
+plain `http://` link and names it. `sites.chaim.domain` in `data/site.yml` makes links to
+Prof. Baskin's site go straight to its https address. A visitor who arrives on this site over http
+is moved to https by one line at the top of `templates/base.html`, and canonical links and the
+sitemap always say https (`url` in `data/site.yml`).
+
 ## Accessibility
 
 The site has an accessibility statement (`accessibility-info/`, wording in
@@ -318,7 +335,9 @@ added) and gives the day they were last checked. Keep it true:
 - A link says where it goes. Links that repeat for every paper or person already carry the
   title or name for screen readers; keep the `visually-hidden` span when editing those macros.
 - Text needs a contrast of 4.5:1 against its background (3:1 for large text and for the outline
-  of a form control). Do not remove the focus outline, and do not add anything that moves by
+  of a form control). The grey hint inside an empty search field counts as text: its colour is
+  set in `assets/css/site.css` (`::placeholder`), because the browser's own grey is too faint
+  in the dark theme, and the check measures it. Do not remove the focus outline, and do not add anything that moves by
   itself without a pause button.
 - Do not paste a third-party accessibility widget or any other outside script into the pages
   unless the lab asks for it.

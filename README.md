@@ -33,10 +33,11 @@ Nothing in `data/` spells out the address of this site or of Prof. Baskin's site
 
 - **This site.** On GitHub the build asks GitHub Pages where the repository is served, so the
   address follows the repository when it moves to another owner or gets its own domain. `url` in
-  `data/site.yml` is used only for a build on your own computer.
-- **The other site.** `sites` in `data/site.yml` names its repository (`chaimbaskin.github.io`), and the
-  build works out its GitHub Pages address under the same owner as this repository. In `data/`,
-  links to it are written with the placeholder `{chaim}`.
+  `data/site.yml` is what a build on your own computer uses; keep it true and https.
+- **The other site.** `sites` in `data/site.yml` gives its domain (`chaimbaskin.bgu.ac.il`), and links go
+  to `https://` that domain. Without `domain` the build falls back to the GitHub Pages address
+  of its repository (`chaimbaskin.github.io`) under the same owner as this one. In `data/`, links to it are
+  written with the placeholder `{chaim}`.
 
 All links inside the site are relative, so it works at any address.
 
@@ -48,18 +49,23 @@ and run the workflow once. Both sites come up at the new owner's address with ev
 A repository named `<owner>.github.io` is served at `https://<owner>.github.io/`; any other at
 `https://<owner>.github.io/<repository>/`.
 
-### Moving insight.bgu.ac.il to this site
+### insight.bgu.ac.il
 
-1. Ask BGU IT for a DNS record: `insight.bgu.ac.il` as a **CNAME** for `<owner>.github.io`, where
-   `<owner>` is the account or organisation that owns this repository (no repository name in it).
-   To be safe, verify the domain for the owner first (the owner's **Settings → Pages → Add a
-   domain**; it needs a TXT record from BGU IT too), so that nobody else can claim the address.
-2. When BGU IT confirms the record is live, and not before (from the moment the domain is
-   entered, the github.io address forwards to it): **Settings → Pages → Custom domain**, enter `insight.bgu.ac.il`, save, and
-   tick **Enforce HTTPS** when GitHub offers it (the certificate can take up to an hour).
-3. In the repository `chaimbaskin.github.io`, in `data/site.yml`, uncomment `domain: insight.bgu.ac.il`
-   under `sites`, and push. Run this repository's workflow once as well.
-4. The old WordPress site stops being reachable at that moment. Nothing here loads from it.
+This site is served at `https://insight.bgu.ac.il`. Three things hold that up:
+
+1. A DNS record at BGU IT: `insight.bgu.ac.il` is a **CNAME** for `<owner>.github.io`, where `<owner>` is
+   the organisation that owns this repository (no repository name in it).
+2. **Settings → Pages → Custom domain** in this repository says `insight.bgu.ac.il`, with **Enforce HTTPS**
+   ticked (GitHub offers the tick once its certificate for the domain is ready, which can take
+   up to an hour). From then on the github.io address forwards here. Only an owner or admin of
+   the organisation sees these settings. To be safe, the owner can also verify the domain
+   (the owner's **Settings → Pages → Add a domain**; it needs a TXT record from BGU IT), so
+   that nobody else can claim the address.
+3. In the repository `chaimbaskin.github.io`, `data/site.yml` has `domain: insight.bgu.ac.il` under `sites`, so its
+   links come straight here. In this repository `url` is `https://insight.bgu.ac.il`.
+
+If the address ever has to change: update the DNS record and the custom domain first, then
+`url` here and `domain` in the other repository, and push both.
 
 Page addresses are the same as on the old site, so existing links keep working. A few old
 addresses that no longer have their own page are redirected (see `redirects` in `data/site.yml`).
