@@ -181,7 +181,9 @@ events. Put the picture in `assets/img/gallery/` and add an entry at the top of 
 
 Use landscape pictures at least 1400 px wide and under about 400 KB. `alt` says what is in the
 picture; `caption` is the line under it. Only publish photos the people in them are happy to
-see online. The section is hidden while `photos` is empty. `autoplay` in the same file is the
+see online, and crop out the faces of people who are not from the lab. The section is hidden
+while `photos` is empty. One photo is shown as a single picture across the column; from two
+photos on it becomes a carousel with buttons. `autoplay` in the same file is the
 number of seconds per photo (0 turns auto-advance off).
 
 ### List a student project

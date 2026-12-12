@@ -239,14 +239,16 @@
 <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{{ 'M10 3 5 8l5 5' if dir == 'left' else 'M6 3l5 5-5 5' }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 {%- endmacro %}
 
-{# Photo carousel. `gallery` is data/gallery.yml after build.py has read the dates. #}
+{# Photo carousel. `gallery` is data/gallery.yml after build.py has read the dates.
+   A single photo is shown across the column as a plain picture: nothing to scroll or step through. #}
 {% macro carousel(gallery) -%}
-<div class="carousel" data-carousel data-autoplay="{{ gallery.autoplay or 0 }}">
-  <ul class="carousel__track" data-carousel-track tabindex="0" aria-label="Photos. Use the left and right arrow keys to move between them.">
+{% set _single = gallery.photos|length == 1 -%}
+<div class="carousel{% if _single %} carousel--single{% endif %}" data-carousel data-autoplay="{{ gallery.autoplay or 0 }}">
+  <ul class="carousel__track" data-carousel-track{% if not _single %} tabindex="0" aria-label="Photos. Use the left and right arrow keys to move between them."{% endif %}>
     {% for ph in gallery.photos %}
     <li class="slide">
       <figure>
-        <img src="{{ url(ph.image) }}" alt="{{ ph.alt }}"{{ dims(ph.image) }}{% if not loop.first %} loading="lazy"{% endif %} decoding="async"{% if ph.focus %} style="object-position: {{ ph.focus }}"{% endif %}>
+        <img src="{{ url(ph.image) }}" alt="{{ ph.alt }}"{{ dims(ph.image) }} loading="lazy" decoding="async"{% if ph.focus %} style="object-position: {{ ph.focus }}"{% endif %}>
         <figcaption><span>{{ ph.caption }}</span>{% if ph.when %}<time class="slide__when" datetime="{{ ph.when.iso }}">{{ ph.when.label }}</time>{% endif %}</figcaption>
       </figure>
     </li>

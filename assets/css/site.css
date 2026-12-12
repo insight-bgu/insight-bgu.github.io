@@ -395,6 +395,8 @@ details.more[open] > summary { margin-bottom: 2rem; }
 .carousel--js .carousel__track { scrollbar-width: none; padding-bottom: 0; }
 .carousel--js .carousel__track::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 min(88%, 33rem); scroll-snap-align: start; }
+.carousel--single .carousel__track { overflow: visible; padding-bottom: 0; }
+.carousel--single .slide { flex-basis: 100%; }
 .slide img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--tone-0); }
 .slide figcaption { margin-top: 0.55rem; font-size: var(--fs-sm); line-height: 1.4; display: flex; justify-content: space-between; align-items: baseline; gap: 0.3rem 1.2rem; }
 .slide__when { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }

@@ -1,5 +1,6 @@
 # Photos for the "Lab life" carousel on the home page: conferences, lab meetings, lab events.
 # The section appears as soon as this list has at least one photo, and stays hidden while it is empty.
+# One photo is shown as a single picture; from two photos on it becomes a carousel with buttons.
 #
 # Put the picture in assets/img/gallery/ and add an entry here. The order of this file is the
 # order on the page, so add new photos at the top.
@@ -23,4 +24,7 @@
 # Visitors can always pause it, and it never moves for people who ask for reduced motion.
 autoplay: 6
 
-photos: []
+photos:
+  - image: assets/img/gallery/lab-evening-out.jpg
+    alt: Eleven people from the lab around a long yellow table outside a bar in the evening, smiling up at the camera with glasses of beer.
+    caption: An evening out with the lab
