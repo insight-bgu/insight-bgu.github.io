@@ -9,7 +9,7 @@ positions:
   - title: Postdoctoral researchers
     requirements:
       - Ph.D. in ECE, CS or Data Science, completed within the last three years, with a thesis close to the lab's research
-      - Roughly three or four papers at premier machine-learning venues such as NeurIPS, ICML, ICLR, CVPR, ECCV or ICCV
+      - Roughly three or four papers at premier machine-learning venues such as NeurIPS, ICML, ICLR, CVPR, ECCV, ICCV, ACL or EMNLP
     send:
       - CV
       - Research statement
@@ -17,7 +17,7 @@ positions:
   - title: Ph.D. students
     requirements:
       - M.Sc. with a thesis in ECE, CS or Data Science, preferably with distinction
-      - At least one publication at a top-tier venue in a related field
+      - At least one publication at a top-tier venue in a related field, such as NeurIPS, ICML, ICLR, CVPR, ECCV, ICCV, ACL or EMNLP
     send:
       - CV
       - Grade sheet
