@@ -1,4 +1,4 @@
-# Where the logos in "Collaboration" came from
+# Where the logos in "Supported by" came from
 
 Each is the organisation's own logo, unchanged in shape and colour, saved with a transparent
 background. Replace a file with the one the organisation gives you if they ask for another version.

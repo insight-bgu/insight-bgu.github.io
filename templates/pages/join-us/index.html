@@ -26,6 +26,7 @@
     <div class="split__head"><h2>How to apply</h2></div>
     <div class="prose">
       <p class="lede">{{ join.apply|md }}</p>
+      {% if join.official %}<p>{{ join.official|md }}</p>{% endif %}
       <p>To get a feel for the work first, look at our <a href="{{ url('research-areas/') }}">research areas</a> and <a href="{{ url('publications/') }}">recent publications</a>.</p>
       {% if data.projects.proposed %}<p>Undergraduate and M.Sc. project ideas are listed under <a href="{{ url('projects/proposed/') }}">student projects</a>.</p>{% endif %}
     </div>

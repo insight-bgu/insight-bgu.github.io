@@ -5,6 +5,10 @@ intro: >-
 apply: >-
   Send your application to Prof. Chaim Baskin at
   [chaimbaskin@bgu.ac.il](mailto:chaimbaskin@bgu.ac.il).
+# The university's own page on how to apply for a degree. Shown under "How to apply".
+official: >-
+  For the university's admission requirements and steps, see the official
+  [BGU application guidelines](https://www.bgu.ac.il/en/study/content-pages/application-process/).
 positions:
   - title: Postdoctoral researchers
     requirements:

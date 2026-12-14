@@ -24,7 +24,7 @@ needs is here.
 | People and alumni | `data/people.yml` |
 | Research areas | `data/research.yml` |
 | Questions on the About page | `data/faq.yml` |
-| Collaborators, funders, visit counting | `data/site.yml` (`collaborators`, `supporters`, `analytics`) |
+| Supporting companies, funders, visit counting | `data/site.yml` (`backers`, `supporters`, `analytics`) |
 | Workplace logos (badges) | `data/orgs.yml` + `assets/img/logos/` |
 | Courses | `data/teaching.yml` |
 | Open positions, how to apply | `data/join.yml` |
@@ -124,7 +124,7 @@ Do not add a second entry. Edit the existing one: change `venue`, `year` and `ty
 
 ### Add a person
 Add to `members` in `data/people.yml`. `group` is one of `staff`, `postdoc`, `phd`, `msc`.
-The People page shows Head of the lab, then one section per group in the order of `groups` at the
+The People page shows Principal investigator, then one section per group in the order of `groups` at the
 top of the file (Staff comes first), then Alumni. A section with nobody in it is not shown.
 Under the page title there is a row of shortcuts to the sections, with the number of people in
 each; on phones and tablets it stays at the top of the screen while the page scrolls. It uses
@@ -280,16 +280,19 @@ switches by hand; that choice is kept for twelve hours, then the clock decides a
 - After changing a colour, build and run `python scripts/check_accessibility.py`: it tests the
   contrast of every page in both themes.
 
-## Collaboration and support, badges, visit counting
+## Supported by, badges, visit counting
 
-- **Collaborators** (`collaborators` in `data/site.yml`): a company from `data/orgs.yml` and one
-  sentence that says what the connection is. Write only what is true today, and do not say a
-  company funds or backs the lab unless it does.
+- **Companies that support the lab** (`backers` in `data/site.yml`): a company from
+  `data/orgs.yml` and one sentence, shown with its logo under "Supported by" on the home page and
+  as a sentence on About. The sentence is about the lab: the company supports the lab's
+  research. Do not present it as a collaboration, and keep a person's own job at the company
+  on that person's card (role and badge in `data/people.yml`), out of this sentence. Write
+  only what is true today, and do not list a company here unless it supports the lab.
 - **Supporters** (`supporters`): the bodies that fund the lab, when the lab wants them listed.
   None are listed at present. An entry has the official English `name`, a `url` and, when there
   is one, the funder's own `logo` (a file in `assets/img/logos/`; `dark: true` for a white logo).
-  With entries in the list the home page shows "Supported by" (the section is otherwise titled
-  "Collaboration"), About gains a sentence, and `llms.txt` and the structured data list them. A
+  With entries in the list the home page shows them under "Supported by" too, About gains a
+  sentence, and `llms.txt` and the structured data list them. A
   question in `data/faq.yml` marked `needs: supporters` appears only while they are shown, and
   `show_supporters: false` hides everything without deleting the list. Add or show a funder only
   when the lab asks for it.

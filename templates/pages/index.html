@@ -17,11 +17,11 @@
   </figure>
 </section>
 
-<section class="band" id="partners" aria-labelledby="h-partners">
+<section class="band" id="support" aria-labelledby="h-support">
   <div class="wrap split">
-    <div class="split__head"><h2 id="h-partners">Collaboration{% if site.supporters %} and support{% endif %}</h2></div>
+    <div class="split__head"><h2 id="h-support">Supported by</h2></div>
     <div class="partners">
-      {% for c in site.collaborators or [] %}
+      {% for c in site.backers or [] %}
       {% set o = orgs[c.org] %}
       <div class="partner">
         <a class="partner__logo" href="{{ o.url }}" rel="noopener">
@@ -33,7 +33,6 @@
       {% endfor %}
       {% if site.supporters %}
       <div class="funders">
-        <h3>Supported by</h3>
         <ul class="funders__list">
           {% for s in site.supporters %}
           <li>
@@ -138,7 +137,7 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-home" style="padding-top:clamp(2.6rem,6vw,4.6rem)">
+<section class="band band--slim" aria-labelledby="h-home">
   <div class="wrap split">
     <div class="split__head"><h2 id="h-home">Where we are</h2></div>
     <div>

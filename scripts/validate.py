@@ -182,7 +182,7 @@ def check(data: dict, root: Path) -> list[str]:
         if more is not None and not (isinstance(more, dict) and more.get("label") and more.get("href")):
             errors.append(f"{where}: 'more' needs 'label' and 'href'")
 
-    # Badges and collaborators name organisations from orgs.yml; supporters need a name and a link.
+    # Badges and backers name organisations from orgs.yml; supporters need a name and a link.
     org_ids = {o.get("id") for o in data.get("orgs") or []}
     everyone = [(data.get("people") or {}).get("head") or {}] + list((data.get("people") or {}).get("members") or [])
     for person in everyone:
@@ -192,9 +192,9 @@ def check(data: dict, root: Path) -> list[str]:
     for org in data.get("orgs") or []:
         if org.get("wordmark"):
             _local_file(root, org["wordmark"], f"orgs.yml: {org.get('id')}: wordmark", errors)
-    for item in site.get("collaborators") or []:
+    for item in site.get("backers") or []:
         if item.get("org") not in org_ids or not item.get("text"):
-            errors.append(f"site.yml: collaborators: each needs 'org' (an id in orgs.yml) and 'text' ({item.get('org')!r})")
+            errors.append(f"site.yml: backers: each needs 'org' (an id in orgs.yml) and 'text' ({item.get('org')!r})")
     acc = site.get("accessibility")
     if not isinstance(acc, dict):
         errors.append("site.yml: accessibility is missing (the facts of the accessibility statement)")

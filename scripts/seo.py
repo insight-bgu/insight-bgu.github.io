@@ -171,7 +171,7 @@ def build_roster(people: dict | None) -> dict:
     if head:
         name = re.sub(r"^(Prof\.|Dr\.)\s*", "", head["name"])
         site_url = (head.get("links") or {}).get("website")
-        add({"kind": "head", "name": name, "label": "Head of the lab", "url": site_url, "path": None, "source": head}, head)
+        add({"kind": "head", "name": name, "label": "Principal Investigator", "url": site_url, "path": None, "source": head}, head)
     for member in people.get("members") or []:
         add({"kind": "member", "name": member["name"], "label": member.get("role"), "url": None,
              "path": f"team/{slugify(member['name'])}/", "source": member}, member)
@@ -364,7 +364,7 @@ class Schema:
         if links.get("website"):
             node["url"] = links["website"]
         if full:
-            node["jobTitle"] = "Head of the INSIGHT Lab"
+            node["jobTitle"] = "Principal Investigator of the INSIGHT Lab"
             node["description"] = plain(head.get("role"))
             if head.get("photo"):
                 node["image"] = self.abs(head["photo"])
@@ -652,8 +652,8 @@ def llms_lab(site, data, base, publications, areas, schema: Schema, full: bool) 
 
     out += ["## Key facts", ""]
     head_site = (head.get("links") or {}).get("website")
-    role = re.sub(r"^Head of the lab\.\s*", "", plain(head.get("role")))
-    out.append(f"- Head of the lab: {_link(head.get('name', ''), head_site) if head_site else head.get('name', '')}. {role}".rstrip())
+    role = re.sub(r"^Principal Investigator( \(PI\))?\.\s*", "", plain(head.get("role")))
+    out.append(f"- Principal Investigator (PI): {_link(head.get('name', ''), head_site) if head_site else head.get('name', '')}. {role}".rstrip())
     if (site.get("schema") or {}).get("founded"):
         out.append(f"- Founded: {site['schema']['founded']}")
     out.append("- Where: " + ", ".join((site.get("contact") or {}).get("lines") or []))
@@ -662,11 +662,12 @@ def llms_lab(site, data, base, publications, areas, schema: Schema, full: bool) 
         if members:
             out.append(f"- {g['title']}: {len(members)}")
     out.append(f"- Publications listed on this site: {len(publications)}")
-    for item in site.get("collaborators") or []:
-        out.append("- Collaboration: " + plain(item["text"]))
+    backers = site.get("backers") or []
+    for item in backers:
+        out.append("- Supported by: " + plain(item["text"]))
     supporters = [s["name"] for s in site.get("supporters") or [] if isinstance(s, dict)]
     if supporters:
-        out.append("- Supported by: " + join_names(["the " + s for s in supporters]))
+        out.append(("- Also supported by: " if backers else "- Supported by: ") + join_names(["the " + s for s in supporters]))
     if (site.get("contact") or {}).get("email"):
         out.append(f"- Contact: {site['contact']['email']}")
     out.append("")

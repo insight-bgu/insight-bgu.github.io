@@ -13,7 +13,7 @@
 # alumni:  people who left. When someone graduates, move them from `members` to the top of
 #          `alumni` and fill in degree, year and, if known, where they are now.
 
-# Sections of the People page, in the order they appear (after "Head of the lab").
+# Sections of the People page, in the order they appear (after "Principal investigator").
 # `one` / `many` are used in the sentence on the home page ("12 Ph.D. students, ...").
 # `short` is the name in the row of shortcuts at the top of the People page, where the four or
 # five names have to fit side by side on a phone. Without it the title is used.
@@ -25,7 +25,7 @@ groups:
 
 head:
   name: Prof. Chaim Baskin
-  role: Head of the lab. Assistant Professor (Senior Lecturer), School of Electrical & Computer Engineering. Fundamental Research Lead at Decart.
+  role: Principal Investigator (PI). Assistant Professor (Senior Lecturer), School of Electrical & Computer Engineering. Fundamental Research Lead at Decart.
   badges: [decart]
   topic: >-
     World models and generative simulation, efficient models and algorithms, AI safety, large
@@ -51,7 +51,7 @@ members:
   # ---- Ph.D. (the order here is the order on the People page)
   - name: Gabriele Serussi
     group: phd
-    role: Ph.D. student, and AI Researcher at Decart
+    role: Ph.D. student, and Research Intern at Decart
     badges: [decart]
     topic: "What does a model need to see and remember to understand a long video? Efficient world models: video understanding, real-time generation and robotics."
     photo: assets/img/people/gabriele-serussi.jpg

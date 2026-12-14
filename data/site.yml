@@ -124,12 +124,13 @@ institution:
 affiliations:
   - {label: School of Electrical & Computer Engineering, url: "https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/"}
 
-# ---- Collaboration and support (home page and About) ------------------------------------------
-# Companies the lab works with. `org` is an id from data/orgs.yml (its logo is shown);
-# `text` says what the connection is, in one sentence that is true today.
-collaborators:
+# ---- Supported by (home page and About) --------------------------------------------------------
+# Companies that support the lab. `org` is an id from data/orgs.yml (its logo is shown);
+# `text` is one sentence, true today, about what the company does for the lab. A person's own
+# job at the company belongs on that person's card in people.yml (role and badge), not here.
+backers:
   - org: decart
-    text: "Some of our team also work at [Decart](https://decart.ai), where Prof. Chaim Baskin is Fundamental Research Lead."
+    text: "[Decart](https://decart.ai) supports the lab's research."
 
 # The bodies that fund the lab, when the lab wants them listed. None are listed at present.
 # An entry has:
@@ -138,8 +139,8 @@ collaborators:
 #   logo  optional: the funder's own logo, a file in assets/img/logos/. Without it the tile shows
 #         the name only.
 #   dark  true when the logo is white and needs a dark tile behind it.
-# With entries here the home page shows "Supported by", About gains a sentence, and llms.txt and
-# the structured data list them. `show_supporters: false` hides all of that without deleting the list.
+# With entries here the home page lists them under "Supported by", About gains a sentence, and
+# llms.txt and the structured data list them. `show_supporters: false` hides all of that without deleting the list.
 supporters: []
 
 footer:
@@ -177,9 +178,9 @@ footer:
 # Change both whenever the checks are rerun. `contact` describes who reads contact.email.
 accessibility:
   updated: 12 December 2026
-  checked: 12 December 2026
+  checked: 14 December 2026
   about: This is the website of the INSIGHT Lab at Ben-Gurion University of the Negev.
-  contact: Prof. Chaim Baskin, head of the lab
+  contact: Prof. Chaim Baskin, the lab's principal investigator
   visit_title: Visiting the lab
   visit: >-
     The lab is in Building 33, Rooms 515-517, at the School of Electrical & Computer Engineering

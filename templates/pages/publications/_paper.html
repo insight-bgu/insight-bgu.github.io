@@ -60,7 +60,7 @@
         <dd>
           <ul class="facts__people">
             {% for a in p.lab_authors %}
-            <li>{% if a.path %}<a href="{{ url(a.path) }}">{{ a.name }}</a>{% elif a.url %}<a href="{{ a.url }}" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.kind == 'head' %}<span class="soft">, head of the lab</span>{% elif a.kind == 'alum' %}<span class="soft">, alumnus</span>{% endif %}</li>
+            <li>{% if a.path %}<a href="{{ url(a.path) }}">{{ a.name }}</a>{% elif a.url %}<a href="{{ a.url }}" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.kind == 'head' %}<span class="soft">, principal investigator</span>{% elif a.kind == 'alum' %}<span class="soft">, alumnus</span>{% endif %}</li>
             {% endfor %}
           </ul>
         </dd>
