@@ -128,9 +128,10 @@ affiliations:
 # Companies that support the lab. `org` is an id from data/orgs.yml (its logo is shown);
 # `text` is one sentence, true today, about what the company does for the lab. A person's own
 # job at the company belongs on that person's card in people.yml (role and badge), not here.
-backers:
-  - org: decart
-    text: "[Decart](https://decart.ai) supports the lab's research."
+# None are listed at present, so the section is not shown. An entry looks like this:
+#   - org: acme
+#     text: "[Acme](https://example.com) supports the lab's research."
+backers: []
 
 # The bodies that fund the lab, when the lab wants them listed. None are listed at present.
 # An entry has:
@@ -177,8 +178,8 @@ footer:
 #   updated  the day the statement or these facts last changed
 # Change both whenever the checks are rerun. `contact` describes who reads contact.email.
 accessibility:
-  updated: 12 December 2026
-  checked: 14 December 2026
+  updated: 15 December 2026
+  checked: 15 December 2026
   about: This is the website of the INSIGHT Lab at Ben-Gurion University of the Negev.
   contact: Prof. Chaim Baskin, the lab's principal investigator
   visit_title: Visiting the lab

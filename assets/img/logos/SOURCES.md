@@ -1,8 +1,7 @@
 # Where the logos in "Supported by" came from
 
-Each is the organisation's own logo, unchanged in shape and colour, saved with a transparent
-background. Replace a file with the one the organisation gives you if they ask for another version.
+No company logos are in use at present. When one is added, list it here: each must be the
+organization's own logo, unchanged in shape and color, saved with a transparent background.
 
 | File | What it is | Taken from |
 | --- | --- | --- |
-| `decart-wordmark.png` | Decart logo with name | header of decart.ai |

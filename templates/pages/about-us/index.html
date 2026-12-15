@@ -34,7 +34,7 @@
           {% for a in site.affiliations %}<li><a href="{{ a.url }}" rel="noopener">{{ a.label }}</a></li>{% endfor %}
         </ul>
       </div>
-      <p class="prose soft" style="margin-top:1.3rem">{% for c in site.backers or [] %}{{ c.text|md }} {% endfor %}{% if site.supporters %}{% if site.backers %}It is also supported by {% else %}Our research is supported by {% endif %}{% for s in site.supporters %}{% if not loop.first %}{{ ' and ' if loop.last else ', ' }}{% endif %}the <a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}.{% endif %}</p>
+      {% if site.backers or site.supporters %}<p class="prose soft" style="margin-top:1.3rem">{% for c in site.backers or [] %}{{ c.text|md }} {% endfor %}{% if site.supporters %}{% if site.backers %}It is also supported by {% else %}Our research is supported by {% endif %}{% for s in site.supporters %}{% if not loop.first %}{{ ' and ' if loop.last else ', ' }}{% endif %}the <a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}.{% endif %}</p>{% endif %}
       <p style="margin-top:1.3rem"><a href="{{ url('contact-us/') }}">Contact and directions</a></p>
     </div>
   </div>

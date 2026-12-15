@@ -834,7 +834,7 @@ def llms_personal(site, data, base, publications, full: bool) -> str:
             out.extend("- " + fmt(i) for i in items)
             out.append("")
 
-    rows("Positions", cv.get("positions"), lambda i: f"{i['years']}: {i['title']}, {i['place']}")
+    rows("Positions", cv.get("positions"), lambda i: f"{i['years']}: {i['title']}, {i['place']}" + ("".join(f" {plain(d)}" for d in i["details"]) if i.get("details") else ""))
     rows("Education", cv.get("education"), lambda i: f"{i['years']}: {i['degree']}, {i['place']}. {plain(i.get('detail'))}".rstrip())
     rows("Awards and recognition", cv.get("awards"), lambda i: f"{i['years']}: {plain(i['text'])}")
     rows("Service", cv.get("service"), lambda i: f"{i['label']}: {plain(i['text'])}")

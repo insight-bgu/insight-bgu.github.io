@@ -450,6 +450,8 @@ details.more[open] > summary { margin-bottom: 2rem; }
 .timeline__what { font-weight: 600; line-height: 1.35; }
 .timeline__where { font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.45; margin-top: 0.1rem; }
 .timeline__when { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); padding-top: 0.12rem; }
+.timeline__details { margin-top: 0.45rem; padding-left: 1.05rem; list-style: disc; font-size: var(--fs-sm); line-height: 1.5; max-width: 62ch; }
+.timeline__details li + li { margin-top: 0.15rem; }
 .cv-block + .cv-block { margin-top: 2.6rem; }
 .cv-block > h3 { font-size: var(--fs-md); margin-bottom: 0.8rem; }
 .cv-list > li { display: grid; grid-template-columns: 6.3rem minmax(0, 1fr); gap: 0 0.9rem; padding-block: 0.5rem; border-top: 1px solid var(--rule); font-size: 0.96rem; line-height: 1.45; }

@@ -2,4 +2,6 @@
 # "Supported by" on the home page. The logo is the file assets/img/logos/<id>.png
 # (or .svg / .webp / .jpg); without a file the badge shows the short name.
 # `wordmark` (optional) is the wide logo shown in "Supported by".
-- {id: decart, name: Decart, short: D, url: "https://decart.ai", wordmark: assets/img/logos/decart-wordmark.png}
+# None at present. An entry looks like this:
+#   - {id: acme, name: Acme, short: A, url: "https://example.com", wordmark: assets/img/logos/acme-wordmark.png}
+[]

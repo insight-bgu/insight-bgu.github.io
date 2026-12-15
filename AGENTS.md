@@ -282,7 +282,8 @@ switches by hand; that choice is kept for twelve hours, then the clock decides a
 
 ## Supported by, badges, visit counting
 
-- **Companies that support the lab** (`backers` in `data/site.yml`): a company from
+- **Companies that support the lab** (`backers` in `data/site.yml`; none are listed at present,
+  and the section is hidden while the list and `supporters` are both empty): a company from
   `data/orgs.yml` and one sentence, shown with its logo under "Supported by" on the home page and
   as a sentence on About. The sentence is about the lab: the company supports the lab's
   research. Do not present it as a collaboration, and keep a person's own job at the company
@@ -296,7 +297,7 @@ switches by hand; that choice is kept for twelve hours, then the clock decides a
   question in `data/faq.yml` marked `needs: supporters` appears only while they are shown, and
   `show_supporters: false` hides everything without deleting the list. Add or show a funder only
   when the lab asks for it.
-- **Badges** (`badges: [decart]` on a person in `data/people.yml`): a small logo of another
+- **Badges** (`badges: [acme]` on a person in `data/people.yml`; none are in use at present): a small logo of another
   workplace next to the role. The logo is `assets/img/logos/<id>.png`; the id is in `data/orgs.yml`.
 - **Profile links**: `alphaxiv` joins `website`, `scholar` and the others under `links`. A
   profile address has the form `https://www.alphaxiv.org/@first-last`; open it and check that the
