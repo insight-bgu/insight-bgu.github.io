@@ -26,6 +26,125 @@
 # This file is identical in the lab site and the personal site. Edit one, copy to the other.
 
 # ---------------------------------------------------------------- 2027
+- id: vedje
+  title: "VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval"
+  authors: [S. Wagner, G. Serussi, D. Ben Ami, T. Galanti, C. Baskin]
+  venue: ICLR 2027
+  year: 2027
+  type: conference
+  areas: [world-models, efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.11850", openreview: "https://openreview.net/forum?id=ZqB0Ab4juk", project: "https://gabrieleserussi.github.io/vedje/", code: "https://github.com/GabrieleSerussi/vedje"}
+  also: An earlier version was presented at the AdaptFM workshop, ICML 2026.
+  featured: true
+  selected: true
+  image: assets/img/pubs/vedje.jpg
+  summary: >-
+    A reranker for video-text retrieval. Each video is compressed once, offline, into a short
+    ordered cache of frame features; at query time a 33M-parameter joint encoder reads the query
+    together with that cache. On MSR-VTT it raises the text-to-video R@1 of a fine-tuned
+    VideoCLIP-XL from 56.2 to 59.8.
+  abstract: >-
+    Finding the right video often requires distinguishing similar scenes in which different
+    events occur. Joint matching improves retrieval, but processing rich video representations
+    for each query is costly. VEDJE compresses features within sampled frames while keeping
+    their representations separate in a reusable cache. Feature-change prediction supplies an
+    auxiliary training signal that improves retrieval from the compressed cache without adding
+    work at query time. On MSR-VTT, MSVD, DiDeMo, and ActivityNet, VEDJE improves R@1 over
+    matched first-stage retrievers in both retrieval directions. On MSR-VTT, it reaches 59.8
+    text-to-video R@1 with a fine-tuned VideoCLIP-XL first stage. In the VideoPrism
+    configuration, shrinking the per-video cache fourfold to 12 KiB preserves text-to-video
+    recall within 0.2 points. These results show that accurate video search can operate on
+    compact evidence, encoded once and reused as new queries arrive.
+
+- id: spatial-memory-codec
+  title: "Learning a Spatial Memory Codec for Video World Model"
+  authors: [M. Aslianskyi, K. Aberman, C. Baskin, O. Patashnik]
+  venue: ICLR 2027
+  year: 2027
+  type: conference
+  areas: [world-models, efficient-learning]
+  links: {openreview: "https://openreview.net/forum?id=C68dkCRT6J"}
+  summary: >-
+    When a video world model returns to a place, it has to recall what it saw there long
+    before. The paper learns a memory codec that compresses each video chunk into a few entries,
+    indexed by landmarks that record where and when each was observed, and a reader that
+    retrieves only the entries relevant to each generated view. Revisits stay consistent through
+    viewpoint changes and full U-turns, with retrieval from nearly two hours of observations.
+
+- id: on-the-spot
+  title: "On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction"
+  authors: [E. Shlomi, E. Rahimi, A. Mendelson, C. Baskin]
+  venue: ICLR 2027
+  year: 2027
+  type: conference
+  areas: [efficient-learning, foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.22543", project: "https://eliezer318.github.io/SPOT-dLLM/", code: "https://github.com/Eliezer318/SPOT-dLLM"}
+  image: assets/img/pubs/on-the-spot.jpg
+  summary: >-
+    Diffusion language models have to choose both which token to write and where to write it.
+    SPOT, a 0.62M-parameter drafter, predicts the order in which positions are committed and
+    proposes candidates that the target model verifies in a single pass, exactly at any
+    temperature. On SDAR-8B it cuts target passes by up to 6.8x and reaches up to 3.4x the
+    throughput of standard decoding.
+  abstract: >-
+    Diffusion language models (DLMs) promise parallel text generation, but in practice face an
+    unresolved speed-quality trade-off. Exact decoding fills in only one masked position per
+    model pass, while faster multi-token decoding schemes are lossy. Speculative decoding is the
+    standard lossless acceleration for autoregressive models. However, it does not transfer
+    directly to DLMs, which must choose both what to generate and where. We show that this order
+    is the missing piece: the model's own predictions from the previous pass already give the
+    right token at over $90\%$ of positions, but not which position comes next. We introduce
+    Speculating Positions Order Trajectory (SPOT), a 0.62M-parameter model that reads only the
+    target's output distributions, predicts this order and proposes a tree of candidate
+    continuations, which the target verifies in a single pass by state equality. Coupled-noise
+    match, which shares Gumbel noise between drafter and target, keeps this verification exact
+    at any temperature. This approach also inspired us to introduce SPOT-Sets for dynamic
+    threshold decoding, where a pass commits several positions: SPOT-Sets drafts whole commit
+    sets together with their tokens. Our comprehensive experiments show that SPOT cuts target
+    passes by up to $6.8\times$ and reaches up to $3.4\times$ the throughput of standard
+    decoding on SDAR-8B, matching or beating the calibrated and training-free drafting baselines
+    in every task and budget at $T=0$ and $T=1$. In addition, we show that SPOT's learned
+    drafter transfers across models, demonstrating successful transfer across six different
+    DLMs; with a light calibration, the SPOT-Sets drafter transfers as well. On top of dynamic
+    threshold decoding, SPOT-Sets improves the throughput of SDAR-8B by 59% on average over the
+    threshold decoder alone. Project page: https://eliezer318.github.io/SPOT-dLLM/
+
+- id: wire
+  title: "WIRE: Weight Space Implicit Representation Encoding of Frozen Video LLMs"
+  authors: [A. Ali, T. Zoabi, L. Wolf, C. Baskin]
+  venue: ICLR 2027
+  year: 2027
+  type: conference
+  areas: [foundation-models]
+  links: {arxiv: "https://arxiv.org/abs/2610.17355", code: "https://github.com/AmeenAli/WIRE", project: "https://ameenali.github.io/wire/"}
+  image: assets/img/pubs/wire.jpg
+  summary: >-
+    WIRE moves part of a frozen video LLM's video computation out of its input tokens and into a
+    temporary low-rank update of its weights, generated by hypernetworks and merged after
+    prefill. On Qwen3-VL-8B it reduces decoder prefill time by 3.35x at 256 frames and 4.14x at
+    1024 frames.
+  abstract: >-
+    Video language models represent a video as a long sequence of visual embeddings in a
+    decoder's input. Every visual embedding is processed by every decoder layer during prefill,
+    stored in the key value cache, and attended by every generated token, so a long video raises
+    prefill, memory, and generation cost at once. We present WIRE (Weight Space Implicit
+    Representation Encoding), which reduces this recurring cost by moving part of the video
+    conditioned computation of a frozen video language model from its input activations into a
+    temporary low rank update of its weights. WIRE keeps a short explicit visual context, so the
+    update acts as a correction rather than a replacement of the video. WIRE first compresses
+    the full resolution embeddings of each frame into a small set of carrier tokens using a
+    question conditioned bidirectional selective scan, and physically contracts the decoder
+    input so every decoder layer, cache entry, and decoding step operates on the shorter
+    sequence. Hypernetworks at selected decoder layers read the compressed forward pass together
+    with a readout of the full resolution features removed by contraction and generate LoRA
+    updates to the attention and feedforward projections. The updates are merged after prefill,
+    so autoregressive decoding runs the unmodified frozen backbone. On Qwen3-VL-8B, WIRE with 16
+    carrier tokens per frame contracts the visual stream by $3.5\times$, reduces decoder prefill
+    time by $3.35\times$ at 256 frames and $4.14\times$ at 1024 frames, shrinks the key value
+    cache proportionally, and keeps per token decoding latency approximately constant. Across
+    nine benchmark settings at 256 frames, it obtains the highest average accuracy among
+    efficient video language models we evaluate under a common 256 frame budget.
+
 - id: himu
   title: "HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering"
   authors: [D. Ben-Ami, G. Serussi, K. Cohen, C. Baskin]
@@ -616,98 +735,6 @@
     steps under a fixed bit-width budget. Extensive experiments across three DLMs and six
     benchmarks demonstrate that T 2Quant consistently improves the average accuracy of existing
     quantization methods, achieving gains of up to 6.7 percentage points under the same budget.
-
-- id: on-the-spot
-  title: "On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction"
-  authors: [E. Shlomi, E. Rahimi, A. Mendelson, C. Baskin]
-  venue: arXiv preprint, 2026
-  year: 2026
-  type: preprint
-  areas: [efficient-learning, foundation-models]
-  links: {arxiv: "https://arxiv.org/abs/2610.22543", project: "https://eliezer318.github.io/SPOT-dLLM/", code: "https://github.com/Eliezer318/SPOT-dLLM"}
-  image: assets/img/pubs/on-the-spot.jpg
-  abstract: >-
-    Diffusion language models (DLMs) promise parallel text generation, but in practice face an
-    unresolved speed-quality trade-off. Exact decoding fills in only one masked position per
-    model pass, while faster multi-token decoding schemes are lossy. Speculative decoding is the
-    standard lossless acceleration for autoregressive models. However, it does not transfer
-    directly to DLMs, which must choose both what to generate and where. We show that this order
-    is the missing piece: the model's own predictions from the previous pass already give the
-    right token at over $90\%$ of positions, but not which position comes next. We introduce
-    Speculating Positions Order Trajectory (SPOT), a 0.62M-parameter model that reads only the
-    target's output distributions, predicts this order and proposes a tree of candidate
-    continuations, which the target verifies in a single pass by state equality. Coupled-noise
-    match, which shares Gumbel noise between drafter and target, keeps this verification exact
-    at any temperature. This approach also inspired us to introduce SPOT-Sets for dynamic
-    threshold decoding, where a pass commits several positions: SPOT-Sets drafts whole commit
-    sets together with their tokens. Our comprehensive experiments show that SPOT cuts target
-    passes by up to $6.8\times$ and reaches up to $3.4\times$ the throughput of standard
-    decoding on SDAR-8B, matching or beating the calibrated and training-free drafting baselines
-    in every task and budget at $T=0$ and $T=1$. In addition, we show that SPOT's learned
-    drafter transfers across models, demonstrating successful transfer across six different
-    DLMs; with a light calibration, the SPOT-Sets drafter transfers as well. On top of dynamic
-    threshold decoding, SPOT-Sets improves the throughput of SDAR-8B by 59% on average over the
-    threshold decoder alone. Project page: https://eliezer318.github.io/SPOT-dLLM/
-
-- id: wire
-  title: "WIRE: Weight Space Implicit Representation Encoding of Frozen Video LLMs"
-  authors: [A. Ali, T. Zoabi, L. Wolf, C. Baskin]
-  venue: arXiv preprint, 2026
-  year: 2026
-  type: preprint
-  areas: [foundation-models]
-  links: {arxiv: "https://arxiv.org/abs/2610.17355", code: "https://github.com/AmeenAli/WIRE", project: "https://ameenali.github.io/wire/"}
-  image: assets/img/pubs/wire.jpg
-  abstract: >-
-    Video language models represent a video as a long sequence of visual embeddings in a
-    decoder's input. Every visual embedding is processed by every decoder layer during prefill,
-    stored in the key value cache, and attended by every generated token, so a long video raises
-    prefill, memory, and generation cost at once. We present WIRE (Weight Space Implicit
-    Representation Encoding), which reduces this recurring cost by moving part of the video
-    conditioned computation of a frozen video language model from its input activations into a
-    temporary low rank update of its weights. WIRE keeps a short explicit visual context, so the
-    update acts as a correction rather than a replacement of the video. WIRE first compresses
-    the full resolution embeddings of each frame into a small set of carrier tokens using a
-    question conditioned bidirectional selective scan, and physically contracts the decoder
-    input so every decoder layer, cache entry, and decoding step operates on the shorter
-    sequence. Hypernetworks at selected decoder layers read the compressed forward pass together
-    with a readout of the full resolution features removed by contraction and generate LoRA
-    updates to the attention and feedforward projections. The updates are merged after prefill,
-    so autoregressive decoding runs the unmodified frozen backbone. On Qwen3-VL-8B, WIRE with 16
-    carrier tokens per frame contracts the visual stream by $3.5\times$, reduces decoder prefill
-    time by $3.35\times$ at 256 frames and $4.14\times$ at 1024 frames, shrinks the key value
-    cache proportionally, and keeps per token decoding latency approximately constant. Across
-    nine benchmark settings at 256 frames, it obtains the highest average accuracy among
-    efficient video language models we evaluate under a common 256 frame budget.
-
-- id: vedje
-  title: "VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval"
-  authors: [S. Wagner, G. Serussi, D. Ben Ami, T. Galanti, C. Baskin]
-  venue: AdaptFM workshop, ICML 2026
-  year: 2026
-  type: workshop
-  areas: [world-models, efficient-learning, foundation-models]
-  links: {arxiv: "https://arxiv.org/abs/2610.11850", openreview: "https://openreview.net/forum?id=ZqB0Ab4juk", project: "https://gabrieleserussi.github.io/vedje/", code: "https://github.com/GabrieleSerussi/vedje"}
-  featured: true
-  selected: true
-  image: assets/img/pubs/vedje.jpg
-  summary: >-
-    A reranker for video-text retrieval. Each video is compressed once, offline, into a short
-    ordered cache of frame features; at query time a 33M-parameter joint encoder reads the query
-    together with that cache. On MSR-VTT it raises the text-to-video R@1 of a fine-tuned
-    VideoCLIP-XL from 56.2 to 59.8.
-  abstract: >-
-    Finding the right video often requires distinguishing similar scenes in which different
-    events occur. Joint matching improves retrieval, but processing rich video representations
-    for each query is costly. VEDJE compresses features within sampled frames while keeping
-    their representations separate in a reusable cache. Feature-change prediction supplies an
-    auxiliary training signal that improves retrieval from the compressed cache without adding
-    work at query time. On MSR-VTT, MSVD, DiDeMo, and ActivityNet, VEDJE improves R@1 over
-    matched first-stage retrievers in both retrieval directions. On MSR-VTT, it reaches 59.8
-    text-to-video R@1 with a fine-tuned VideoCLIP-XL first stage. In the VideoPrism
-    configuration, shrinking the per-video cache fourfold to 12 KiB preserves text-to-video
-    recall within 0.2 points. These results show that accurate video search can operate on
-    compact evidence, encoded once and reused as new queries arrive.
 
 - id: have-i-seen-enough
   title: "Have I Seen Enough? Frozen Video-Language Models Encode Evidence Readiness"

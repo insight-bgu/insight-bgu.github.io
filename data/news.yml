@@ -9,6 +9,14 @@
 
 - date: 2026
   text: >-
+    Four papers were accepted to ICLR 2027:
+    [VEDJE](https://arxiv.org/abs/2610.11850), on efficient video-text retrieval;
+    [Learning a Spatial Memory Codec for Video World Model](https://openreview.net/forum?id=C68dkCRT6J);
+    [On the SPOT](https://arxiv.org/abs/2610.22543), on speculative decoding for diffusion language models;
+    and [WIRE](https://arxiv.org/abs/2610.17355), on encoding video into the weights of a frozen video LLM.
+
+- date: 2026
+  text: >-
     [HiMu](https://arxiv.org/abs/2603.18558), our frame-selection method for long-video question
     answering, was accepted to WACV 2027.
 
