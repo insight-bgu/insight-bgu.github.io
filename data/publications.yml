@@ -33,7 +33,7 @@
   year: 2027
   type: conference
   areas: [world-models, efficient-learning, foundation-models]
-  links: {arxiv: "https://arxiv.org/abs/2610.11850", openreview: "https://openreview.net/forum?id=ZqB0Ab4juk", project: "https://gabrieleserussi.github.io/vedje/", code: "https://github.com/GabrieleSerussi/vedje"}
+  links: {arxiv: "https://arxiv.org/abs/2610.11850", openreview: "https://openreview.net/forum?id=1OW8KrZY8s", project: "https://gabrieleserussi.github.io/vedje/", code: "https://github.com/GabrieleSerussi/vedje"}
   also: An earlier version was presented at the AdaptFM workshop, ICML 2026.
   featured: true
   selected: true
@@ -57,13 +57,14 @@
     compact evidence, encoded once and reused as new queries arrive.
 
 - id: spatial-memory-codec
-  title: "Learning a Spatial Memory Codec for Video World Model"
+  title: "Learning a Spatial Memory Codec for Video World Models"
   authors: [M. Aslianskyi, K. Aberman, C. Baskin, O. Patashnik]
   venue: ICLR 2027
   year: 2027
   type: conference
   areas: [world-models, efficient-learning]
   links: {openreview: "https://openreview.net/forum?id=C68dkCRT6J"}
+  image: assets/img/pubs/spatial-memory-codec.jpg
   summary: >-
     When a video world model returns to a place, it has to recall what it saw there long
     before. The paper learns a memory codec that compresses each video chunk into a few entries,
