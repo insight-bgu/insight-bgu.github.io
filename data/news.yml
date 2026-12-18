@@ -11,7 +11,8 @@
   text: >-
     Four papers were accepted to ICLR 2027:
     [VEDJE](https://arxiv.org/abs/2610.11850), on efficient video-text retrieval;
-    [Learning a Spatial Memory Codec for Video World Models](https://openreview.net/forum?id=C68dkCRT6J);
+    [Learning a Spatial Memory Codec for Video World Models](https://openreview.net/forum?id=C68dkCRT6J),
+    on compact long-term memory that keeps revisited places consistent in video world models;
     [On the SPOT](https://arxiv.org/abs/2610.22543), on speculative decoding for diffusion language models;
     and [WIRE](https://arxiv.org/abs/2610.17355), on encoding video into the weights of a frozen video LLM.
 
